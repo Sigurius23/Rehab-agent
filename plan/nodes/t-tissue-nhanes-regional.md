@@ -10,7 +10,8 @@ updated: "2026-12-05"
 ---
 # Regional fat from body circumferences: trained on NHANES DXA, tested on HIT's MRI
 
-**Proposed 2026-12-05; needs the owner's approval before anything is scored.**
+**Proposed 2026-12-05, revised the same day after a data and best-practice search (below); needs the owner's
+approval before anything is scored.**
 
 **Question.** `t-tissue-hit-mri` showed that HIT's fat follows sex, height and mass and barely varies between people.
 Can a few body circumferences, which a 3D avatar can supply, predict **where** a person's fat sits? And does a model
@@ -29,12 +30,21 @@ values (bias over 10 % for leg and visceral fat), so ranking is judged here and 
 **Data.**
 - **Training and check 1:** NHANES 1999–2006 (CDC, public domain): DXA whole-body by region (arms, legs, trunk;
   android and gynoid from 2003) and body measures (height, weight, waist, thigh, maximal calf and mid-upper-arm
-  circumference). Adults 20–69, not pregnant, a valid scan that was not imputed (first implicate, as in
-  `adapters/nhanes_strength.py`), all four circumferences present. One random half (fixed seed, split by participant)
-  trains; the other half is held out for check 1.
+  circumference). Adults 20–69, not pregnant, all four circumferences present. **All five DXA implicates are used**
+  (NCHS released 1999–2006 DXA multiply imputed; dropping imputed scans would drop people systematically, for example
+  heavier ones): each model is fitted on each implicate and the predictions averaged, and held-out metrics are averaged
+  over implicates. One random half (fixed seed, split by participant) trains; the other half is held out for check 1.
+  Fits are unweighted (prediction, not population estimates); the survey weights are only used to report the
+  training sample's make-up.
+- **Secondary model, reported only:** NHANES 2017–2018 has waist **and hip** next to DXA (legs, trunk, android,
+  gynoid, visceral). A waist + hip model (**CIRC-WH**) is fitted there the same way, because Fenland found waist and hip
+  carry most of what shape adds. 2017–2018 DXA uses the same 5 %-of-lean-to-fat correction as 1999–2006.
 - **Check 3:** all 398 HIT subjects (157 men, 241 women; official release `hit_dataset_v1.0.zip`, the owner's copy,
   Max Planck licence). The NHANES models never see them, so the whole cohort is test data. Local only; aggregates
   only in the repository.
+- **Reported only (check 4):** Zenodo 7108758 (CC-BY 4.0; *Eur J Clin Nutr* 2023): 242 German adults with 3D
+  laser-scanner girths (waist, hip, thigh, calf, upper arm) and **bioimpedance** whole-body fat. CIRC applied to the
+  scanner girths, against BIA fat %: a check on scanner girths in place of tape, with a weaker reference.
 - **Not usable:** the Mendeley "100 3D Body Scans" set is a spreadsheet of scanner measurements of 100 women, with
   no meshes and no tape measurements, so it cannot test avatar circumferences against a tape.
 
@@ -70,13 +80,41 @@ definitions differ from these, which is a further reason bias is not judged.
    fitted from this.
 3. **It carries over to MRI (all 398 HIT subjects, per sex):**
    a. CIRC predicts leg fat and trunk fat with Pearson r ≥ 0.75;
-   b. **where the fat sits:** CIRC's trunk share reaches r ≥ 0.5 **and** beats HW's by ≥ 0.15.
-   Bias (predicted − MRI) and the lean-mass results are reported beside them, not judged.
+   b. **where the fat sits:** CIRC's trunk share reaches r ≥ 0.5 **and** beats HW's by ≥ 0.15;
+   c. **no squeeze towards the average (HIT's failure):** the SD of CIRC's predicted trunk share across subjects is at
+      least half the MRI's.
+   Reported beside them, not judged: calibration slope and calibration-in-the-large (MRI regressed on prediction),
+   Bland–Altman bias and limits, and the lean-mass results.
+4. **Reported only:** CIRC-WH on NHANES 2017–2018's held-out half and on HIT (hip measured on SMPL like the waist);
+   CIRC on the Zenodo scanner girths against BIA fat %.
 
 - **My prediction:** 1a and 3a pass. 1b and 3b are the real question; I expect them to pass for women and to be
   borderline for men, whose fat distribution varies less between legs and trunk.
 - **If 3b fails while 1b passes,** the loss is in the transfer (avatar circumferences or population), not in the idea;
   check 2 then says which circumference is off.
 - 95 % confidence intervals (Fisher z) are reported for every r; with 157 and 241 subjects they are about ±0.07–0.10.
+- **Reporting:** the result follows TRIPOD+AI (Collins et al., *BMJ* 2024;385:e078378) for model development and
+  external validation: data sources, participants, predictors and their measurement, sample size, missing data,
+  performance including calibration, and limitations.
+
+**Best practice this plan follows, and where it falls short (search of 2026-12-05).**
+- External validation in a different population, ranking and calibration reported separately: done (HIT, Zenodo).
+  Published body-composition equations often lose accuracy in a new population and need recalibration; no
+  recalibration is fitted here, so the transfer is seen as it is.
+- Calibration slope and intercept, not only r (TRIPOD+AI; Riley et al., *BMJ* 2024;384:e074821, which shows 100
+  subjects are too few for stable calibration): 157 and 241 subjects are enough for ranking, borderline for
+  calibration, so calibration is reported, not judged.
+- **Scanner or avatar circumferences against a tape: not met.** ISO 20685-1 asks for a validation of scanner against
+  manual measurements in at least 40 people, and published scanners differ from tape by up to 5–6 cm at hip and
+  thigh while agreeing at the waist. No open dataset pairs body meshes with tape measurements, so check 2 can only
+  show offsets against NHANES's expectations, not prove the avatar measures like a tape. Closing this needs data
+  collection (tape plus phone capture on 40 or more people), which is the owner's decision.
+- Measurement sites follow NHANES's protocol as closely as SMPL joints allow; the site definitions are written down
+  before the run (above).
+
+**More data, not used here (each needs an application or registration by the owner):** KNHANES 2008–2011 (Korea;
+DXA with waist; public microdata after registration), Shape Up! Adults and Kids (3D scans with DXA; by request to the
+authors), MrOS and Health ABC (older adults; DXA, waist and hip; NIA Aging Research Biobank), UK Biobank (MRI, DXA,
+body measures; approved researchers), the Pennington 3D-scan cohort (raw data offered by the authors).
 - **Before approval:** code may run on NHANES's training half (fitting only) and on 3 HIT subjects to check the
   circumferences; no held-out or MRI comparison is computed.
