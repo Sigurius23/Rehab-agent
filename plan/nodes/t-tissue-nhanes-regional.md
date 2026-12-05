@@ -1,7 +1,7 @@
 ---
 type: "test"
 title: "Regional fat from body circumferences: trained on NHANES DXA, tested on HIT's MRI"
-status: "planned"
+status: "running"
 area: "person-model"
 parent: "[[tissue-animation]]"
 expected: "Proposal: on NHANES's held-out half the circumference model matches Lee 2017 and adds >= 0.15 R2 over height and weight for the trunk share of fat; on all 398 HIT MRI subjects, with circumferences measured on their SMPL bodies, leg and trunk fat reach r >= 0.75 per sex, and the trunk share reaches r >= 0.5 and beats height and weight by >= 0.15 per sex"
@@ -10,8 +10,8 @@ updated: "2026-12-05"
 ---
 # Regional fat from body circumferences: trained on NHANES DXA, tested on HIT's MRI
 
-**Proposed 2026-12-05, revised twice the same day (data and best-practice search; then a review of the design);
-needs the owner's approval before anything is scored.**
+**Proposed 2026-12-05 and revised twice the same day (data and best-practice search; then a review of the design).
+The expected result above was approved by the owner on 2026-12-05, as written (commit 25767d8), before the run.**
 
 **Question.** `t-tissue-hit-mri` showed that HIT's fat follows sex, height and mass and barely varies between people.
 Can a few body circumferences, which a 3D avatar can supply, predict **where** a person's fat sits? And does a model
