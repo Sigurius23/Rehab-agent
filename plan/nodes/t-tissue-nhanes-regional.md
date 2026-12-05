@@ -10,8 +10,8 @@ updated: "2026-12-05"
 ---
 # Regional fat from body circumferences: trained on NHANES DXA, tested on HIT's MRI
 
-**Proposed 2026-12-05, revised the same day after a data and best-practice search (below); needs the owner's
-approval before anything is scored.**
+**Proposed 2026-12-05, revised twice the same day (data and best-practice search; then a review of the design);
+needs the owner's approval before anything is scored.**
 
 **Question.** `t-tissue-hit-mri` showed that HIT's fat follows sex, height and mass and barely varies between people.
 Can a few body circumferences, which a 3D avatar can supply, predict **where** a person's fat sits? And does a model
@@ -30,10 +30,16 @@ values (bias over 10 % for leg and visceral fat), so ranking is judged here and 
 **Data.**
 - **Training and check 1:** NHANES 1999–2006 (CDC, public domain): DXA whole-body by region (arms, legs, trunk;
   android and gynoid from 2003) and body measures (height, weight, waist, thigh, maximal calf and mid-upper-arm
-  circumference). Adults 20–69, not pregnant, all four circumferences present. **All five DXA implicates are used**
-  (NCHS released 1999–2006 DXA multiply imputed; dropping imputed scans would drop people systematically, for example
-  heavier ones): each model is fitted on each implicate and the predictions averaged, and held-out metrics are averaged
-  over implicates. One random half (fixed seed, split by participant) trains; the other half is held out for check 1.
+  circumference). Adults 20–69, not pregnant, all four circumferences present.
+  - **No pooling across DXA eras.** CIRC is fitted on 1999–2006 only, the only years with all four circumferences;
+    CIRC-WH on 2017–2018 only. Within 1999–2006 the scanner is one model (Hologic QDR-4500A) with software 12.1
+    (1999–2004) and 12.4 (2005–2006); held-out performance is reported **per two-year cycle** as well as overall.
+  - **Imputed scans are kept apart from observed ones.** NCHS released 1999–2006 DXA multiply imputed (five implicates).
+    For **training**, the models are fitted on each implicate and averaged, so the people with imputed scans are not
+    dropped (dropping them would drop some groups, for example heavier people, more than others). For **judging**,
+    held-out metrics use only participants whose scan was observed (not imputed); the same metrics over all
+    participants, averaged over implicates, are reported beside them. The share of imputed scans is reported.
+  - One random half (fixed seed, split by participant) trains; the other half is held out for check 1.
   Fits are unweighted (prediction, not population estimates); the survey weights are only used to report the
   training sample's make-up.
 - **Secondary model, reported only:** NHANES 2017–2018 has waist **and hip** next to DXA (legs, trunk, android,
@@ -67,24 +73,36 @@ convex hull of each cut (a tape bridges hollows):
 
 **MRI truth (check 3)** uses the regions of `t-tissue-hit-mri` (legs below the mean hip-joint level, trunk from there
 to the mean shoulder-joint level, from the subject's fitted SMPL joints). Fat = (subcutaneous + visceral) volume ×
-0.9 kg/L, lean = lean-tissue volume × 1.06 kg/L, all labelled voxels counted. DXA's region cuts and tissue
-definitions differ from these, which is a further reason bias is not judged.
+0.9 kg/L, lean = lean-tissue volume × 1.06 kg/L, all labelled voxels counted.
+- **How the regions differ from DXA's.** Hologic's whole-body analysis separates the legs from the trunk with oblique
+  lines through the femoral necks, and the trunk from the arms with lines through the shoulder joints; its head region
+  ends under the chin. The MRI regions use horizontal planes at the hip- and shoulder-joint levels instead, so the
+  groin and the lower buttocks fall differently, and the MRI trunk also stops below the neck. DXA "fat" is all fat in
+  the region; the MRI fat here is subcutaneous + visceral (intermuscular fat is in HIT's lean label).
+- **Sensitivity, reported:** the leg/trunk boundary moved 5 cm up and 5 cm down along the body axis; if 3b's verdict
+  changes within that range, the result says the verdict depends on the region definition.
+- These differences mostly shift absolute values, which is why ranking is judged and bias only reported.
+
+**HIT is not used to tune anything.** Every modelling choice (predictors, targets, model form, measurement sites,
+region boundaries) is fixed above, on NHANES and on paper. HIT's MRI and its subjects' bodies are used once, for
+scoring, after approval.
 
 **Expected result (judged):**
 1. **The model is sound on NHANES (held-out half):**
    a. a replication of Lee 2017's practical equation (age, ethnicity, height, weight, waist) gives total fat mass R²
       within 0.03 of 0.90 (men) and 0.93 (women);
-   b. **CIRC adds to HW** for the trunk share of fat: R² higher by ≥ 0.15 per sex, and CIRC's trunk-share R² ≥ 0.35.
+   b. **CIRC adds to HW** for the trunk share of fat: R² higher by ≥ 0.15 per sex, with the 95 % bootstrap interval of
+      that gain (2000 resamples of held-out participants, paired) above zero, and CIRC's trunk-share R² ≥ 0.35.
 2. **The avatar's circumferences are plausible (reported, not judged):** on the HIT bodies, each SMPL circumference
    against the value HW-on-NHANES expects for that sex, height and weight: mean offset and r. No correction is
    fitted from this.
 3. **It carries over to MRI (all 398 HIT subjects, per sex):**
    a. CIRC predicts leg fat and trunk fat with Pearson r ≥ 0.75;
-   b. **where the fat sits:** CIRC's trunk share reaches r ≥ 0.5 **and** beats HW's by ≥ 0.15;
-   c. **no squeeze towards the average (HIT's failure):** the SD of CIRC's predicted trunk share across subjects is at
-      least half the MRI's.
-   Reported beside them, not judged: calibration slope and calibration-in-the-large (MRI regressed on prediction),
-   Bland–Altman bias and limits, and the lean-mass results.
+   b. **where the fat sits, the main comparison:** CIRC's trunk share reaches r ≥ 0.5 **and** beats HW's r by ≥ 0.15,
+      with the 95 % paired bootstrap interval of the gain (2000 resamples of subjects) above zero.
+   Reported beside them, not judged: the spread of the predictions against the MRI's (SD ratio; HIT's was 0.15–0.3,
+   a warning sign rather than a threshold fixed in advance), calibration slope and calibration-in-the-large (MRI
+   regressed on prediction), Bland–Altman bias and limits, the lean-mass results, and the boundary sensitivity below.
 4. **Reported only:** CIRC-WH on NHANES 2017–2018's held-out half and on HIT (hip measured on SMPL like the waist);
    CIRC on the Zenodo scanner girths against BIA fat %.
 
@@ -116,5 +134,6 @@ definitions differ from these, which is a further reason bias is not judged.
 DXA with waist; public microdata after registration), Shape Up! Adults and Kids (3D scans with DXA; by request to the
 authors), MrOS and Health ABC (older adults; DXA, waist and hip; NIA Aging Research Biobank), UK Biobank (MRI, DXA,
 body measures; approved researchers), the Pennington 3D-scan cohort (raw data offered by the authors).
-- **Before approval:** code may run on NHANES's training half (fitting only) and on 3 HIT subjects to check the
-  circumferences; no held-out or MRI comparison is computed.
+- **Before approval:** code may run on NHANES's training half (fitting only) and measure circumferences on synthetic
+  SMPL bodies (random shape parameters) to check the geometry. No HIT subject, no held-out NHANES data and no MRI
+  is touched.
