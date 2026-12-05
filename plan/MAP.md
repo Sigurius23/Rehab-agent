@@ -2,7 +2,7 @@
 
 # Plan map
 
-186 notes: 17 goals, 47 steps, 40 tests, 52 ideas, 30 decisions.
+188 notes: 17 goals, 48 steps, 41 tests, 52 ideas, 30 decisions.
 
 ## The engine
 
@@ -11,7 +11,7 @@ flowchart TB
   r(["A full-body digital twin that<br/>personalises to each person and adapts<br/>as they change"]):::goal_open
   p0(["Sense: measure the person's<br/>movement, forces and body<br/><i>3 done · 7 open · 1 blocked · 10 ideas · 4 decisions</i>"]):::goal_open
   r --> p0
-  p1(["Personalise: the person's own<br/>bones, shape, mass and muscles<br/><i>6 done · 4 open · 1 blocked · 10 ideas · 1 decision</i>"]):::goal_open
+  p1(["Personalise: the person's own<br/>bones, shape, mass and muscles<br/><i>6 done · 5 open · 1 blocked · 10 ideas · 1 decision</i>"]):::goal_open
   r --> p1
   p2(["Simulate: joint loads, muscle<br/>forces and contact for this<br/>body<br/><i>4 done · 7 open · 24 ideas · 1 decision</i>"]):::goal_open
   r --> p2
@@ -157,22 +157,23 @@ flowchart LR
   n17["One body across sessions: the<br/>person folder"]:::step_done
   n18["Body surface from depth, and mass<br/>distribution from DXA"]:::step_done
   n19(["Personalise: the person's own<br/>bones, shape, mass and muscles"]):::goal_open
-  n20["Recorded anatomy changes the<br/>model's geometry: alignment,<br/>anteversion, torsion, leg length<br/>tests ○1"]:::step_open
-  n21["Test the central bet: does a<br/>personalised model make one camera<br/>good enough?<br/>tests ✗1"]:::step_done
-  n22["Torsion, anteversion and<br/>personalised bone geometry as<br/>inferred values with provenance<br/>and uncertainty<br/>tests ○1"]:::step_open
-  n23["A personalised multi-segment foot,<br/>fitted separately for each foot<br/>tests ○1"]:::step_open
-  n24["First Tier-A subject: a<br/>personalised model from MRI or CT"]:::step_blocked
-  n25["Predict muscle and fat change from<br/>what and when the person eats<br/>tests ○1<br/><i>(Adapt)</i>"]:::external
-  n0 -. blocks .-> n24
-  n23 --> n1
+  n20["Tissue animation from training<br/>video (HIT fat and lean on the<br/>SKEL skeleton)<br/>tests ○1"]:::step_open
+  n21["Recorded anatomy changes the<br/>model's geometry: alignment,<br/>anteversion, torsion, leg length<br/>tests ○1"]:::step_open
+  n22["Test the central bet: does a<br/>personalised model make one camera<br/>good enough?<br/>tests ✗1"]:::step_done
+  n23["Torsion, anteversion and<br/>personalised bone geometry as<br/>inferred values with provenance<br/>and uncertainty<br/>tests ○1"]:::step_open
+  n24["A personalised multi-segment foot,<br/>fitted separately for each foot<br/>tests ○1"]:::step_open
+  n25["First Tier-A subject: a<br/>personalised model from MRI or CT"]:::step_blocked
+  n26["Predict muscle and fat change from<br/>what and when the person eats<br/>tests ○1<br/><i>(Adapt)</i>"]:::external
+  n0 -. blocks .-> n25
+  n24 --> n1
   n19 --> n2
   n19 --> n3
   n4 -.-o n3
   n5 -.-o n2
   n6 -.-o n3
   n7 -.-o n3
-  n8 -.-o n23
-  n9 -.-o n23
+  n8 -.-o n24
+  n9 -.-o n24
   n10 -.-o n3
   n11 -.-o n3
   n12 -.-o n3
@@ -186,9 +187,10 @@ flowchart LR
   n3 --> n21
   n3 --> n22
   n3 --> n23
-  n2 --> n24
-  n16 -. needed by .-> n25
-  n18 -. needed by .-> n25
+  n3 --> n24
+  n2 --> n25
+  n16 -. needed by .-> n26
+  n18 -. needed by .-> n26
   classDef goal_open fill:#e1d5f5,stroke:#555,color:#111
   classDef goal_done fill:#c8e6c9,stroke:#555,color:#111
   classDef step_open fill:#ffffff,stroke:#555,color:#111
@@ -526,6 +528,7 @@ Open steps whose dependencies are done and that no open decision blocks.
 - [[sole-rebuild-reproducibility]]: Boards and the self-test model rebuild identically on another machine
 - [[sole-share-diagnostic]]: Why the left/right share fails: centre of mass or foot contact
 - [[sole-spacing-converge]]: Contact spacing converged for regional shares
+- [[tissue-animation]]: Tissue animation from training video (HIT fat and lean on the SKEL skeleton)
 - [[twin-anatomy-into-geometry]]: Recorded anatomy changes the model's geometry: alignment, anteversion, torsion, leg length
 - [[twin-bone-geometry]]: Torsion, anteversion and personalised bone geometry as inferred values with provenance and uncertainty
 - [[twin-personalised-foot]]: A personalised multi-segment foot, fitted separately for each foot
@@ -573,6 +576,7 @@ Open steps whose dependencies are done and that no open decision blocks.
 | [[t-spacing-convergence]] | failed | n/a | The largest change between the two finest spacings is at most 1.0 point for every share and paired difference, shrinking each step | Not converged: 1.67 points from 3.75 to 2.5 mm. Shrinking: yes. Paired differences within 0.89 |
 | [[t-spacing-finer]] | planned |  | The same criterion as the first convergence test, met at the next finer pair of spacings |  |
 | [[t-suit-ble]] | planned |  |  |  |
+| [[t-tissue-hit-mri]] | planned |  | Proposal: with the person's own body shape HIT's subcutaneous-fat fraction tracks MRI (r >= 0.80 per sex, MAE <= 5 points); from sex, height and mass alone r >= 0.60 and MAE <= 6, better than the sex average; the trunk-vs-legs split follows MRI with the own shape (r >= 0.5) but not from height and mass alone (r < 0.5); on LabValidation the same person's videos agree within 1 point (ICC >= 0.9) |  |
 | [[t-twin-bet-scaled-model]] | failed | no | Proposal: if personalisation is what makes one camera good enough, the one-camera route's sagittal hip error at lag 0 falls by at least half and its knee error by at least a third, against the same route with the height-scaled body | Not met (2026-11-16): with the mocap-scaled body the one-camera route's sagittal hip error at lag 0 rises +8 % and its knee error +10 % (89 trials, 9 subjects); HSMR and the augmenter route change by under 1.3 deg |
 
 ## Open decisions
