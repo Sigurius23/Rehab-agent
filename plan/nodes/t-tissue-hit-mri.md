@@ -22,6 +22,10 @@ subjects, so on them only consistency can be tested.
   HIT was not trained on. Each has a whole-body MRI segmented into lean tissue, subcutaneous fat (AT), visceral fat
   (VAT) and bone, and the SMPL body fitted to it. Local only: `~/rehab-agent-data/kinematics/hit/dataset/hf_test`
   (23 MB). No subject ids or images go into the repository, only aggregates.
+  Checked 2026-12-05 against the official release `hit_dataset_v1.0.zip` (the owner's copy from the HIT site): all
+  40 test subjects match on their SMPL fit, and their MRI labels are identical voxel for voxel. Only the file
+  numbering differs. The official files already store the scan as (rows, columns, slices), which confirms the
+  transpose used here.
 - **Consistency:** the LabValidation HSMR sequences from the benchmark (round 2, stored frames, one camera), 9
   subjects with video, all their trials, with each subject's recorded sex, height and mass.
 
