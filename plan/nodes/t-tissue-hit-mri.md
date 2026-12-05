@@ -1,7 +1,7 @@
 ---
 type: "test"
 title: "Fat from body shape against MRI, and its consistency across videos"
-status: "planned"
+status: "running"
 area: "person-model"
 parent: "[[tissue-animation]]"
 expected: "Proposal: with the person's own body shape HIT's subcutaneous-fat fraction tracks MRI (r >= 0.80 per sex, MAE <= 5 points); from sex, height and mass alone r >= 0.60 and MAE <= 6, better than the sex average; the trunk-vs-legs split follows MRI with the own shape (r >= 0.5) but not from height and mass alone (r < 0.5); on LabValidation the same person's videos agree within 1 point (ICC >= 0.9)"
@@ -10,7 +10,7 @@ updated: "2026-12-05"
 ---
 # Fat from body shape against MRI, and its consistency across videos
 
-**Proposed 2026-12-05; needs the owner's approval before anything is scored.**
+The expected result above was approved by the owner on 2026-12-05, as written, before the run.
 
 **Question.** How much of a person's fat distribution can this pipeline know? A training video gives at best the
 body's outer shape, and in practice one camera's shape is weak (HSMR's shapes sit close to average), so the inputs

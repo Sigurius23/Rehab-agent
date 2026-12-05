@@ -157,7 +157,7 @@ flowchart LR
   n17["One body across sessions: the<br/>person folder"]:::step_done
   n18["Body surface from depth, and mass<br/>distribution from DXA"]:::step_done
   n19(["Personalise: the person's own<br/>bones, shape, mass and muscles"]):::goal_open
-  n20["Tissue animation from training<br/>video (HIT fat and lean on the<br/>SKEL skeleton)<br/>tests ○1"]:::step_open
+  n20["Tissue animation from training<br/>video (HIT fat and lean on the<br/>SKEL skeleton)<br/>tests ▶1"]:::step_open
   n21["Recorded anatomy changes the<br/>model's geometry: alignment,<br/>anteversion, torsion, leg length<br/>tests ○1"]:::step_open
   n22["Test the central bet: does a<br/>personalised model make one camera<br/>good enough?<br/>tests ✗1"]:::step_done
   n23["Torsion, anteversion and<br/>personalised bone geometry as<br/>inferred values with provenance<br/>and uncertainty<br/>tests ○1"]:::step_open
@@ -576,7 +576,7 @@ Open steps whose dependencies are done and that no open decision blocks.
 | [[t-spacing-convergence]] | failed | n/a | The largest change between the two finest spacings is at most 1.0 point for every share and paired difference, shrinking each step | Not converged: 1.67 points from 3.75 to 2.5 mm. Shrinking: yes. Paired differences within 0.89 |
 | [[t-spacing-finer]] | planned |  | The same criterion as the first convergence test, met at the next finer pair of spacings |  |
 | [[t-suit-ble]] | planned |  |  |  |
-| [[t-tissue-hit-mri]] | planned |  | Proposal: with the person's own body shape HIT's subcutaneous-fat fraction tracks MRI (r >= 0.80 per sex, MAE <= 5 points); from sex, height and mass alone r >= 0.60 and MAE <= 6, better than the sex average; the trunk-vs-legs split follows MRI with the own shape (r >= 0.5) but not from height and mass alone (r < 0.5); on LabValidation the same person's videos agree within 1 point (ICC >= 0.9) |  |
+| [[t-tissue-hit-mri]] | running |  | Proposal: with the person's own body shape HIT's subcutaneous-fat fraction tracks MRI (r >= 0.80 per sex, MAE <= 5 points); from sex, height and mass alone r >= 0.60 and MAE <= 6, better than the sex average; the trunk-vs-legs split follows MRI with the own shape (r >= 0.5) but not from height and mass alone (r < 0.5); on LabValidation the same person's videos agree within 1 point (ICC >= 0.9) |  |
 | [[t-twin-bet-scaled-model]] | failed | no | Proposal: if personalisation is what makes one camera good enough, the one-camera route's sagittal hip error at lag 0 falls by at least half and its knee error by at least a third, against the same route with the height-scaled body | Not met (2026-11-16): with the mocap-scaled body the one-camera route's sagittal hip error at lag 0 rises +8 % and its knee error +10 % (89 trials, 9 subjects); HSMR and the augmenter route change by under 1.3 deg |
 
 ## Open decisions
