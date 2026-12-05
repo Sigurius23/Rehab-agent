@@ -47,3 +47,10 @@ tissue on the person's left half | HIT's subcutaneous fat coloured by thickness 
   (`t-tissue-hit-mri`) is what checks HIT's numbers.
 - Known limits: feet are held on a floor (wrong in a jump's flight phase); where the fat layer is too thin for HIT's
   surface extraction (shins, feet, hands, face) grey skin shows; the root is not translated, so walking stays in place.
+
+**What the MRI test changes (2026-12-05, `t-tissue-hit-mri`, not met).** HIT's fat estimate follows the person's sex,
+height and mass; their detailed shape adds almost nothing (r 0.98), and it compresses people towards the cohort
+average (between-person SD 1–2 points against 7 in MRI). The animation therefore shows a plausible fat pattern for
+a body of that sex, height and mass, labelled as such, not a measured personal pattern. A personal pattern needs a
+measurement (DXA regional fat, or MRI), which the person model can already take (`person dxa`), or a better shape-to-
+fat model.
