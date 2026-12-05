@@ -69,3 +69,10 @@ person (HSMR's shapes sit near the average), so the avatar is used to show, not 
   ISO 20685-1), not an input.
 - The animation's labels say which source set the amounts: "measured (DXA, date)", "estimated from tape
   measurements", or "typical for this sex, height and weight (HIT)".
+
+**NHANES regional test (2026-12-05, `t-tissue-nhanes-regional`, not met).** Tape circumferences carry where the fat
+sits in NHANES (trunk-share R² 0.20 → 0.51 / 0.65). Circumferences measured on SMPL bodies do not: they follow height
+and weight (r 0.99), so on the HIT MRI subjects they add nothing for men and +0.10 for women. The regional amounts in
+the animation therefore come from DXA or a **tape** (the NHANES CIRC model, coefficients in
+`validation/results/tissue_nhanes_models.json`), never from the avatar. Whether tape-based predictions hold against
+MRI or DXA outside NHANES is still open.

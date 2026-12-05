@@ -1,10 +1,13 @@
 ---
 type: "test"
 title: "Regional fat from body circumferences: trained on NHANES DXA, tested on HIT's MRI"
-status: "running"
+status: "failed"
 area: "person-model"
 parent: "[[tissue-animation]]"
 expected: "Proposal: on NHANES's held-out half the circumference model matches Lee 2017 and adds >= 0.15 R2 over height and weight for the trunk share of fat; on all 398 HIT MRI subjects, with circumferences measured on their SMPL bodies, leg and trunk fat reach r >= 0.75 per sex, and the trunk share reaches r >= 0.5 and beats height and weight by >= 0.15 per sex"
+result: "Not met (2026-12-05): checks 1 and 3a pass (NHANES: circumferences raise trunk-share R2 0.20 -> 0.51 men, 0.22 -> 0.65 women; MRI: leg and trunk fat r 0.86-0.97); 3b fails (MRI trunk share: men gain +0.00 [-0.04, 0.05], women +0.10 [0.06, 0.13], below 0.15). Check 2: SMPL circumferences follow height and weight (r 0.99), with a quarter of real people's spread, so the avatar cannot stand in for a tape"
+fresh: "no"
+record: "validation/results/tissue_nhanes_hit.json"
 source: "owner 2026-12-05"
 updated: "2026-12-05"
 ---
@@ -87,6 +90,8 @@ to the mean shoulder-joint level, from the subject's fitted SMPL joints). Fat = 
   changes within that range, the result says the verdict depends on the region definition.
 - These differences mostly shift absolute values, which is why ranking is judged and bias only reported.
 
+- Not fresh: 40 of the 398 HIT subjects (the test split) were scored in [[t-tissue-hit-mri]]; nothing from that test fed into these models or sites. NHANES's held-out half was unseen.
+
 **HIT is not used to tune anything.** Every modelling choice (predictors, targets, model form, measurement sites,
 region boundaries) is fixed above, on NHANES and on paper. HIT's MRI and its subjects' bodies are used once, for
 scoring, after approval.
@@ -141,3 +146,71 @@ body measures; approved researchers), the Pennington 3D-scan cohort (raw data of
 - **Before approval:** code may run on NHANES's training half (fitting only) and measure circumferences on synthetic
   SMPL bodies (random shape parameters) to check the geometry. No HIT subject, no held-out NHANES data and no MRI
   is touched.
+
+**Result (2026-12-05): the expected result is not met. Checks 1 and 3a pass; 3b fails.**
+Figures: `validation/results/tissue_nhanes_models.json` (models and NHANES checks), `tissue_nhanes_hit.json` (HIT,
+aggregates only), `tissue_nhanes_posthoc_50betas.json`; scripts: `validation/runs/tissue_hit/` (`nhanes_regional.py`,
+`circumferences.py` frozen in 913b957 before any HIT subject was measured, `score_nhanes_hit.py`).
+- **One fix before any judged number:** SAS transport files store zero as about 5e-79, so the first run counted every
+  scan as imputed and produced no held-out numbers. The flags are now rounded (913b957).
+
+**Check 1, NHANES held-out half, observed scans only (2,820 men, 2,582 women; 17 % / 20 % of participants had
+imputed scans): pass.**
+
+| | Men HW → CIRC (R²) | Women HW → CIRC (R²) |
+|---|---|---|
+| Lee replication, total fat (target 0.90 / 0.93 ± 0.03) | 0.898 | 0.941 |
+| leg fat | 0.67 → 0.72 | 0.73 → 0.84 |
+| trunk fat | 0.79 → 0.90 | 0.88 → 0.93 |
+| leg lean | 0.70 → 0.84 | 0.77 → 0.82 |
+| trunk lean | 0.84 → 0.85 | 0.80 → 0.82 |
+| **trunk share** | **0.20 → 0.51**, gain +0.30 [0.28, 0.33] | **0.22 → 0.65**, gain +0.43 [0.40, 0.45] |
+
+Per cycle (trunk share, CIRC): men 0.48–0.52, women 0.58–0.71 across the four cycles. Over all participants, averaged
+over implicates: 0.48 / 0.59.
+
+**Check 2, SMPL circumferences on the HIT bodies (reported).** Each correlates r 0.98–1.00 with what NHANES expects
+from that sex, height and weight. The spread beyond height and weight is 0.4–1.5 cm (men) and 0.6–1.5 cm (women),
+against 1.8–5.4 cm and 1.9–6.2 cm in NHANES. Mean offsets: within 2 cm except women's waist (+6.8 cm; the SMPL site
+sits higher or the body is fuller there than NHANES's iliac-crest site).
+
+**Check 3, all 398 HIT subjects (157 men, 241 women), planned boundary.**
+
+| | Men: HW r | CIRC r [95 % CI] | Women: HW r | CIRC r [95 % CI] |
+|---|---|---|---|---|
+| leg fat | 0.86 | 0.86 [0.82, 0.90] | 0.92 | 0.93 [0.91, 0.95] |
+| trunk fat | 0.96 | 0.96 [0.94, 0.97] | 0.97 | 0.97 [0.96, 0.98] |
+| leg lean | 0.74 | 0.74 | 0.82 | 0.82 |
+| trunk lean | 0.87 | 0.87 | 0.89 | 0.89 |
+| **trunk share** | 0.69 | 0.70 [0.60, 0.77] | 0.68 | **0.78** [0.73, 0.83] |
+| trunk-share gain CIRC − HW | | **+0.004** [−0.04, 0.05] | | **+0.10** [0.06, 0.13] |
+
+| # | Expected | Result |
+|---|---|---|
+| 1a | Lee replication within 0.03 | **Pass** (0.898 / 0.941) |
+| 1b | trunk-share gain ≥ 0.15 with interval > 0, CIRC R² ≥ 0.35 | **Pass** (+0.30 / +0.43; 0.51 / 0.65) |
+| 3a | leg and trunk fat r ≥ 0.75 per sex | **Pass** (0.86–0.97) |
+| 3b | trunk share r ≥ 0.5 and gain ≥ 0.15, interval > 0 | **Fail:** men no gain; women a real gain (+0.10) but below 0.15 |
+
+- **Boundary sensitivity:** with the leg/trunk boundary 5 cm down or up, men's gain stays at −0.00 / +0.01 and
+  women's at +0.08 / +0.11; 3b's verdict does not depend on the region definition.
+- **Reported:** predicted trunk share is squeezed towards the average (SD ratio 0.33 men, 0.46 women; calibration
+  slope 2.1 / 1.7), and regional fat less so (0.60–0.72). Lean is overestimated by 2–6 kg per region (DXA lean
+  includes what MRI labels differently). The waist + hip model (2017–2018) reaches trunk share r 0.73 / 0.80 on HIT.
+  Zenodo (scanner girths, BIA reference): CIRC's fat % r 0.84 / 0.78 against HW's 0.67 / 0.75.
+- **A surprise:** height and weight alone predict the MRI trunk share far better in HIT (r 0.68–0.69) than in NHANES
+  (R² 0.20, r ≈ 0.45). Part of the reason may be the region definitions; it is not resolved here.
+
+**What it means.**
+- **Tape measurements carry where the fat sits, in NHANES.** That part holds clearly.
+- **The avatar cannot stand in for the tape.** SMPL bodies fitted to these MRIs vary in girth only with overall size;
+  the individual shape a tape picks up is not in them. So check 3 tests avatar circumferences, which carry almost no
+  information, and cannot tell whether real tape measurements would carry over to MRI. Women keep a real gain even so.
+- **This supports the plan change of 2026-12-05:** tape as the input, the avatar for display. What is still untested is
+  tape measurements against an MRI or DXA cohort other than NHANES; that needs such data (Shape Up!, KNHANES, UK
+  Biobank, or own measurements).
+
+**Post hoc (written after the result): all 50 fitted shape parameters instead of 10.**
+`posthoc_nhanes_50betas.py`, `validation/results/tissue_nhanes_posthoc_50betas.json`. The spread beyond height and
+weight stays at 0.4–1.6 cm (men) and 0.5–1.8 cm (women); the trunk-share gain stays at +0.01 [−0.03, 0.05] (men) and
++0.11 [0.08, 0.15] (women). The missing variation is not in the extra parameters either.
