@@ -54,3 +54,18 @@ average (between-person SD 1–2 points against 7 in MRI). The animation therefo
 a body of that sex, height and mass, labelled as such, not a measured personal pattern. A personal pattern needs a
 measurement (DXA regional fat, or MRI), which the person model can already take (`person dxa`), or a better shape-to-
 fat model.
+
+**Plan changed 2026-12-05 (owner): where each number comes from.** The video's body shape is too weak to measure a
+person (HSMR's shapes sit near the average), so the avatar is used to show, not to measure:
+
+| Purpose | Input | How it is checked |
+|---|---|---|
+| The owner's own animation | **DXA once** (regional fat and lean; `person dxa`) + height, weight | A measurement; nothing to validate. Booking it is the owner's call |
+| Other people, or between DXA scans | **Tape:** waist, thigh, calf, upper arm (`docs/tape-measurements.md`, NHANES's protocol) + height, weight → the NHANES regional model | [[t-tissue-nhanes-regional]] (the model); the tape removes the avatar-versus-tape gap |
+| Where the fat sits **within** each region | HIT's 3D layout, scaled region by region to the numbers above | [[t-tissue-display-pattern]] (planned) |
+| Motion | The training video → HSMR → SKEL | The kinematics benchmark |
+
+- Avatar circumferences stay a research question (they would need 40 or more people measured by tape and phone,
+  ISO 20685-1), not an input.
+- The animation's labels say which source set the amounts: "measured (DXA, date)", "estimated from tape
+  measurements", or "typical for this sex, height and weight (HIT)".

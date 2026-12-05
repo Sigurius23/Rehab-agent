@@ -60,6 +60,10 @@ values (bias over 10 % for leg and visceral fat), so ranking is judged here and 
 - Targets, each its own model: leg fat, trunk fat, leg lean and trunk lean mass (kg, DXA lean without bone), and the
   **trunk share** = trunk fat / (trunk + leg fat), in percent.
 
+**In use, the circumferences come from a tape** (`docs/tape-measurements.md`, NHANES's protocol). HIT has no tape
+measurements, so here they are measured on each subject's SMPL body fitted to the MRI: a stand-in for tape, whose
+own offsets check 2 reports.
+
 **Circumferences on an SMPL body** (`circumferences.py`, written and checked on synthetic shapes before the run):
 the standing (zero-pose) body of the subject's sex and shape parameters, cut by planes, with the perimeter of the
 convex hull of each cut (a tape bridges hollows):
