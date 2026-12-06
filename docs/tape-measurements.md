@@ -9,6 +9,12 @@ home with one helper.
 **Status:** this protocol has not been tested at home. How far self- or helper-measured values differ from a trained
 examiner's is not measured here; repeat each measurement and use the average.
 
+What published studies say about self-measurement (checked 2026-12-06): waist is reliable when people follow written
+instructions (self vs technician ICC 0.97, mean difference under 0.2 cm, 41 women; Barrios et al., BMC Med Res
+Methodol 2016). Upper arm and calf are weaker (ICC down to 0.71 for the upper arm, and self-measured calf reads low
+in larger calves; Kushi et al. 1988, postmenopausal women by mail). No study of self-measured thigh was found. Hence
+the helper for arm and thigh, and repeat measurements.
+
 ## What you need
 - A flexible, non-stretch tape measure (fibreglass or steel), in centimetres.
 - A washable skin marker or eyeliner pencil.

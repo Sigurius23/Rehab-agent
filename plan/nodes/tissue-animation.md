@@ -76,3 +76,19 @@ and weight (r 0.99), so on the HIT MRI subjects they add nothing for men and +0.
 the animation therefore come from DXA or a **tape** (the NHANES CIRC model, coefficients in
 `validation/results/tissue_nhanes_models.json`), never from the avatar. Whether tape-based predictions hold against
 MRI or DXA outside NHANES is still open.
+
+**Tape and DXA drive the fat display (2026-12-06).** `animate/tape_tissue.py` turns a tape session (height, weight,
+waist, thigh, calf, upper arm) into leg and trunk fat and lean with the NHANES CIRC model, and the same person's
+size-only prediction (HW). The ratio TAPE / HW per region is the person's departure from people of their sex and
+size; `render.py --tape` multiplies HIT's fat-layer thickness by it in the legs and in the trunk (smoothed across the
+boundary; head and arms unchanged; the body outline is not changed). A DXA record (`person dxa` format) gives the
+ratio measured / HW instead, labelled "measured (DXA, date)". The panel prints the two percentages and, for tape,
+that real differences are larger (the model's predictions spread people 0.33–0.46 times as much as DXA).
+- Each circumference is compared with what NHANES people of that sex, height and weight measure; more than 3 SD away
+  is flagged as a likely measuring error. Ages outside 20–69 are flagged.
+- Not checked: whether the scaled pattern looks right to a viewer, or matches a scan (t-tissue-display-pattern);
+  home-taken tape against an examiner's; tape models against DXA or MRI outside NHANES.
+- Research 2026-12-06: no published model in 2026 combines monocular video with validated regional fat. Shape-based
+  regional prediction remains the Fenland 3D-shape work (npj Digit Med 2024; needs a phone scan, not video). The
+  Shepherd/Heymsfield manifold regression (AJCN 2022) builds a 3D body from sex, height, weight, age and
+  circumferences: a possible later step to make the avatar's outline follow the tape too.

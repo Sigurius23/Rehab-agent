@@ -12,6 +12,7 @@ which runs in the HSMR environment (it needs SKEL). Model files, data and output
 | `animate/person_shape.py` | step 0: the person's shape from HSMR + sex, height, mass → `person.json` |
 | `animate/skel_frames.py` | step 1 (HSMR env): SKEL skin and bones per frame → `frames.npz` |
 | `animate/render.py` | step 2: HIT tissue surfaces posed per frame, rendered beside the video → MP4, PNG, GLB |
+| `animate/tape_tissue.py` | step 1b (plain numpy): leg and trunk fat/lean from tape (NHANES model) or from a DXA record, as factors against the size-only prediction → `tape_tissue.json` |
 
 ```
 H=~/rehab-agent-data/kinematics/envs/hit/bin/python
@@ -20,4 +21,8 @@ $H animate/person_shape.py --seq skel_seq.npz --sex f --height 1.60 --mass 60 --
   ~/rehab-agent-data/kinematics/envs/hsmr/bin/python <repo>/validation/runs/tissue_hit/animate/skel_frames.py \
   --seq skel_seq.npz --person person.json --skel-dir data_inputs/body_models/skel --out frames.npz)
 PYOPENGL_PLATFORM=egl $H animate/render.py --person person.json --frames frames.npz --video in.avi --out clip.mp4
+# regional amounts from tape (docs/tape-measurements.md) or from a DXA scan:
+python3 animate/tape_tissue.py --tape tape.json --out tape_tissue.json
+python3 animate/tape_tissue.py --dxa dxa.json --sex f --height-cm 160 --weight-kg 60 --out tape_tissue.json
+PYOPENGL_PLATFORM=egl $H animate/render.py ... --tape tape_tissue.json
 ```

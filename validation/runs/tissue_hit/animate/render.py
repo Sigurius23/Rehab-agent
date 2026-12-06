@@ -9,7 +9,9 @@
    its lowest skin point sits at floor level (wrong during the flight phase of a jump).
 
 Writes the MP4 (H.264 through imageio-ffmpeg), a PNG of the middle frame, a GLB of that frame for a 3D viewer, and
-a JSON with the fit residuals. Tier C: an estimate from body shape; "lean" includes muscle, organs and visceral fat.
+a JSON with the fit residuals. With --tape (tape_tissue.py), the fat layer's thickness in the legs and the trunk is
+multiplied by the tape model's factor for that region (TAPE / size-only prediction, smoothed across the boundaries;
+head and arms unchanged); the colours change, the body outline does not. Tier C: an estimate from body shape; "lean" includes muscle, organs and visceral fat.
 """
 from __future__ import annotations
 
@@ -107,7 +109,38 @@ def tissue_meshes(hit, betas):
         parts = m.split(only_watertight=False)
         keep = [p for p in parts if np.median(-sdf(np.asarray(p.vertices))) < 0.025]   # pysdf: positive inside
         meshes[k] = trimesh.util.concatenate(keep) if keep else m
-    return meshes
+    cano = {'verts': xpose.vertices[0].cpu().numpy().astype(float), 'joints': xpose.joints[0].cpu().numpy().astype(float),
+            'lbs_weights': hit.hl.smpl.smpl.lbs_weights.cpu().numpy()}
+    return meshes, cano
+
+
+OTHER_PARTS = [12, 15] + list(range(16, 24))     # SMPL neck, head and arms: no tape prediction, left as HIT has them
+
+
+def tape_fat_factor(fat_mesh, cano, factors, smooth_iters=30):
+    """Per fat-layer vertex: the tape model's leg or trunk factor (tape_tissue.py), 1 on the head and arms.
+
+    Each vertex takes the body part of its nearest canonical SMPL vertex; legs and trunk are split at the hip level
+    as in the NHANES test. The factor is then averaged over mesh neighbours so there is no seam at the boundaries."""
+    import scipy.sparse as sp
+    from scipy.spatial import cKDTree
+    v = np.asarray(fat_mesh.vertices)
+    near = cKDTree(cano['verts']).query(v)[1]
+    part = cano['lbs_weights'][near].argmax(1)
+    reg = ht.region_of(v, cano['joints'])
+    f = np.ones(len(v))
+    body = ~np.isin(part, OTHER_PARTS)
+    f[body & (reg == 0)] = factors['legs']
+    f[body & (reg == 1)] = factors['trunk']
+    e = np.asarray(fat_mesh.edges_unique)
+    A = sp.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])),
+                      shape=(len(v), len(v))).tocsr()
+    A = A + sp.identity(len(v), format='csr')
+    A = sp.diags(1.0 / np.asarray(A.sum(1)).ravel()) @ A
+    for _ in range(smooth_iters):
+        f = A @ f
+    return f, {'legs': int((body & (reg == 0)).sum()), 'trunk': int((body & (reg == 1)).sum()),
+               'head_arms': int((~body | (reg < 0)).sum())}
 
 
 def main():
@@ -118,6 +151,8 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--size', type=int, default=720, help='output height in pixels')
     ap.add_argument('--max-frames', type=int)
+    ap.add_argument('--tape', help='tape_tissue.json: scale the fat layer by the tape model (legs, trunk)')
+    ap.add_argument('--tag', default='', help='short label drawn on the fat panel (e.g. which tape input)')
     a = ap.parse_args()
     os.environ.setdefault('PYOPENGL_PLATFORM', 'egl')
     import cv2
@@ -133,7 +168,8 @@ def main():
     n = len(skin) if a.max_frames is None else min(len(skin), a.max_frames)
     skin = skin[:n]
     hit = ht.Hit(person['gender'], compression=False)
-    meshes = tissue_meshes(hit, person['betas'])
+    meshes, cano = tissue_meshes(hit, person['betas'])
+    tape = json.load(open(a.tape)) if a.tape else None
     print(f'tissue surfaces {time.time() - t0:.0f}s', {k: len(m.vertices) for k, m in meshes.items()}, flush=True)
     # fat map: each point of the fat layer coloured by its distance to the lean tissue (the layer's local thickness
     # on the outer surface; ~0 on the inner surface, which the opaque outer surface hides)
@@ -141,6 +177,10 @@ def main():
     from scipy.spatial import cKDTree
     thick_mm = 1000 * cKDTree(np.asarray(meshes['lean'].vertices)).query(np.asarray(meshes['fat'].vertices))[0]
     cmap = colormaps['YlOrRd']
+    tape_counts = None
+    if tape:                     # the fat layer's local thickness scaled region by region (display only; shape kept)
+        fac, tape_counts = tape_fat_factor(meshes['fat'], cano, tape['fat_factor'])
+        thick_mm = thick_mm * fac
     fat_srgb = cmap(np.clip(thick_mm / FAT_MAX_MM, 0, 1)).astype(np.float32)
     fat_rgba = linear(fat_srgb)
     fit = fit_smpl_poses(hit, person['betas'], skin)
@@ -239,6 +279,15 @@ def main():
         put(mus, 'skeleton + lean tissue (one side)', 24)
         put(mus, 'lean = muscle, organs, visceral fat', 44, 0.42)
         put(fatp, 'subcutaneous fat thickness', 24)
+        if tape:
+            ff = tape['fat_factor']
+            put(fatp, 'legs/trunk: ' + tape.get('label', 'estimated from tape measurements'), 44, 0.42)
+            put(fatp, f'vs people of the same sex, height, weight:', H - 96, 0.42)
+            put(fatp, f'trunk fat {100 * (ff["trunk"] - 1):+.0f} %   leg fat {100 * (ff["legs"] - 1):+.0f} %', H - 76, 0.42)
+            if tape.get('source', 'tape') == 'tape':
+                put(fatp, '(NHANES model; real differences are larger)', H - 56, 0.38)
+        if a.tag:
+            put(fatp, a.tag, H - 34, 0.42)
         bar = (cmap(np.linspace(1, 0, 200))[:, :3] * 255).astype(np.uint8)      # sRGB, drawn directly
         fatp[60:260, W - 34:W - 20] = bar[:, None, :]
         put_r = lambda txt, y: cv2.putText(fatp, txt, (W - 92, y), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (30, 30, 30), 1,
@@ -246,7 +295,9 @@ def main():
         put_r(f'{FAT_MAX_MM:.0f}+ mm', 70)
         put_r('0 mm', 260)
         frame = np.ascontiguousarray(np.concatenate([left, mus, fatp], 1))
-        cv2.putText(frame, 'Estimate from body shape, height and mass (HIT model, Tier C) - not a measurement',
+        foot = ('Fat: HIT layout, leg/trunk amount ' + ('from DXA' if tape.get('source') == 'dxa' else
+                'from tape (NHANES model) - estimate, not a scan')) if tape else 'Estimate from body shape, height and mass (HIT model, Tier C) - not a measurement'
+        cv2.putText(frame, foot,
                     (left.shape[1] + 10, H - 12), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (60, 60, 60), 1, cv2.LINE_AA)
         frame = frame[:, : frame.shape[1] // 8 * 8]
         writer.append_data(frame)
@@ -273,6 +324,8 @@ def main():
                'tissue_vertices': {k: len(m.vertices) for k, m in meshes.items()},
                'fat_thickness_mm_outer_p50_p95': [float(np.percentile(thick_mm[thick_mm > 2], 50)),
                                                   float(np.percentile(thick_mm[thick_mm > 2], 95))],
+               'tape': None if not tape else {'file': os.path.abspath(a.tape), 'fat_factor': tape['fat_factor'],
+                                              'vertices_per_region': tape_counts, 'warnings': tape['warnings']},
                'seconds': time.time() - t0}, open(os.path.splitext(a.out)[0] + '_info.json', 'w'), indent=1)
     print(f'done {time.time() - t0:.0f}s -> {a.out}')
 
