@@ -2,14 +2,18 @@
 
     PYOPENGL_PLATFORM=egl python render.py --person person.json --frames frames.npz --video in.avi --out clip.mp4
 
-1. HIT (no lying compression) makes the person's subcutaneous-fat and lean-tissue surfaces in its canonical pose.
-2. Per frame, an SMPL pose of the person's own body is fitted to SKEL's skin (same sex, same shape, same topology),
-   and HIT's own skinning poses the tissue surfaces with it.
-3. SKEL's bones are drawn from their per-frame rigid transforms. Feet are kept on a floor: each frame is shifted so
-   its lowest skin point sits at floor level (wrong during the flight phase of a jump).
+1. HIT (no lying compression) makes the person's fat, lean and bone surfaces in its canonical pose. The fat map is
+   drawn on the person's own skin (SMPL): at each skin vertex, the distance to the nearer of HIT's lean tissue and
+   bone (2026-12-06; drawing HIT's fat surface itself left holes where it dips under the skin, and fragments on the
+   face). Head, hands and feet are plain skin.
+2. Per frame, an SMPL pose of the person's own body is fitted to SKEL's skin (same sex, same shape, same topology);
+   the skin follows it, and HIT's own skinning poses the lean surface.
+3. SKEL's bones are drawn from their per-frame rigid transforms. Vertical position: each frame's lowest skin point
+   sits on the floor, unless --seq is given and the video puts it clearly higher (a box, a jump's flight):
+   then it sits at the height the camera track gives (see `heights_from_track`), drawn over a floor plane.
 
 Writes the MP4 (H.264 through imageio-ffmpeg), a PNG of the middle frame, a GLB of that frame for a 3D viewer, and
-a JSON with the fit residuals. With --tape (tape_tissue.py), the fat layer's thickness in the legs and the trunk is
+a JSON with the fit residuals. With --tape (tape_tissue.py), the fat thickness in the legs and the trunk is
 multiplied by the tape model's factor for that region (TAPE / size-only prediction, smoothed across the boundaries;
 head and arms unchanged); the colours change, the body outline does not. Tier C: an estimate from body shape; "lean" includes muscle, organs and visceral fat.
 """
@@ -28,6 +32,7 @@ import hit_tools as ht  # noqa: E402
 
 COLOURS = {'bone': (0.93, 0.90, 0.82, 1.0), 'lean': (0.72, 0.20, 0.20, 1.0), 'fat': (0.98, 0.78, 0.25, 1.0)}
 FAT_MAX_MM = 40.0
+FAT_GATE_M = 0.025
 SKIN_RGBA = (0.82, 0.82, 0.82, 1.0)
 
 
@@ -98,7 +103,7 @@ def tissue_meshes(hit, betas):
     with torch.no_grad():
         xpose = smpl.forward(betas=b, body_pose=smpl.x_cano().to(hit.device), global_orient=None, transl=None)
     meshes = {}
-    for name, ci in (('lean', 1), ('fat', 2)):
+    for name, ci in (('lean', 1), ('fat', 2), ('bone', 3)):
         with torch.no_grad():
             meshes[name] = hit.hl.hit_model.extract_mesh(xpose, channel=ci, grid_res=64, use_mise=True,
                                                          mise_resolution0=32, mise_depth=3, batch=None,
@@ -112,6 +117,36 @@ def tissue_meshes(hit, betas):
     cano = {'verts': xpose.vertices[0].cpu().numpy().astype(float), 'joints': xpose.joints[0].cpu().numpy().astype(float),
             'lbs_weights': hit.hl.smpl.smpl.lbs_weights.cpu().numpy()}
     return meshes, cano
+
+
+PLAIN_PARTS = [15, 7, 8, 10, 11, 20, 21, 22, 23]  # SMPL head, ankles/feet, hands: shown as plain skin in the fat map
+
+
+def smooth_on_mesh(mesh, values, iters):
+    import scipy.sparse as sp
+    e = np.asarray(mesh.edges_unique)
+    nv = len(mesh.vertices)
+    A = sp.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(nv, nv)).tocsr()
+    A = A + sp.identity(nv, format='csr')
+    A = sp.diags(1.0 / np.asarray(A.sum(1)).ravel()) @ A
+    for _ in range(iters):
+        values = A @ values
+    return values
+
+
+def pose_tissue(hit, mesh, so):
+    """HIT's pose_unposed_tissue_mesh, returning (vertices, faces) without trimesh's vertex merging (which can drop
+    a vertex and break per-vertex arrays)."""
+    import torch
+    from hit.model.deformer import skinning as sk
+    from hit.utils.tensors import cond_create
+    hm = hit.hl.hit_model
+    cond = cond_create(so.betas, so.body_pose, hm.generator, hm.smpl)
+    x_s = torch.as_tensor(np.asarray(mesh.vertices), dtype=torch.float32, device=so.betas.device)[None]
+    x_c = hm.deformer.disp_network(x_s, cond) + x_s
+    w = hm.deformer.query_weights(x_c, {'latent': cond['lbs'], 'betas': cond['betas'] * 0})
+    xd = sk(x_s[0], w[0], so.tfs, inverse=False)
+    return xd.detach().cpu().numpy().astype(float), np.asarray(mesh.faces)
 
 
 OTHER_PARTS = [12, 15] + list(range(16, 24))     # SMPL neck, head and arms: no tape prediction, left as HIT has them
@@ -143,6 +178,27 @@ def tape_fat_factor(fat_mesh, cano, factors, smooth_iters=30):
                'head_arms': int((~body | (reg < 0)).sum())}
 
 
+LIFT_RAMP_M = (0.15, 0.30)       # camera-track heights below 0.15 m are noise (squats read up to 0.14 m)
+
+
+def heights_from_track(seq_path, frames, skin):
+    """Height of the lowest skin point above the floor per frame, from HSMR's camera-frame pelvis track.
+
+    In the camera frame (y down) the pelvis height scales with the body's image size, not the guessed focal length,
+    so vertical moves are roughly metric. Floor = the 5th percentile of the lowest point over the clip. The track
+    reads up to 0.14 m in squats where the feet never leave the floor (posture-dependent bias), so heights are
+    ramped in between 0.15 and 0.30 m: squats stay on the floor, a 0.3-0.5 m box or jump shows. Median of 5 frames."""
+    from scipy.ndimage import median_filter
+    d = np.load(seq_path)
+    pos = np.searchsorted(d['frame_index'], frames['frame_index'][:len(skin)])
+    pelvis_y = d['joints'][pos, 0, 1]
+    h = -(skin[:, :, 1].max(1) + pelvis_y)
+    h = median_filter(h - np.percentile(h, 5), size=5, mode='nearest')
+    lo, hi = LIFT_RAMP_M
+    w = np.clip((h - lo) / (hi - lo), 0, 1)
+    return np.clip(h, 0, None) * w
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--person', required=True)
@@ -152,6 +208,10 @@ def main():
     ap.add_argument('--size', type=int, default=720, help='output height in pixels')
     ap.add_argument('--max-frames', type=int)
     ap.add_argument('--tape', help='tape_tissue.json: scale the fat layer by the tape model (legs, trunk)')
+    ap.add_argument('--skeleton-view', type=float, default=-45.0,
+                    help='skeleton panel camera, degrees around the vertical from the video camera (negative: '
+                         "towards the person's right, the skeleton side; shows knee and hip flexion)")
+    ap.add_argument('--seq', help='HSMR skel_seq.npz: vertical moves (box, jump) from its camera track')
     ap.add_argument('--tag', default='', help='short label drawn on the fat panel (e.g. which tape input)')
     a = ap.parse_args()
     os.environ.setdefault('PYOPENGL_PLATFORM', 'egl')
@@ -167,21 +227,33 @@ def main():
     skin = fr['skin']
     n = len(skin) if a.max_frames is None else min(len(skin), a.max_frames)
     skin = skin[:n]
+    lift = heights_from_track(a.seq, fr, skin) if a.seq else np.zeros(n)
     hit = ht.Hit(person['gender'], compression=False)
     meshes, cano = tissue_meshes(hit, person['betas'])
     tape = json.load(open(a.tape)) if a.tape else None
     print(f'tissue surfaces {time.time() - t0:.0f}s', {k: len(m.vertices) for k, m in meshes.items()}, flush=True)
-    # fat map: each point of the fat layer coloured by its distance to the lean tissue (the layer's local thickness
-    # on the outer surface; ~0 on the inner surface, which the opaque outer surface hides)
+    # fat map on the person's own skin (SMPL, so no holes or fragments): at each skin vertex, the distance to HIT's
+    # lean tissue or bone, whichever is nearer, where HIT has a fat layer near that point (a fat-surface vertex within 25 mm; its vertices are ~1 cm
+    # apart, so a tighter gate zeroed half the pelvis), else 0. Head, hands and feet
+    # are shown plain (HIT's layer there is thin and fragmentary).
     from matplotlib import colormaps
     from scipy.spatial import cKDTree
-    thick_mm = 1000 * cKDTree(np.asarray(meshes['lean'].vertices)).query(np.asarray(meshes['fat'].vertices))[0]
+    faces = np.asarray(hit.hl.smpl.faces, dtype=np.int64)
+    cano_skin = trimesh.Trimesh(cano['verts'], faces, process=False)
+    d_lean = cKDTree(np.asarray(meshes['lean'].vertices)).query(cano['verts'])[0]
+    # over bone without muscle (shin, knee, ankle, iliac crest) the fat lies on the bone
+    d_lean = np.minimum(d_lean, cKDTree(np.asarray(meshes.pop('bone').vertices)).query(cano['verts'])[0])
+    d_fat = cKDTree(np.asarray(meshes['fat'].vertices)).query(cano['verts'])[0]
+    thick_mm = np.where(d_fat < FAT_GATE_M, 1000 * d_lean, 0.0)
+    thick_mm = smooth_on_mesh(cano_skin, thick_mm, 3)
+    plain = np.isin(cano['lbs_weights'].argmax(1), PLAIN_PARTS)
     cmap = colormaps['YlOrRd']
     tape_counts = None
-    if tape:                     # the fat layer's local thickness scaled region by region (display only; shape kept)
-        fac, tape_counts = tape_fat_factor(meshes['fat'], cano, tape['fat_factor'])
+    if tape:                     # the local thickness scaled region by region (display only; shape kept)
+        fac, tape_counts = tape_fat_factor(cano_skin, cano, tape['fat_factor'], smooth_iters=10)
         thick_mm = thick_mm * fac
     fat_srgb = cmap(np.clip(thick_mm / FAT_MAX_MM, 0, 1)).astype(np.float32)
+    fat_srgb[plain] = SKIN_RGBA
     fat_rgba = linear(fat_srgb)
     fit = fit_smpl_poses(hit, person['betas'], skin)
     print(f'pose fit {time.time() - t0:.0f}s, vertex RMS median {np.median(fit["rms_mm"]):.1f} mm, '
@@ -198,15 +270,12 @@ def main():
         tr = torch.tensor(fit['transl'][f][None], device=hit.device)
         with torch.no_grad():
             so = hit.hl.smpl.forward(betas=b, body_pose=bp, global_orient=go, transl=tr)
-            posed = {k: hit.hl.hit_model.pose_unposed_tissue_mesh(m, so) for k, m in meshes.items()}
+            posed = {'lean': pose_tissue(hit, meshes['lean'], so)}
         R, t = fr['bone_R'][f][vslot], fr['bone_t'][f][vslot]
         bv = np.einsum('vij,vj->vi', R, bones_rest) + t
         out = {'bone': (bv, bones_f)}
-        out.update({k: (np.asarray(m.vertices), np.asarray(m.faces)) for k, m in posed.items()})
-        # the skin, 12 mm inside the surface, fills gaps where the fat layer is too thin to be extracted (HIT's fat
-        # surface can sit a few mm inside SMPL's skin, so a shallower underlay would cover it)
-        sk = trimesh.Trimesh(so.vertices[0].cpu().numpy(), hit.hl.smpl.faces, process=False)
-        out['skin'] = (np.asarray(sk.vertices) - 0.012 * np.asarray(sk.vertex_normals), np.asarray(sk.faces))
+        out.update(posed)
+        out['skin'] = (so.vertices[0].cpu().numpy().astype(float), faces)
         # the lean tissue only on the person's left side, so the skeleton shows on the right
         j = so.joints[0].cpu().numpy()
         lat = j[1] - j[2]                                   # SMPL: 1 = left hip, 2 = right hip
@@ -214,35 +283,47 @@ def main():
         lv, lf = out['lean']
         keep = ((lv[lf].mean(1) - j[0]) @ lat) > 0
         out['lean_half'] = (lv, lf[keep])
-        floor = (skin[f] @ TO_GL.T)[:, 1].min()
+        floor = (skin[f] @ TO_GL.T)[:, 1].min() - lift[f]
         return {k: ((v @ TO_GL.T) - [0, floor, 0], fa) for k, (v, fa) in out.items()}
 
     # fixed camera framing all frames: centre on the mean body, distance to fit the standing height
-    allv = np.concatenate([(skin[f] @ TO_GL.T) - [0, (skin[f] @ TO_GL.T)[:, 1].min(), 0] for f in range(0, n, max(1, n // 20))])
+    allv = np.concatenate([(skin[f] @ TO_GL.T) - [0, (skin[f] @ TO_GL.T)[:, 1].min() - lift[f], 0]
+                           for f in range(0, n, max(1, n // 20))] + [np.zeros((1, 3))])
     centre = (allv.min(0) + allv.max(0)) / 2
     extent = float(max(allv.max(0)[1] - allv.min(0)[1], 1.0))
     W, H = int(a.size * 0.55), a.size
     yfov = np.radians(35)
     dist = 0.6 * extent / np.tan(yfov / 2)
-    cam_pose = np.eye(4)
-    cam_pose[:3, 3] = centre + [0, 0, dist]
+    def orbit(deg):              # camera on a circle around the body's vertical axis; 0 = the video camera's side
+        t = np.radians(deg)
+        R = np.array([[np.cos(t), 0, np.sin(t)], [0, 1, 0], [-np.sin(t), 0, np.cos(t)]])
+        P = np.eye(4)
+        P[:3, :3] = R
+        P[:3, 3] = centre + R @ [0, 0, dist]
+        return P
+    cam_front, cam_side = orbit(0), orbit(a.skeleton_view)
     renderer = pyrender.OffscreenRenderer(W, H)
     mats = {k: pyrender.MetallicRoughnessMaterial(baseColorFactor=linear(c), metallicFactor=0.0, roughnessFactor=0.8,
                                                   doubleSided=True)
             for k, c in list(COLOURS.items()) + [('skin', SKIN_RGBA)]}
 
+    fx, fz = centre[0], centre[2]
+    floor_mesh = pyrender.Mesh.from_trimesh(
+        trimesh.Trimesh([[fx - 0.6, 0, fz - 0.25], [fx + 0.6, 0, fz - 0.25], [fx + 0.6, 0, fz + 0.25], [fx - 0.6, 0, fz + 0.25]],
+                        [[0, 2, 1], [0, 3, 2]], process=False),
+        material=pyrender.MetallicRoughnessMaterial(baseColorFactor=(0, 0, 0, 1.0), emissiveFactor=linear((0.86, 0.86, 0.86, 1.0))[:3], metallicFactor=0.0,
+                                                    roughnessFactor=1.0, doubleSided=True))
+
     def render(ms, panel):
         scene = pyrender.Scene(bg_color=(1.0, 1.0, 1.0, 1.0), ambient_light=(0.45, 0.45, 0.45))
+        scene.add(floor_mesh)
         if panel == 'muscle':                             # bones, and the lean tissue on the left half
             for k, mk in (('bone', 'bone'), ('lean_half', 'lean')):
                 v, fa = ms[k]
                 scene.add(pyrender.Mesh.from_trimesh(trimesh.Trimesh(v, fa, process=False), material=mats[mk],
                                                      smooth=True))
-        else:                                             # the fat layer, opaque, coloured by thickness
+        else:                                             # the skin, coloured by the fat thickness under it
             v, fa = ms['skin']
-            scene.add(pyrender.Mesh.from_trimesh(trimesh.Trimesh(v, fa, process=False), material=mats['skin'],
-                                                 smooth=True))
-            v, fa = ms['fat']
             nrm = trimesh.Trimesh(v, fa, process=False).vertex_normals
             prim = pyrender.Primitive(positions=v.astype(np.float32), normals=nrm.astype(np.float32),
                                       indices=fa.astype(np.uint32), color_0=fat_rgba,
@@ -250,6 +331,7 @@ def main():
                                                                                   roughnessFactor=0.9,
                                                                                   doubleSided=True))
             scene.add(pyrender.Mesh([prim]))
+        cam_pose = cam_side if panel == 'muscle' else cam_front
         scene.add(pyrender.PerspectiveCamera(yfov=yfov, aspectRatio=W / H), pose=cam_pose)
         scene.add(pyrender.DirectionalLight(intensity=3.0), pose=cam_pose)
         col, _ = renderer.render(scene)
@@ -278,6 +360,8 @@ def main():
                                                        cv2.LINE_AA)
         put(mus, 'skeleton + lean tissue (one side)', 24)
         put(mus, 'lean = muscle, organs, visceral fat', 44, 0.42)
+        if a.skeleton_view:
+            put(mus, f'seen {abs(a.skeleton_view):.0f} deg to the person\'s {"right" if a.skeleton_view < 0 else "left"}', 62, 0.42)
         put(fatp, 'subcutaneous fat thickness', 24)
         if tape:
             ff = tape['fat_factor']
@@ -307,9 +391,9 @@ def main():
             scene = trimesh.Scene()
             for k, (v, fa) in ms.items():
                 m = trimesh.Trimesh(v, fa, process=False)
-                if k == 'fat':
+                if k == 'skin':
                     m.visual.vertex_colors = (fat_srgb * 255).astype(np.uint8)
-                elif k in ('skin', 'lean_half'):
+                elif k == 'lean_half':
                     continue
                 else:
                     m.visual.face_colors = (np.array(COLOURS[k]) * 255).astype(np.uint8)
@@ -322,10 +406,11 @@ def main():
                                                             'p95': float(np.percentile(fit['rms_mm'], 95)),
                                                             'max': float(fit['rms_mm'].max())},
                'tissue_vertices': {k: len(m.vertices) for k, m in meshes.items()},
-               'fat_thickness_mm_outer_p50_p95': [float(np.percentile(thick_mm[thick_mm > 2], 50)),
+               'fat_thickness_mm_skin_p50_p95': [float(np.percentile(thick_mm[thick_mm > 2], 50)),
                                                   float(np.percentile(thick_mm[thick_mm > 2], 95))],
                'tape': None if not tape else {'file': os.path.abspath(a.tape), 'fat_factor': tape['fat_factor'],
                                               'vertices_per_region': tape_counts, 'warnings': tape['warnings']},
+               'lift_m_max': float(lift.max()), 'lifted_frames': int((lift > 0).sum()),
                'seconds': time.time() - t0}, open(os.path.splitext(a.out)[0] + '_info.json', 'w'), indent=1)
     print(f'done {time.time() - t0:.0f}s -> {a.out}')
 

@@ -92,3 +92,27 @@ that real differences are larger (the model's predictions spread people 0.33–0
   regional prediction remains the Fenland 3D-shape work (npj Digit Med 2024; needs a phone scan, not video). The
   Shepherd/Heymsfield manifold regression (AJCN 2022) builds a 3D body from sex, height, weight, age and
   circumferences: a possible later step to make the avatar's outline follow the tape too.
+
+**Nine people, second display version (2026-12-06).** `animate/run_labval.sh` renders any LabValidation trial with
+the subject's own height, mass and sex. Rendered: subjects 2, 3, 4, 5, 7, 8, 9, 10, 11 (drop jumps, squats,
+sit-to-stand; the walking videos are not on disk). Pose fit to SKEL's skin: vertex RMS median 8–14 mm per clip. What
+the first batch showed, and the changes:
+- Two clips crashed: HIT's `pose_unposed_tissue_mesh` builds a trimesh that merges a duplicate vertex, so per-vertex
+  colours no longer matched. The lean surface is now posed by the same steps without the merge (`pose_tissue`).
+- HIT's fat surface left grey and white holes (thigh, knee, belly in a squat) where it dips under the skin, and fat
+  fragments on the face. The fat map is now drawn on the person's own skin: at each skin vertex, the distance to the
+  nearer of HIT's lean tissue and bone, where HIT has fat nearby (a fat-surface vertex within 25 mm; a 10 mm gate
+  zeroed 54 % of the pelvis and 34 % of the thigh because HIT's fat vertices are ~1 cm apart). Using lean alone put
+  thick fat on knees and ankles (bone and tendon under the skin, no muscle); bone fixed that. Head, hands and feet
+  are plain skin. No holes by construction.
+- Jumps were pinned to the floor. HSMR's camera-frame pelvis track gives the lowest point's height (box ~0.5 m, flight
+  ~0.5 m, landing 0) but reads up to 0.14 m in squats where the feet stay down, so heights are ramped in between
+  0.15 and 0.30 m (`heights_from_track`), drawn over a floor plane. Informal check (not a pre-registered test): HSMR's pelvis height track against the
+  mocap pelvis height (`ref_multi.mot`, pelvis_ty) in three drop jumps: range 0.66 vs 0.61 m, 0.87 vs 0.86 m,
+  0.77 vs 0.73 m; r 1.00, 0.85, 0.88 (RMS 0.02-0.18 m).
+- The frontal view hid knee and hip flexion (squats looked upright). The skeleton panel is now seen 45° from the
+  person's right (`--skeleton-view`), the skeleton side; the fat map stays frontal. Deep squats now read as deep.
+  Ankle parts join head, feet and hands as plain skin (SMPL's ankle weights cover the foot).
+- Still open: every person's pattern looks alike because HIT's layout follows size (the tape/DXA step is what makes
+  it personal); seated phases show no chair; HSMR's pose errors pass through (e.g. subject 7, STSweakLegs1: some
+  seated frames come out standing; the kinematics benchmark measures such errors).
