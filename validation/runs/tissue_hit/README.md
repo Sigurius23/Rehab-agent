@@ -12,7 +12,7 @@ which runs in the HSMR environment (it needs SKEL). Model files, data and output
 | `animate/person_shape.py` | step 0: the person's shape from HSMR + sex, height, mass → `person.json` |
 | `animate/skel_frames.py` | step 1 (HSMR env): SKEL skin and bones per frame → `frames.npz` |
 | `animate/render.py` | step 2: HIT tissue surfaces posed per frame, rendered beside the video → MP4, PNG, GLB |
-| `animate/run_labval.sh` | all three steps for one LabValidation trial (Cam2, round-2 HSMR route; height, mass, sex from the session metadata) |
+| `animate/run_labval.sh` | all three steps for one LabValidation trial (Cam2, round-2 HSMR route; height, mass, sex from the session metadata; box for DJ, seat for STS trials) |
 | `animate/tape_tissue.py` | step 1b (plain numpy): leg and trunk fat/lean from tape (NHANES model) or from a DXA record, as factors against the size-only prediction → `tape_tissue.json` |
 
 ```

@@ -13,10 +13,11 @@ VID=$D/datasets/opencap-labvalidation/videos-synced/LabValidation_withVideos/$S/
 OUT=$D/kinematics/hit/anim/${S}_${T}
 mkdir -p "$OUT"
 get() { grep -E "^$1:" "$META" | awk '{print $2}' | tr -d '\r'; }
+case $T in DJ*) PROP=box ;; STS*) PROP=chair ;; *) PROP=none ;; esac   # the trial's setup (protocol), placed from the motion
 HT=$(get height_m); MS=$(get mass_kg); SX=$(get sex)
 [ -f "$OUT/person.json" ] || $H "$HERE/person_shape.py" --seq "$SEQ" --sex "$SX" --height "$HT" --mass "$MS" --out "$OUT/person.json"
 [ -f "$OUT/frames.npz" ] || (cd $D/kinematics/upstream/IsshikiHugh/HSMR && \
   $D/kinematics/envs/hsmr/bin/python "$HERE/skel_frames.py" --seq "$SEQ" --person "$OUT/person.json" \
   --skel-dir data_inputs/body_models/skel --out "$OUT/frames.npz")
-PYOPENGL_PLATFORM=egl $H "$HERE/render.py" --person "$OUT/person.json" --frames "$OUT/frames.npz" --video "$VID" --seq "$SEQ" \
+PYOPENGL_PLATFORM=egl $H "$HERE/render.py" --person "$OUT/person.json" --frames "$OUT/frames.npz" --video "$VID" --seq "$SEQ" --prop $PROP \
   --out "$OUT/${T}_tissue.mp4" "$@"

@@ -11,6 +11,8 @@
 3. SKEL's bones are drawn from their per-frame rigid transforms. Vertical position: each frame's lowest skin point
    sits on the floor, unless --seq is given and the video puts it clearly higher (a box, a jump's flight):
    then it sits at the height the camera track gives (see `heights_from_track`), drawn over a floor plane.
+   --prop draws the trial's box or seat, placed from the motion (`props_from_motion`). The track overstates box
+   height by 0.1-0.17 m against mocap (plan/nodes/tissue-animation.md), so heights are labelled approximate.
 
 Writes the MP4 (H.264 through imageio-ffmpeg), a PNG of the middle frame, a GLB of that frame for a 3D viewer, and
 a JSON with the fit residuals. With --tape (tape_tissue.py), the fat thickness in the legs and the trunk is
@@ -199,6 +201,75 @@ def heights_from_track(seq_path, frames, skin):
     return np.clip(h, 0, None) * w
 
 
+PROP_RGBA = (0.62, 0.60, 0.56, 1.0)
+PROP_FADE_FRAMES = 8
+PROP_FAT_PANEL_ALPHA = 0.3
+
+
+def _block(centre_xz, top, lateral, width, depth, bottom=0.0):
+    """A block from `bottom` to `top` (GL y), `width` along the person's `lateral` (x-z unit vector), `depth` along
+    their facing direction."""
+    import trimesh
+    lat = np.array([lateral[0], 0.0, lateral[1]])
+    fwd = np.cross(lat, [0.0, 1.0, 0.0])
+    T = np.eye(4)
+    T[:3, 0], T[:3, 1], T[:3, 2] = lat, [0, 1, 0], fwd
+    T[:3, 3] = [centre_xz[0], (top + bottom) / 2, centre_xz[1]]
+    return trimesh.creation.box(extents=[width, top - bottom, depth], transform=T)
+
+
+def _chair(centre_xz, top, lateral, width, depth, slab=0.05, leg=0.04):
+    """A seat slab on four legs (open underneath, so the skeleton's legs stay visible)."""
+    import trimesh
+    lat2 = np.asarray(lateral, float)
+    fwd2 = np.array([-lat2[1], lat2[0]])
+    parts = [_block(centre_xz, top, lat2, width, depth, bottom=top - slab)]
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            c = centre_xz + lat2 * sx * (width - leg) / 2 + fwd2 * sz * (depth - leg) / 2
+            parts.append(_block(c, top - slab, lat2, leg, leg))
+    return trimesh.util.concatenate(parts)
+
+
+def props_from_motion(kind, G, part, lift):
+    """A box (drop jump) or a seat (sit-to-stand) placed from the motion itself; `G` = skin per frame in GL
+    coordinates with the floor at y 0. Returns (mesh, per-frame opacity) or None.
+
+    Box: the clip starts with the feet lifted (on the box); its top is the height they are drawn at there, under the
+    feet; it fades out once they leave it, because forward travel is not tracked (the body is drawn in place, so it
+    would land on a fixed box). Seat: under the buttocks in the most seated frames; shown throughout. The body is not moved to touch either."""
+    n = len(G)
+    hips = G[:, part == 1].mean(1) - G[:, part == 2].mean(1)          # SMPL 1 = left thigh, 2 = right thigh
+    lat = np.median(hips[:, [0, 2]], 0)
+    lat /= np.linalg.norm(lat)
+    if kind == 'box':
+        on = lift > 0.05
+        if not on[0]:
+            return None
+        k = int(np.argmin(on)) if not on.all() else n
+        feet = np.isin(part, [7, 8, 10, 11])
+        xz = np.median(G[:k][:, feet][:, :, [0, 2]].reshape(-1, 2), 0)
+        alpha = np.clip(1 - (np.arange(n) - k) / PROP_FADE_FRAMES, 0, 1)
+        return _block(xz, float(np.median(lift[:k])), lat, 0.55, 0.45), alpha
+    if kind == 'chair':
+        # the seat under the buttocks: top = their lowest point, back edge = their back, in the 15 % lowest-pelvis
+        # frames (LabValidation mocap: hip centre 0.60 m seated, so a seat near 0.5 m; the thighs slope lower
+        # towards the knees in the video poses and dip into the seat's front)
+        pv = part == 0
+        pel = G[:, pv, 1].mean(1)
+        seated = np.flatnonzero(pel <= np.percentile(pel, 15))
+        fwd = np.array([-lat[1], lat[0]])            # cross(lateral, up) in the x-z plane: the facing direction
+        top = float(np.median([G[f][pv][:, 1].min() for f in seated]))
+        backs = []
+        for f in seated:
+            xz = G[f][pv][:, [0, 2]]
+            c = xz.mean(0)
+            backs.append(c + fwd * np.percentile((xz - c) @ fwd, 5))
+        depth = 0.38
+        return _chair(np.median(backs, 0) + fwd * depth / 2, top, lat, 0.45, depth), np.ones(n)
+    raise ValueError(kind)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--person', required=True)
@@ -212,6 +283,8 @@ def main():
                     help='skeleton panel camera, degrees around the vertical from the video camera (negative: '
                          "towards the person's right, the skeleton side; shows knee and hip flexion)")
     ap.add_argument('--seq', help='HSMR skel_seq.npz: vertical moves (box, jump) from its camera track')
+    ap.add_argument('--prop', choices=['none', 'box', 'chair'], default='none',
+                    help='draw a box (drop jump, start on it) or a seat (sit-to-stand), placed from the motion')
     ap.add_argument('--tag', default='', help='short label drawn on the fat panel (e.g. which tape input)')
     a = ap.parse_args()
     os.environ.setdefault('PYOPENGL_PLATFORM', 'egl')
@@ -246,7 +319,15 @@ def main():
     d_fat = cKDTree(np.asarray(meshes['fat'].vertices)).query(cano['verts'])[0]
     thick_mm = np.where(d_fat < FAT_GATE_M, 1000 * d_lean, 0.0)
     thick_mm = smooth_on_mesh(cano_skin, thick_mm, 3)
-    plain = np.isin(cano['lbs_weights'].argmax(1), PLAIN_PARTS)
+    part = cano['lbs_weights'].argmax(1)
+    plain = np.isin(part, PLAIN_PARTS)
+    prop = None
+    if a.prop != 'none':
+        G = skin @ TO_GL.T
+        G[:, :, 1] -= (G[:, :, 1].min(1) - lift)[:, None]
+        prop = props_from_motion(a.prop, G, part, lift)
+        print('prop', a.prop, 'none placed' if prop is None else
+              f'top {prop[0].bounds[1][1]:.2f} m, shown {int((prop[1] > 0).sum())} frames', flush=True)
     cmap = colormaps['YlOrRd']
     tape_counts = None
     if tape:                     # the local thickness scaled region by region (display only; shape kept)
@@ -309,14 +390,19 @@ def main():
 
     fx, fz = centre[0], centre[2]
     floor_mesh = pyrender.Mesh.from_trimesh(
-        trimesh.Trimesh([[fx - 0.6, 0, fz - 0.25], [fx + 0.6, 0, fz - 0.25], [fx + 0.6, 0, fz + 0.25], [fx - 0.6, 0, fz + 0.25]],
+        trimesh.Trimesh([[fx - 0.6, 0, fz - 0.4], [fx + 0.6, 0, fz - 0.4], [fx + 0.6, 0, fz + 0.4], [fx - 0.6, 0, fz + 0.4]],
                         [[0, 2, 1], [0, 3, 2]], process=False),
         material=pyrender.MetallicRoughnessMaterial(baseColorFactor=(0, 0, 0, 1.0), emissiveFactor=linear((0.86, 0.86, 0.86, 1.0))[:3], metallicFactor=0.0,
                                                     roughnessFactor=1.0, doubleSided=True))
 
-    def render(ms, panel):
+    def render(ms, panel, f):
         scene = pyrender.Scene(bg_color=(1.0, 1.0, 1.0, 1.0), ambient_light=(0.45, 0.45, 0.45))
         scene.add(floor_mesh)
+        if prop is not None and prop[1][f] > 0:
+            al = float(prop[1][f]) * (1.0 if panel == 'muscle' else PROP_FAT_PANEL_ALPHA)   # see-through over the fat map
+            scene.add(pyrender.Mesh.from_trimesh(prop[0], smooth=False, material=pyrender.MetallicRoughnessMaterial(
+                baseColorFactor=linear(PROP_RGBA[:3] + (al,)), metallicFactor=0.0, roughnessFactor=1.0,
+                alphaMode='BLEND' if al < 1 else 'OPAQUE')))
         if panel == 'muscle':                             # bones, and the lean tissue on the left half
             for k, mk in (('bone', 'bone'), ('lean_half', 'lean')):
                 v, fa = ms[k]
@@ -353,7 +439,7 @@ def main():
             cur += 1
             img = im
         ms = frame_meshes(f)
-        mus, fatp = (np.ascontiguousarray(render(ms, p), dtype=np.uint8).copy() for p in ('muscle', 'fat'))
+        mus, fatp = (np.ascontiguousarray(render(ms, p, f), dtype=np.uint8).copy() for p in ('muscle', 'fat'))
         left = cv2.cvtColor(img, cv2.COLOR_BGR2RGB) if img is not None else np.full((H, H, 3), 255, np.uint8)
         left = cv2.resize(left, (int(left.shape[1] * H / left.shape[0]), H))
         put = lambda im, txt, y, sc=0.55: cv2.putText(im, txt, (10, y), cv2.FONT_HERSHEY_SIMPLEX, sc, (30, 30, 30), 1,
@@ -362,6 +448,8 @@ def main():
         put(mus, 'lean = muscle, organs, visceral fat', 44, 0.42)
         if a.skeleton_view:
             put(mus, f'seen {abs(a.skeleton_view):.0f} deg to the person\'s {"right" if a.skeleton_view < 0 else "left"}', 62, 0.42)
+        if lift.max() > 0:
+            put(mus, 'heights from video: approximate', 80, 0.42)
         put(fatp, 'subcutaneous fat thickness', 24)
         if tape:
             ff = tape['fat_factor']
@@ -410,6 +498,8 @@ def main():
                                                   float(np.percentile(thick_mm[thick_mm > 2], 95))],
                'tape': None if not tape else {'file': os.path.abspath(a.tape), 'fat_factor': tape['fat_factor'],
                                               'vertices_per_region': tape_counts, 'warnings': tape['warnings']},
+               'prop': None if prop is None else {'kind': a.prop, 'top_m': float(prop[0].bounds[1][1]),
+                                                  'frames_shown': int((prop[1] > 0).sum())},
                'lift_m_max': float(lift.max()), 'lifted_frames': int((lift > 0).sum()),
                'seconds': time.time() - t0}, open(os.path.splitext(a.out)[0] + '_info.json', 'w'), indent=1)
     print(f'done {time.time() - t0:.0f}s -> {a.out}')

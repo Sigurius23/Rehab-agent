@@ -114,5 +114,23 @@ the first batch showed, and the changes:
   person's right (`--skeleton-view`), the skeleton side; the fat map stays frontal. Deep squats now read as deep.
   Ankle parts join head, feet and hands as plain skin (SMPL's ankle weights cover the foot).
 - Still open: every person's pattern looks alike because HIT's layout follows size (the tape/DXA step is what makes
-  it personal); seated phases show no chair; HSMR's pose errors pass through (e.g. subject 7, STSweakLegs1: some
+  it personal); HSMR's pose errors pass through (e.g. subject 7, STSweakLegs1: some
   seated frames come out standing; the kinematics benchmark measures such errors).
+
+**Box, seat, and a correction on heights (2026-12-06, third display version).** `render.py --prop box|chair`
+(`run_labval.sh` picks it from the trial name: DJ box, STS chair, the trials' set-up) draws the prop from the motion:
+- Seat: a slab on four legs under the buttocks; top = their lowest point in the 15 % most seated frames (0.50-0.51 m;
+  LabValidation mocap has the hip centre at 0.59-0.69 m seated, so a seat near 0.5 m fits). The video poses slope the
+  thighs lower towards the knees, so they dip into the seat's front. Shown throughout; see-through (30 %) in the fat
+  panel so it does not hide the legs.
+- Box: under the feet while the clip starts lifted; top = the height they are drawn at. It fades out over 8 frames
+  once they leave it, because the body is drawn in place (forward travel is not tracked; mocap pelvis travels 0.6 m),
+  so a fixed box would be landed on.
+- Correction: the earlier informal check compared pelvis height ranges, which include the landing squat; it did not
+  check foot heights. Box height from mocap (standing pelvis on the box, from the DJ trials, minus standing on the
+  floor, from the walking and squat trials of the same session): 0.37 m (subject 5), 0.40 m (2), 0.39 m (9). The
+  video track draws the box at 0.47-0.55 m, 0.1-0.17 m too high, and the rebound jump looks too high as well
+  (foot clearance ~0.5 m in subject 5). Likely cause: the person walks 0.6 m towards Cam2, HSMR's depth is
+  exaggerated (camera-frame z 15 -> 11), and the tilted camera turns travel in depth into apparent height. Not
+  corrected; the skeleton panel now says "heights from video: approximate". A fix needs the floor plane (camera
+  pitch and true depth), which a single uncalibrated video does not give directly.
