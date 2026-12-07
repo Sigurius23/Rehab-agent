@@ -44,6 +44,7 @@ FORBES_C = 10.4 * RHO_L / RHO_F        # kg
 # glycogen (Hall 2011 appendix): rho_G dG/dt = CI - k_G G^2, k_G = CI_b / G_b^2; each g stored with ~2.7 g water.
 # Added 2026-12-07 after Nedeltcheva 2010 and Hamano 2024 showed early weight changes the model could not make.
 RHO_G, G_B, GLYCOGEN_WATER = 4206.0, 0.5, 2.7
+GLYCOGEN_ON = True                     # switch for coverage checks
 CARB_SHARE_DEFAULT = 0.5               # share of food energy from carbohydrate when the plan gives no carb_g
 EXTRA_INTAKE_CARB_SHARE = 0.55         # extra energy eaten freely: Hall 2019, +280 of +508 kcal/day from carbohydrate
 PROTEIN_EAR = 0.66                     # g/kg/day, average protein requirement (WHO/FAO/UNU 2007)
@@ -158,8 +159,16 @@ def day_inputs(day: dict, weight_kg: float) -> dict:
 
 
 def _draw(rng, name):
+    """One value per effect; always consumes one random number, so switching an effect off (a degenerate range) does
+    not shift the draws of everything after it (common random numbers for coverage and defect runs)."""
     lo, mid, hi = EFFECTS[name]["range"]
-    return mid if rng is None else float(rng.triangular(lo, mid, hi)) if hi > lo else mid
+    if rng is None:
+        return mid
+    u = float(rng.random())
+    if hi <= lo:
+        return mid
+    c = (mid - lo) / (hi - lo)                                    # inverse CDF of the triangular distribution
+    return lo + math.sqrt(u * (hi - lo) * (mid - lo)) if u < c else hi - math.sqrt((1 - u) * (hi - lo) * (hi - mid))
 
 
 def simulate(plan: dict, rng=None, effects: dict | None = None) -> dict:
@@ -214,7 +223,7 @@ def simulate(plan: dict, rng=None, effects: dict | None = None) -> dict:
         # glycogen follows carbohydrate intake (10 sub-steps: the store settles within days)
         ci = (d["carb_kcal"] + EXTRA_INTAKE_CARB_SHARE * (ei - d["kcal"])) * (absorbed / ei if ei > 0 else 0.0)
         g0 = G
-        for _ in range(10):
+        for _ in range(10 if GLYCOGEN_ON else 0):
             G = max(0.05, G + 0.1 * (ci - k_g * G * G) / RHO_G)
         dG = G - g0
         # Hall 2011 expenditure

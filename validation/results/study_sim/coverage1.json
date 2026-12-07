@@ -1,0 +1,335 @@
+{
+ "engaged_if_kg": 0.1,
+ "terms": [
+  "glycogen and water",
+  "fibre absorption",
+  "sleep -> intake (free eating)",
+  "ultra-processed -> intake (free eating)",
+  "sleep -> fat share of a loss",
+  "protein -> lean share of a surplus",
+  "protein spares lean in a deficit",
+  "training spares lean in a deficit",
+  "training builds lean",
+  "protein x training gain",
+  "sleep -> muscle building",
+  "adaptive thermogenesis"
+ ],
+ "studies": {
+  "bouchard1990": {
+   "coverage_kg": {
+    "glycogen and water": 0.30702000894492887,
+    "fibre absorption": 0.1689142634378502,
+    "sleep -> intake (free eating)": 0.0,
+    "ultra-processed -> intake (free eating)": 0.0,
+    "sleep -> fat share of a loss": 0.0,
+    "protein -> lean share of a surplus": 0.1263365954575253,
+    "protein spares lean in a deficit": 0.0,
+    "training spares lean in a deficit": 0.0,
+    "training builds lean": 0.0,
+    "protein x training gain": 0.0,
+    "sleep -> muscle building": 0.0,
+    "adaptive thermogenesis": 1.1441624706554574
+   },
+   "role": "development",
+   "population": {
+    "n": 24,
+    "female_share": 0.0,
+    "age": [
+     21,
+     2
+    ],
+    "height_cm": [
+     175,
+     6
+    ],
+    "bmi": [
+     21.5,
+     2
+    ],
+    "pal": 1.3
+   },
+   "duration_days": 84
+  },
+  "bray2012_protein": {
+   "coverage_kg": {
+    "glycogen and water": 0.36390761822600703,
+    "fibre absorption": 0.10521216401942546,
+    "sleep -> intake (free eating)": 0.0,
+    "ultra-processed -> intake (free eating)": 0.0,
+    "sleep -> fat share of a loss": 0.0,
+    "protein -> lean share of a surplus": 2.170238304419146,
+    "protein spares lean in a deficit": 0.0,
+    "training spares lean in a deficit": 0.0,
+    "training builds lean": 0.0,
+    "protein x training gain": 0.0,
+    "sleep -> muscle building": 0.0,
+    "adaptive thermogenesis": 0.658582842290663
+   },
+   "role": null,
+   "population": {
+    "n": 25,
+    "female_share": 0.4,
+    "age": [
+     25,
+     5
+    ],
+    "height_cm": [
+     172,
+     9
+    ],
+    "bmi": [
+     25,
+     3
+    ],
+    "pal": 1.4
+   },
+   "duration_days": 56
+  },
+  "calerie2": {
+   "coverage_kg": {
+    "glycogen and water": 0.1140591082317659,
+    "fibre absorption": 0.6841086322006316,
+    "sleep -> intake (free eating)": 0.0,
+    "ultra-processed -> intake (free eating)": 0.0,
+    "sleep -> fat share of a loss": 0.0,
+    "protein -> lean share of a surplus": 0.07277146019247716,
+    "protein spares lean in a deficit": 0.16844779998257753,
+    "training spares lean in a deficit": 0.0,
+    "training builds lean": 0.0,
+    "protein x training gain": 0.0,
+    "sleep -> muscle building": 0.0,
+    "adaptive thermogenesis": 1.8641811181806691
+   },
+   "role": null,
+   "population": {
+    "n": 218,
+    "female_share": 0.7,
+    "age": [
+     38,
+     7
+    ],
+    "height_cm": [
+     169,
+     9
+    ],
+    "bmi": [
+     25.1,
+     1.7
+    ],
+    "pal": 1.6
+   },
+   "duration_days": 730
+  },
+  "hall2019_upf": {
+   "coverage_kg": {
+    "glycogen and water": 0.09389684765795853,
+    "fibre absorption": 0.16632850511175157,
+    "sleep -> intake (free eating)": 0.0,
+    "ultra-processed -> intake (free eating)": 0.5348451442764899,
+    "sleep -> fat share of a loss": 0.0,
+    "protein -> lean share of a surplus": 0.040116464687814546,
+    "protein spares lean in a deficit": 0.007354677087083761,
+    "training spares lean in a deficit": 0.0,
+    "training builds lean": 0.0,
+    "protein x training gain": 0.0,
+    "sleep -> muscle building": 0.0,
+    "adaptive thermogenesis": 0.02603142089432625
+   },
+   "role": null,
+   "population": {
+    "n": 20,
+    "female_share": 0.5,
+    "age": [
+     31,
+     7
+    ],
+    "height_cm": [
+     170,
+     9
+    ],
+    "bmi": [
+     27,
+     1.5
+    ],
+    "pal": 1.5
+   },
+   "duration_days": 14
+  },
+  "hamano2024_upf": {
+   "coverage_kg": {
+    "glycogen and water": 0.10241621308209087,
+    "fibre absorption": 0.03668443457021947,
+    "sleep -> intake (free eating)": 0.0,
+    "ultra-processed -> intake (free eating)": 0.27475519902410483,
+    "sleep -> fat share of a loss": 0.0,
+    "protein -> lean share of a surplus": 0.021734482001980582,
+    "protein spares lean in a deficit": 0.0011565959990290087,
+    "training spares lean in a deficit": 0.0,
+    "training builds lean": 0.0,
+    "protein x training gain": 0.0,
+    "sleep -> muscle building": 0.0,
+    "adaptive thermogenesis": 0.009515576136633674
+   },
+   "role": null,
+   "population": {
+    "n": 9,
+    "female_share": 0.0,
+    "age": [
+     40,
+     10
+    ],
+    "height_cm": [
+     171,
+     6
+    ],
+    "bmi": [
+     27,
+     3
+    ],
+    "pal": 1.5
+   },
+   "duration_days": 7
+  },
+  "longland2016": {
+   "coverage_kg": {
+    "glycogen and water": 0.33440685376008794,
+    "fibre absorption": 0.0841700334651283,
+    "sleep -> intake (free eating)": 0.0,
+    "ultra-processed -> intake (free eating)": 0.0,
+    "sleep -> fat share of a loss": 0.0,
+    "protein -> lean share of a surplus": 0.0,
+    "protein spares lean in a deficit": 0.17697753720528042,
+    "training spares lean in a deficit": 0.5587347199865015,
+    "training builds lean": 0.0007995054031003646,
+    "protein x training gain": 0.00022133393552992153,
+    "sleep -> muscle building": 0.0,
+    "adaptive thermogenesis": 0.2239248053238838
+   },
+   "role": null,
+   "population": {
+    "n": 40,
+    "female_share": 0.0,
+    "age": [
+     23,
+     2
+    ],
+    "height_cm": [
+     180,
+     7
+    ],
+    "bmi": [
+     29.6,
+     3
+    ],
+    "pal": 1.5,
+    "trained": false
+   },
+   "duration_days": 28
+  },
+  "nedeltcheva2010": {
+   "coverage_kg": {
+    "glycogen and water": 0.3695630652958534,
+    "fibre absorption": 0.02829184888954117,
+    "sleep -> intake (free eating)": 0.0,
+    "ultra-processed -> intake (free eating)": 0.0,
+    "sleep -> fat share of a loss": 0.5879020060352262,
+    "protein -> lean share of a surplus": 0.0,
+    "protein spares lean in a deficit": 0.08306303630301803,
+    "training spares lean in a deficit": 0.0,
+    "training builds lean": 0.0,
+    "protein x training gain": 0.0,
+    "sleep -> muscle building": 0.0,
+    "adaptive thermogenesis": 0.06755956924597628
+   },
+   "role": null,
+   "population": {
+    "n": 10,
+    "female_share": 0.3,
+    "age": [
+     41,
+     5
+    ],
+    "height_cm": [
+     172,
+     8
+    ],
+    "bmi": [
+     27.4,
+     2
+    ],
+    "pal": 1.4
+   },
+   "duration_days": 14
+  },
+  "tasali2022": {
+   "coverage_kg": {
+    "glycogen and water": 0.041398125860249824,
+    "fibre absorption": 0.017893264279190024,
+    "sleep -> intake (free eating)": 0.21824029068068834,
+    "ultra-processed -> intake (free eating)": 0.0,
+    "sleep -> fat share of a loss": 0.011404979916612518,
+    "protein -> lean share of a surplus": 0.02820468430827755,
+    "protein spares lean in a deficit": 0.0013449761520481773,
+    "training spares lean in a deficit": 0.0,
+    "training builds lean": 0.0,
+    "protein x training gain": 0.0,
+    "sleep -> muscle building": 0.0,
+    "adaptive thermogenesis": 0.00833072893622333
+   },
+   "role": "development",
+   "population": {
+    "n": 80,
+    "female_share": 0.5,
+    "age": [
+     30,
+     6
+    ],
+    "height_cm": [
+     170,
+     9
+    ],
+    "bmi": [
+     28,
+     1.4
+    ],
+    "pal": 1.5
+   },
+   "duration_days": 14
+  },
+  "villareal2017": {
+   "coverage_kg": {
+    "glycogen and water": 0.2949491022033457,
+    "fibre absorption": 0.046374311036569305,
+    "sleep -> intake (free eating)": 0.0,
+    "ultra-processed -> intake (free eating)": 0.0,
+    "sleep -> fat share of a loss": 0.0,
+    "protein -> lean share of a surplus": 0.0,
+    "protein spares lean in a deficit": 0.14559714620389652,
+    "training spares lean in a deficit": 1.8286526779360572,
+    "training builds lean": 0.3032117189645278,
+    "protein x training gain": 0.031015192575934547,
+    "sleep -> muscle building": 0.0,
+    "adaptive thermogenesis": 0.3118362946246256
+   },
+   "role": "development",
+   "population": {
+    "n": 160,
+    "female_share": 0.6,
+    "age": [
+     70,
+     4
+    ],
+    "height_cm": [
+     166,
+     9
+    ],
+    "bmi": [
+     36,
+     5
+    ],
+    "pal": 1.4
+   },
+   "duration_days": 182
+  }
+ }
+}

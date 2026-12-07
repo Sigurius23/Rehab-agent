@@ -1,0 +1,159 @@
+{
+ "study": {
+  "id": "villareal2017",
+  "title": "Dieting older adults with obesity: resistance vs combined training (6 months)",
+  "citation": "Villareal DT et al. N Engl J Med 2017;376:1943-1955",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28514618/",
+  "numbers_source": "lean mass before and after per arm from the PubMed abstract (resistance 58.1 -> 57.1 kg, combined 56.5 -> 54.8 kg); no CI used",
+  "design": "parallel",
+  "duration_days": 182,
+  "used_to_build_model": true,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "energy deficit 500-750 kcal/day modelled as 625 kcal/day below each twin's maintenance (from memory of the protocol; check)",
+  "protein 1.0 g/kg/day; training 3 sessions a week: resistance 24 hard sets, combined 18 sets plus 45 min aerobic (MET 6)",
+  "60 % women, age 70 +- 4, BMI 36 +- 5 (approximate; check against table 1)",
+  "DXA lean mass compared with fat-free mass"
+ ],
+ "population": {
+  "n": 160,
+  "female_share": 0.6,
+  "age": [
+   70,
+   4
+  ],
+  "height_cm": [
+   166,
+   9
+  ],
+  "bmi": [
+   36,
+   5
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  "diet + resistance",
+  "diet + combined"
+ ],
+ "virtual_people_per_arm": 60,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "diet + resistance": {
+   "weight_kg": {
+    "p10": -13.4373867991074,
+    "p50": -13.046820351141305,
+    "p90": -12.797226655392734,
+    "sd_between_people": 2.0661379506373407,
+    "rule_p50": -19.815327920489302
+   },
+   "fat_kg": {
+    "p10": -12.143875762421438,
+    "p50": -11.87702100010389,
+    "p90": -11.621940425272163,
+    "sd_between_people": 1.810846098338962,
+    "rule_p50": -14.861495940366977
+   },
+   "ffm_kg": {
+    "p10": -1.5696851033971624,
+    "p50": -1.184939017536208,
+    "p90": -0.9279208445798899,
+    "sd_between_people": 0.5230475302543036,
+    "rule_p50": -4.953831980122326
+   }
+  },
+  "diet + combined": {
+   "weight_kg": {
+    "p10": -16.102928319587125,
+    "p50": -15.693691348705185,
+    "p90": -15.315840936879916,
+    "sd_between_people": 2.210289593757534,
+    "rule_p50": -23.06120068645582
+   },
+   "fat_kg": {
+    "p10": -14.10874986753921,
+    "p50": -13.62577976264119,
+    "p90": -13.430391958967927,
+    "sd_between_people": 2.0617918934677997,
+    "rule_p50": -17.29590051484186
+   },
+   "ffm_kg": {
+    "p10": -2.324759535030592,
+    "p50": -1.9787705909381175,
+    "p90": -1.7286020859625078,
+    "sd_between_people": 0.6817031780472342,
+    "rule_p50": -5.765300171613955
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "ffm_kg",
+   "what": "diet + resistance",
+   "reported_mean": -1.0,
+   "reported_ci95": null,
+   "predicted_p50": -1.184939017536208,
+   "predicted_p10_p90": [
+    -1.5696851033971624,
+    -0.9279208445798899
+   ],
+   "error": -0.184939017536208,
+   "inside_band": true,
+   "crps_twin": 0.1180246508389437,
+   "crps_baselines": {
+    "no change": 1.0,
+    "7700 kcal/kg rule": 3.94306843368295
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -4.953831980122326
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "diet + combined",
+   "reported_mean": -1.7,
+   "reported_ci95": null,
+   "predicted_p50": -1.9787705909381175,
+   "predicted_p10_p90": [
+    -2.324759535030592,
+    -1.7286020859625078
+   ],
+   "error": -0.2787705909381175,
+   "inside_band": false,
+   "crps_twin": 0.18226874727687753,
+   "crps_baselines": {
+    "no change": 1.7,
+    "7700 kcal/kg rule": 4.038986380419055
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -5.765300171613955
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 2,
+  "inside_band": 1,
+  "mean_crps_twin_kg": 0.15014669905791062,
+  "mean_crps_no change_kg": 1.35,
+  "skill_vs_no change": 0.8887802229200662,
+  "outcomes_twin_beats_no change": 2,
+  "mean_crps_7700 kcal/kg rule_kg": 3.9910274070510026,
+  "skill_vs_7700 kcal/kg rule": 0.9623789356112553,
+  "outcomes_twin_beats_7700 kcal/kg rule": 2
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "evidence_status": "built",
+ "log_hash": "45d9800866f6bde38f1b99f978e3a1cdb016b664c1415464b93730d1a3295a65"
+}

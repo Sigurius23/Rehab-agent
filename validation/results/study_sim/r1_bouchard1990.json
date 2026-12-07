@@ -1,0 +1,157 @@
+{
+ "study": {
+  "id": "bouchard1990",
+  "title": "Overfeeding 1000 kcal/day for 84 days in 12 pairs of young male twins",
+  "citation": "Bouchard C et al. N Engl J Med 1990;322:1477-1482",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/2336074/",
+  "numbers_source": "FROM MEMORY (web search limit reached): weight +8.1 kg, fat +5.4 kg, fat-free +2.7 kg; verify before relying on it",
+  "design": "parallel",
+  "duration_days": 84,
+  "used_to_build_model": true,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "+1000 kcal/day on 6 days a week = +857 kcal/day on average",
+  "sedentary dormitory, PAL 1.3",
+  "lean young men, BMI 21.5 +- 2 (from memory)"
+ ],
+ "population": {
+  "n": 24,
+  "female_share": 0.0,
+  "age": [
+   21,
+   2
+  ],
+  "height_cm": [
+   175,
+   6
+  ],
+  "bmi": [
+   21.5,
+   2
+  ],
+  "pal": 1.3
+ },
+ "arms": [
+  "overfed"
+ ],
+ "virtual_people_per_arm": 24,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "overfed": {
+   "weight_kg": {
+    "p10": 7.946977422920735,
+    "p50": 8.337620721189069,
+    "p90": 8.732536554283083,
+    "sd_between_people": 1.4090662666178824,
+    "rule_p50": 9.34909090909091
+   },
+   "fat_kg": {
+    "p10": 4.04471120237345,
+    "p50": 4.206614935934298,
+    "p90": 4.45102180201468,
+    "sd_between_people": 0.7839531490986232,
+    "rule_p50": 7.011818181818182
+   },
+   "ffm_kg": {
+    "p10": 3.789703557685911,
+    "p50": 4.12104755090345,
+    "p90": 4.454440680715048,
+    "sd_between_people": 1.159753114553597,
+    "rule_p50": 2.3372727272727274
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "overfed",
+   "reported_mean": 8.1,
+   "reported_ci95": null,
+   "predicted_p50": 8.337620721189069,
+   "predicted_p10_p90": [
+    7.946977422920735,
+    8.732536554283083
+   ],
+   "error": 0.23762072118906907,
+   "inside_band": true,
+   "crps_twin": 0.13594836125249649,
+   "crps_baselines": {
+    "no change": 8.1,
+    "7700 kcal/kg rule": 1.24909090909091
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 9.34909090909091
+   },
+   "note": null
+  },
+  {
+   "measure": "fat_kg",
+   "what": "overfed",
+   "reported_mean": 5.4,
+   "reported_ci95": null,
+   "predicted_p50": 4.206614935934298,
+   "predicted_p10_p90": [
+    4.04471120237345,
+    4.45102180201468
+   ],
+   "error": -1.1933850640657022,
+   "inside_band": false,
+   "crps_twin": 1.087728165451026,
+   "crps_baselines": {
+    "no change": 5.4,
+    "7700 kcal/kg rule": 1.611818181818181
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 7.011818181818182
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "overfed",
+   "reported_mean": 2.7,
+   "reported_ci95": null,
+   "predicted_p50": 4.12104755090345,
+   "predicted_p10_p90": [
+    3.789703557685911,
+    4.454440680715048
+   ],
+   "error": 1.4210475509034497,
+   "inside_band": false,
+   "crps_twin": 1.2676129253993738,
+   "crps_baselines": {
+    "no change": 2.7,
+    "7700 kcal/kg rule": 0.3627272727272727
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 2.3372727272727274
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 3,
+  "inside_band": 1,
+  "mean_crps_twin_kg": 0.8304298173676322,
+  "mean_crps_no change_kg": 5.3999999999999995,
+  "skill_vs_no change": 0.8462167004874754,
+  "outcomes_twin_beats_no change": 3,
+  "mean_crps_7700 kcal/kg rule_kg": 1.0745454545454545,
+  "skill_vs_7700 kcal/kg rule": 0.22718037300812566,
+  "outcomes_twin_beats_7700 kcal/kg rule": 2
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "evidence_status": "built",
+ "log_hash": "d3cf621f3a8f3ad63cc5ec79d61b786d4e7d7c3107e10a70e0f9ed7a819296c5"
+}

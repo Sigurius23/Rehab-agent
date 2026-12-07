@@ -1,0 +1,193 @@
+{
+ "id": "villareal2017",
+ "role": "development",
+ "title": "Dieting older adults with obesity: resistance vs combined training (6 months)",
+ "citation": "Villareal DT et al. N Engl J Med 2017;376:1943-1955",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/28514618/",
+ "numbers_source": "lean mass before and after per arm from the PubMed abstract (resistance 58.1 -> 57.1 kg, combined 56.5 -> 54.8 kg); no CI used",
+ "used_to_build_model": true,
+ "build_note": "development study (iteration round 1, 2026-12-07): used to find and fix gaps, never evidence",
+ "design": "parallel",
+ "duration_days": 182,
+ "population": {
+  "n": 160,
+  "female_share": 0.6,
+  "age": [
+   70,
+   4
+  ],
+  "height_cm": [
+   166,
+   9
+  ],
+  "bmi": [
+   36,
+   5
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  {
+   "name": "diet + resistance",
+   "mode": "fixed",
+   "intake": {
+    "delta_kcal": -625
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 20,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 24,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 24,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 24,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "name": "diet + combined",
+   "mode": "fixed",
+   "intake": {
+    "delta_kcal": -625
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 20,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 18,
+      "rpe": 8,
+      "minutes": 45
+     },
+     {
+      "groups": [],
+      "sets": 0,
+      "minutes": 45,
+      "met": 6.0
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 18,
+      "rpe": 8,
+      "minutes": 45
+     },
+     {
+      "groups": [],
+      "sets": 0,
+      "minutes": 45,
+      "met": 6.0
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 18,
+      "rpe": 8,
+      "minutes": 45
+     },
+     {
+      "groups": [],
+      "sets": 0,
+      "minutes": 45,
+      "met": 6.0
+     }
+    ],
+    [],
+    []
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "ffm_kg",
+   "arm": "diet + resistance",
+   "mean": -1.0
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "diet + combined",
+   "mean": -1.7
+  }
+ ],
+ "assumptions": [
+  "energy deficit 500-750 kcal/day modelled as 625 kcal/day below each twin's maintenance (from memory of the protocol; check)",
+  "protein 1.0 g/kg/day; training 3 sessions a week: resistance 24 hard sets, combined 18 sets plus 45 min aerobic (MET 6)",
+  "60 % women, age 70 +- 4, BMI 36 +- 5 (approximate; check against table 1)",
+  "DXA lean mass compared with fat-free mass"
+ ]
+}

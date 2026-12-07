@@ -1,0 +1,62 @@
+{
+ "id": "bouchard1990",
+ "role": "development",
+ "title": "Overfeeding 1000 kcal/day for 84 days in 12 pairs of young male twins",
+ "citation": "Bouchard C et al. N Engl J Med 1990;322:1477-1482",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/2336074/",
+ "numbers_source": "FROM MEMORY (web search limit reached): weight +8.1 kg, fat +5.4 kg, fat-free +2.7 kg; verify before relying on it",
+ "used_to_build_model": true,
+ "build_note": "development study (round 1); numbers unverified",
+ "design": "parallel",
+ "duration_days": 84,
+ "population": {
+  "n": 24,
+  "female_share": 0.0,
+  "age": [
+   21,
+   2
+  ],
+  "height_cm": [
+   175,
+   6
+  ],
+  "bmi": [
+   21.5,
+   2
+  ],
+  "pal": 1.3
+ },
+ "arms": [
+  {
+   "name": "overfed",
+   "mode": "fixed",
+   "intake": {
+    "delta_kcal": 857
+   },
+   "protein_pct_energy": 15,
+   "fibre_g": 20
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "weight_kg",
+   "arm": "overfed",
+   "mean": 8.1
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "overfed",
+   "mean": 5.4
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "overfed",
+   "mean": 2.7
+  }
+ ],
+ "assumptions": [
+  "+1000 kcal/day on 6 days a week = +857 kcal/day on average",
+  "sedentary dormitory, PAL 1.3",
+  "lean young men, BMI 21.5 +- 2 (from memory)"
+ ]
+}

@@ -90,6 +90,8 @@ def arm_plan(arm: dict, person: dict, days: int) -> dict:
     it = arm.get("intake", {"fraction_of_maintenance": 1.0})
     if "kcal" in it:
         kcal = float(it["kcal"])
+    elif "delta_kcal" in it:                                   # a fixed amount above or below maintenance
+        kcal = maint + float(it["delta_kcal"])
     elif "fraction_of_rmr" in it:
         kcal = float(it["fraction_of_rmr"]) * rmr
     else:
@@ -388,6 +390,68 @@ class mutant:
                 setattr(ls, key, val)
 
 
+# --- coverage: which model terms a study exercises (predictions only, never the reported outcomes) ---------------
+
+TERMS = {          # term -> patches that switch it off (EFFECTS ranges or module constants)
+    "glycogen and water": [("CONST", "GLYCOGEN_ON", False)],
+    "fibre absorption": [("EFFECTS", "fibre_kcal_per_g", (0.0, 0.0, 0.0))],
+    "sleep -> intake (free eating)": [("EFFECTS", "sleep_intake_kcal_per_h", (0.0, 0.0, 0.0))],
+    "ultra-processed -> intake (free eating)": [("EFFECTS", "upf_intake_kcal", (0.0, 0.0, 0.0))],
+    "sleep -> fat share of a loss": [("EFFECTS", "sleep_fat_share_per_h", (0.0, 0.0, 0.0))],
+    "protein -> lean share of a surplus": [("EFFECTS", "protein_partition_surplus", (0.0, 0.0, 0.0))],
+    "protein spares lean in a deficit": [("EFFECTS", "protein_spares_lean_deficit", (0.0, 0.0, 0.0))],
+    "training spares lean in a deficit": [("EFFECTS", "training_spares_lean", (0.0, 0.0, 0.0))],
+    "training builds lean": [("EFFECTS", "train_ffm_kg_per_12wk", (0.0, 0.0, 0.0))],
+    "protein x training gain": [("EFFECTS", "protein_bonus", (0.0, 0.0, 0.0))],
+    "sleep -> muscle building": [("EFFECTS", "sleep_mps_cut", (0.0, 0.0, 0.0))],
+    "adaptive thermogenesis": [("CONST", "BETA_AT", 0.0)],
+}
+ENGAGED_KG = 0.10          # a term is exercised if switching it off moves any predicted outcome by >= 0.1 kg
+
+
+class patched:
+    def __init__(self, patches):
+        self.patches = patches
+
+    def __enter__(self):
+        self.saved = []
+        for kind, key, val in self.patches:
+            if kind == "EFFECTS":
+                self.saved.append((kind, key, ls.EFFECTS[key]["range"]))
+                ls.EFFECTS[key] = dict(ls.EFFECTS[key], range=val)
+            else:
+                self.saved.append((kind, key, getattr(ls, key)))
+                setattr(ls, key, val)
+        return self
+
+    def __exit__(self, *exc):
+        for kind, key, val in reversed(self.saved):
+            if kind == "EFFECTS":
+                ls.EFFECTS[key] = dict(ls.EFFECTS[key], range=val)
+            else:
+                setattr(ls, key, val)
+
+
+def _predicted_outcomes(spec: dict, worlds: int, seed: int) -> list:
+    """Median predicted value for each reported outcome's measure and arm (the reported numbers are not read)."""
+    s = dict(spec)
+    s["outcomes"] = [{k: v for k, v in o.items() if k in ("measure", "arm", "difference")} | {"mean": 0.0}
+                     for o in spec.get("outcomes", [])]
+    return [c["predicted_p50"] for c in run_study(s, worlds, seed)["comparisons"]]
+
+
+def coverage(spec: dict, worlds: int = 4, seed: int = 0) -> dict:
+    """How far each term moves the study's predicted outcomes when switched off (kg, max over outcomes). Uses the
+    model's predictions only, so a fresh study is not spent."""
+    base = _predicted_outcomes(spec, worlds, seed)
+    out = {}
+    for term, patches in TERMS.items():
+        with patched(patches):
+            alt = _predicted_outcomes(spec, worlds, seed)
+        out[term] = float(max((abs(a - b) for a, b in zip(alt, base)), default=0.0))
+    return out
+
+
 CAUGHT_IF_WORSE = 0.10          # a planted defect is caught if the suite's mean CRPS rises by 10 % or more
 
 
@@ -472,11 +536,28 @@ def main(argv=None):
     su.add_argument("--worlds", type=int, default=15)
     su.add_argument("--log", default=default_log)
     sub.add_parser("verify-log", help="check the run log's hash chain").add_argument("--log", default=default_log)
+    cv = sub.add_parser("coverage", help="which model terms each study exercises (predictions only; fresh studies "
+                                        "are not spent)")
+    cv.add_argument("specs", nargs="+")
+    cv.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     if args.cmd == "verify-log":
         ok = verify_log(args.log)
         print("run log intact" if ok else "RUN LOG TAMPERED: hash chain broken")
         raise SystemExit(0 if ok else 1)
+    if args.cmd == "coverage":
+        rows = {}
+        for p in args.specs:
+            sp = json.load(open(p))
+            rows[sp["id"]] = {"coverage_kg": coverage(sp), "role": sp.get("role"),
+                              "population": sp["population"], "duration_days": sp["duration_days"]}
+        terms = list(TERMS)
+        print(" " * 36 + "  ".join(f"{r[:10]:>10}" for r in rows))
+        for t in terms:
+            print(f"{t[:36]:<36}" + "  ".join(f'{rows[r]["coverage_kg"][t]:>10.2f}' for r in rows) +
+                  ("   <- not exercised" if all(rows[r]["coverage_kg"][t] < ENGAGED_KG for r in rows) else ""))
+        json.dump({"engaged_if_kg": ENGAGED_KG, "terms": terms, "studies": rows}, open(args.out, "w"), indent=1)
+        return
     if args.cmd == "suite":
         specs = []
         log = read_log(args.log)
