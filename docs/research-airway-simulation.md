@@ -1,0 +1,70 @@
+# Research: airway simulation from a head scan (December 2026)
+
+Question (owner, 2026-12-07): can the twin simulate airflow through the person's airway, find bottlenecks, and show the
+effect of conditions that narrow it (for example swelling from allergies)?
+
+Short answer: yes, from a head scan (CT, cone-beam CT or MRI). Without a scan it cannot be personal: the inside of the
+nose and throat is not visible on video or the body surface. Sources below were found by web search on 2026-12-07 and
+read as summaries.
+
+## What is done today
+
+- Patient-specific nasal CFD is an established research method: segment the air space from CT, mesh it, solve the
+  airflow at breathing flow rates, and report pressure drop (nasal resistance), how the flow splits between the two
+  sides, where velocity and wall shear peak, and heat and moisture exchange
+  ([scoping review, J Clin Med](https://www.mdpi.com/2077-0383/15/20/8069);
+  [virtual septoplasty review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12791179/);
+  [standardisation framework](https://www.authorea.com/doi/full/10.22541/au.174720797.77606999/v1)).
+- Virtual surgery: the same model with the turbinate reduced or the septum straightened predicts the change
+  ([turbinate surgery cohort, 25 patients, CBCT](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10562334/);
+  [who benefits from turbinate reduction](https://pmc.ncbi.nlm.nih.gov/articles/PMC4641847/);
+  [total turbinectomy and empty nose, 2025](https://onlinelibrary.wiley.com/doi/full/10.1002/lary.31757)).
+- Automation: pipelines from CT to OpenFOAM are being built for routine use
+  ([automated virtual nasal surgery planning, 2025](https://www.sciencedirect.com/science/article/pii/S0167739X25002304));
+  open-source proofs of concept exist ([airway3d](https://github.com/eddydong/airway3d),
+  [nasal-airflow-reconstruction](https://github.com/qidiai/nasal-airflow-reconstruction)); a 2020 study used only
+  3D Slicer and OpenFOAM on 16 patients ([Springer](https://link.springer.com/article/10.1007/s00405-020-06428-3)).
+
+## How well it agrees with measurement
+
+Mixed, and the reason is debated:
+- agreement with rhinomanometry up to ~250 ml/s in a 10-person cohort, but other studies underpredict resistance by
+  more than tenfold or get the direction of a surgical change wrong
+  ([in-silico vs in-vivo](https://www.mdpi.com/2306-5354/11/3/239); [SINTEF](https://www.sintef.no/en/publications/publication/0198cc4eece8-e2eb9020-09e0-4b84-bbd4-1efbf654b3af/));
+- a 2025 preprint traces much of the mismatch to where the rhinomanometer measures its reference pressure, not to
+  the simulation ([bioRxiv](https://www.biorxiv.org/content/10.1101/2025.06.12.659340v1.full.pdf));
+- wall shear and heat exchange track how open the nose *feels* better than resistance does (review; unverified).
+So the first test for us should compare geometry first (cross-sectional areas against acoustic rhinometry), then
+resistance with the measurement setup stated.
+
+## Conditions that narrow the airway
+
+- **Mucosal swelling (allergic rhinitis, colds, the nasal cycle):** I found no CFD study that models allergic swelling
+  over time directly. It can be modelled as an inward offset of the lining on the turbinates and septum (millimetres),
+  checked against scans taken before and after a decongestant, which several studies use.
+- **Fixed narrowing:** septal deviation, enlarged turbinates, polyps, adenoids: geometry from the scan, virtual
+  surgery as a what-if.
+- **Throat collapse (sleep apnoea):** needs soft-tissue mechanics (fluid-structure interaction), a larger step;
+  proof-of-concept only ([MDPI 2024](https://www.mdpi.com/2306-5354/13/11/1330)).
+
+## Design for the twin (proposal)
+
+```
+head scan (CT / CBCT / MRI) -> air-space segmentation (3D Slicer or a CNN) -> watertight surface -> mesh
+  -> OpenFOAM, steady laminar at rest flows (~250 ml/s), optional higher flows for exercise
+  -> per side: pressure drop / resistance, flow split, minimum cross-section along the path (bottlenecks),
+     velocity and wall shear maps -> 3D view and numbers in the twin
+what-ifs: swelling (inward offset of the lining by region, mm), decongested, septum straightened, turbinate reduced
+```
+- Tier: a research visualisation, not a diagnosis. Clinical claims need a test against measurement (acoustic
+  rhinometry, rhinomanometry, peak nasal inspiratory flow), pre-registered like the other tests.
+- Compute: laminar steady runs take minutes to hours on this workstation; no GPU needed.
+- Links in the twin: breathing (`idea-breathing`), sleep quality in the lifestyle simulation, exercise capacity.
+
+## What is missing
+
+- **A scan.** No public sinus CT dataset with paired segmentations and CFD was found. Options: the owner's own head
+  scan (a dental cone-beam CT or a sinus CT if one exists: personal data, outside the repository), or a published
+  template nasal geometry for a generic demonstration.
+- **A measurement to test against** for any personal claim (acoustic rhinometry or peak nasal inspiratory flow are
+  the cheapest).

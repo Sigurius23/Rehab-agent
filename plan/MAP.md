@@ -2,7 +2,7 @@
 
 # Plan map
 
-202 notes: 17 goals, 49 steps, 44 tests, 62 ideas, 30 decisions.
+203 notes: 17 goals, 49 steps, 44 tests, 63 ideas, 30 decisions.
 
 ## The engine
 
@@ -13,7 +13,7 @@ flowchart TB
   r --> p0
   p1(["Personalise: the person's own<br/>bones, shape, mass and muscles<br/><i>6 done · 5 open · 1 blocked · 15 ideas · 1 decision</i>"]):::goal_open
   r --> p1
-  p2(["Simulate: joint loads, muscle<br/>forces and contact for this<br/>body<br/><i>4 done · 7 open · 24 ideas · 1 decision</i>"]):::goal_open
+  p2(["Simulate: joint loads, muscle<br/>forces and contact for this<br/>body<br/><i>4 done · 7 open · 25 ideas · 1 decision</i>"]):::goal_open
   r --> p2
   p3(["Adapt: the twin follows the<br/>person over time<br/><i>2 done · 3 open · 6 ideas</i>"]):::goal_open
   r --> p3
@@ -229,91 +229,93 @@ flowchart LR
   n0{{"d-sikidar-account: Create a<br/>SimTK account to download the<br/>Sikidar model?"}}:::decision_open
   n1(["Muscle forces and joint loads for<br/>the person's body"]):::goal_open
   n2(["The simulated foot-to-ground<br/>model, checked against measurement"]):::goal_open
-  n3>"Brain regions lighting up with the<br/>person's movement (a TRIBE<br/>v2-style model)"]:::idea_new
-  n4>"Cumulative load per distance (a<br/>per-mile view)"]:::idea_new
-  n5>"EMG-informed muscle forces,<br/>reflexes and spasticity"]:::idea_new
-  n6>"External load scenarios: how much,<br/>and where it is carried"]:::idea_new
-  n7>"Validate muscle activations<br/>against EMG (Gait120)"]:::idea_new
-  n8>"Implants and bone density change<br/>the simulation, not only the<br/>records"]:::idea_new
-  n9>"Open insole datasets for checking<br/>the sole's readings"]:::idea_new
-  n10>"Insole left/right load split<br/>against force plates, and its<br/>effect on knee load"]:::idea_new
-  n11>"Knee detail: medial-lateral<br/>contact split, Q-angle and patella<br/>height, tibial rotation"]:::idea_new
-  n12>"Knee-bending inputs still fixed or<br/>generic"]:::idea_new
-  n13>"Ligament loads and cartilage and<br/>bone stress (finite elements)"]:::idea_new
-  n14>"Metabolic cost"]:::idea_new
-  n15>"Model assumptions to correct:<br/>patellar-tendon ratio and<br/>co-contraction"]:::idea_new
-  n16>"More joint loads: hip, ankle,<br/>spine (L4/L5), shoulder and elbow"]:::idea_new
-  n17>"Compare the twin's muscle<br/>estimates with SCONE and<br/>MuscleMimic controllers"]:::idea_new
-  n18>"MuJoCo / MyoSuite contact layer,<br/>after a feasibility check"]:::idea_new
-  n19>"Muscle stress and a stretch map"]:::idea_new
-  n20>"A neural motor-control chain:<br/>brain-inspired controller, spinal<br/>cord and motor units, then muscles"]:::idea_new
-  n21>"Peripheral nerve layer: nerve<br/>fibre and bundle models"]:::idea_new
-  n22>"The 2016 OpenSim plantar-fascia<br/>strain model as a comparator"]:::idea_new
-  n23>"Predictive re-simulation: how<br/>movement adapts after a change"]:::idea_new
-  n24>"Sikidar-Kalyanasundaram foot model<br/>in the comparison"]:::idea_new
-  n25>"Per-toe placement for the five-toe<br/>Synergy foot"]:::idea_new
-  n26>"Many-run uncertainty analysis on<br/>the GPU"]:::idea_new
-  n27(["Simulate: joint loads, muscle<br/>forces and contact for this body"]):::goal_open
-  n28["Knee joint load: scenarios within<br/>one person"]:::step_done
-  n29["Joint load runs on the corrected<br/>motion and on assistance scenarios<br/>tests ○1"]:::step_open
-  n30["Muscle and joint-load numbers from<br/>measured ground forces<br/>tests ○1"]:::step_open
-  n31["Muscle forces and weakness<br/>what-ifs (rehabtwin muscles)"]:::step_done
-  n32["Foot models compared on the same<br/>virtual sole<br/>tests ✗1"]:::step_done
-  n33["Footbed and shoe layers in the<br/>simulation<br/>tests ○1"]:::step_open
-  n34["Dynamic force-plate check: our<br/>sole against OpenCap's spheres"]:::step_dropped
-  n35["Quasi-static force-plate check on<br/>OpenCap LabValidation (stage A)<br/>tests ✓1 ✗2"]:::step_done
-  n36["Foot-insole contact against an<br/>in-shoe sensor (stage C)<br/>tests ○1"]:::step_open
-  n37["Regional plantar pressure,<br/>barefoot (stage B)<br/>tests ○1"]:::step_open
-  n38["Why the left/right share fails:<br/>centre of mass or foot contact<br/>tests ○1"]:::step_open
-  n39["Contact spacing converged for<br/>regional shares<br/>tests ○1"]:::step_open
-  n40["Measured ground forces in our own<br/>validation session<br/>tests ○1<br/><i>(Sense)</i>"]:::external
-  n41["The sensor film's measured<br/>response (coupon test)<br/>tests ○1<br/><i>(Sense)</i>"]:::external
-  n0 -. blocks .-> n24
-  n27 --> n1
-  n27 --> n2
-  n3 -.-o n27
-  n4 -.-o n1
+  n3>"Airway simulation from a head<br/>scan: bottlenecks, swelling,<br/>virtual surgery"]:::idea_new
+  n4>"Brain regions lighting up with the<br/>person's movement (a TRIBE<br/>v2-style model)"]:::idea_new
+  n5>"Cumulative load per distance (a<br/>per-mile view)"]:::idea_new
+  n6>"EMG-informed muscle forces,<br/>reflexes and spasticity"]:::idea_new
+  n7>"External load scenarios: how much,<br/>and where it is carried"]:::idea_new
+  n8>"Validate muscle activations<br/>against EMG (Gait120)"]:::idea_new
+  n9>"Implants and bone density change<br/>the simulation, not only the<br/>records"]:::idea_new
+  n10>"Open insole datasets for checking<br/>the sole's readings"]:::idea_new
+  n11>"Insole left/right load split<br/>against force plates, and its<br/>effect on knee load"]:::idea_new
+  n12>"Knee detail: medial-lateral<br/>contact split, Q-angle and patella<br/>height, tibial rotation"]:::idea_new
+  n13>"Knee-bending inputs still fixed or<br/>generic"]:::idea_new
+  n14>"Ligament loads and cartilage and<br/>bone stress (finite elements)"]:::idea_new
+  n15>"Metabolic cost"]:::idea_new
+  n16>"Model assumptions to correct:<br/>patellar-tendon ratio and<br/>co-contraction"]:::idea_new
+  n17>"More joint loads: hip, ankle,<br/>spine (L4/L5), shoulder and elbow"]:::idea_new
+  n18>"Compare the twin's muscle<br/>estimates with SCONE and<br/>MuscleMimic controllers"]:::idea_new
+  n19>"MuJoCo / MyoSuite contact layer,<br/>after a feasibility check"]:::idea_new
+  n20>"Muscle stress and a stretch map"]:::idea_new
+  n21>"A neural motor-control chain:<br/>brain-inspired controller, spinal<br/>cord and motor units, then muscles"]:::idea_new
+  n22>"Peripheral nerve layer: nerve<br/>fibre and bundle models"]:::idea_new
+  n23>"The 2016 OpenSim plantar-fascia<br/>strain model as a comparator"]:::idea_new
+  n24>"Predictive re-simulation: how<br/>movement adapts after a change"]:::idea_new
+  n25>"Sikidar-Kalyanasundaram foot model<br/>in the comparison"]:::idea_new
+  n26>"Per-toe placement for the five-toe<br/>Synergy foot"]:::idea_new
+  n27>"Many-run uncertainty analysis on<br/>the GPU"]:::idea_new
+  n28(["Simulate: joint loads, muscle<br/>forces and contact for this body"]):::goal_open
+  n29["Knee joint load: scenarios within<br/>one person"]:::step_done
+  n30["Joint load runs on the corrected<br/>motion and on assistance scenarios<br/>tests ○1"]:::step_open
+  n31["Muscle and joint-load numbers from<br/>measured ground forces<br/>tests ○1"]:::step_open
+  n32["Muscle forces and weakness<br/>what-ifs (rehabtwin muscles)"]:::step_done
+  n33["Foot models compared on the same<br/>virtual sole<br/>tests ✗1"]:::step_done
+  n34["Footbed and shoe layers in the<br/>simulation<br/>tests ○1"]:::step_open
+  n35["Dynamic force-plate check: our<br/>sole against OpenCap's spheres"]:::step_dropped
+  n36["Quasi-static force-plate check on<br/>OpenCap LabValidation (stage A)<br/>tests ✓1 ✗2"]:::step_done
+  n37["Foot-insole contact against an<br/>in-shoe sensor (stage C)<br/>tests ○1"]:::step_open
+  n38["Regional plantar pressure,<br/>barefoot (stage B)<br/>tests ○1"]:::step_open
+  n39["Why the left/right share fails:<br/>centre of mass or foot contact<br/>tests ○1"]:::step_open
+  n40["Contact spacing converged for<br/>regional shares<br/>tests ○1"]:::step_open
+  n41["Measured ground forces in our own<br/>validation session<br/>tests ○1<br/><i>(Sense)</i>"]:::external
+  n42["The sensor film's measured<br/>response (coupon test)<br/>tests ○1<br/><i>(Sense)</i>"]:::external
+  n0 -. blocks .-> n25
+  n28 --> n1
+  n28 --> n2
+  n3 -.-o n28
+  n4 -.-o n28
   n5 -.-o n1
   n6 -.-o n1
   n7 -.-o n1
   n8 -.-o n1
-  n9 -.-o n2
-  n10 -.-o n1
+  n9 -.-o n1
+  n10 -.-o n2
   n11 -.-o n1
   n12 -.-o n1
   n13 -.-o n1
-  n14 -.-o n27
-  n15 -.-o n1
+  n14 -.-o n1
+  n15 -.-o n28
   n16 -.-o n1
   n17 -.-o n1
-  n18 -.-o n2
-  n19 -.-o n1
-  n20 -.-o n27
-  n21 -.-o n27
-  n22 -.-o n32
-  n23 -.-o n27
-  n24 -.-o n32
-  n25 -.-o n32
-  n26 -.-o n2
-  n1 --> n28
+  n18 -.-o n1
+  n19 -.-o n2
+  n20 -.-o n1
+  n21 -.-o n28
+  n22 -.-o n28
+  n23 -.-o n33
+  n24 -.-o n28
+  n25 -.-o n33
+  n26 -.-o n33
+  n27 -.-o n2
   n1 --> n29
   n1 --> n30
-  n40 -. needed by .-> n30
   n1 --> n31
-  n2 --> n32
+  n41 -. needed by .-> n31
+  n1 --> n32
   n2 --> n33
   n2 --> n34
-  n35 -. needed by .-> n34
   n2 --> n35
+  n36 -. needed by .-> n35
   n2 --> n36
-  n33 -. needed by .-> n36
-  n41 -. needed by .-> n36
   n2 --> n37
-  n39 -. needed by .-> n37
+  n34 -. needed by .-> n37
+  n42 -. needed by .-> n37
   n2 --> n38
-  n35 -. needed by .-> n38
+  n40 -. needed by .-> n38
   n2 --> n39
-  n32 -. needed by .-> n39
+  n36 -. needed by .-> n39
+  n2 --> n40
+  n33 -. needed by .-> n40
   classDef goal_open fill:#e1d5f5,stroke:#555,color:#111
   classDef goal_done fill:#c8e6c9,stroke:#555,color:#111
   classDef step_open fill:#ffffff,stroke:#555,color:#111
@@ -649,6 +651,7 @@ Open steps whose dependencies are done and that no open decision blocks.
 
 | Idea | Status | Title |
 |---|---|---|
+| [[idea-airway-simulation-from-a-head-scan-bottlenecks]] | new | Airway simulation from a head scan: bottlenecks, swelling, virtual surgery |
 | [[idea-anatomy-graph]] | new | Fascia and nerves at several levels of fidelity |
 | [[idea-assistance-track]] | promoted | Predictive simulation of assistance |
 | [[idea-assurance-case]] | new | The validation evidence as an assurance case |
