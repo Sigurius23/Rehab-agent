@@ -58,6 +58,14 @@ def w(path, text):
     open(path, "w").write(text)
 
 
+DEFAULT = """SIMPLE { nNonOrthogonalCorrectors 1; consistent yes; residualControl { p 1e-5; U 1e-6; } }
+relaxationFactors { equations { U 0.7; } fields { p 0.3; } }
+"""
+ROBUST = """SIMPLE { nNonOrthogonalCorrectors 2; consistent no; residualControl { p 1e-5; U 1e-6; } }
+relaxationFactors { equations { U 0.5; } fields { p 0.2; } }
+"""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stl", required=True)
@@ -70,6 +78,8 @@ def main():
     ap.add_argument("--cell-mm", type=float, default=1.0)
     ap.add_argument("--level", type=int, default=2)
     ap.add_argument("--iterations", type=int, default=3000)
+    ap.add_argument("--robust", action="store_true", help="plain SIMPLE, lower relaxation, more non-orthogonal "
+                    "correction: for jets behind narrow throats where SIMPLEC drifts into a non-conserving state")
     a = ap.parse_args()
 
     solids = read_ascii_stl(a.stl)
@@ -161,9 +171,7 @@ solvers
     p { solver GAMG; smoother GaussSeidel; tolerance 1e-7; relTol 0.05; }
     U { solver smoothSolver; smoother symGaussSeidel; tolerance 1e-8; relTol 0.1; }
 }
-SIMPLE { nNonOrthogonalCorrectors 1; consistent yes; residualControl { p 1e-5; U 1e-6; } }
-relaxationFactors { equations { U 0.7; } fields { p 0.3; } }
-""")
+""" + (ROBUST if a.robust else DEFAULT))
     w(f"{c}/constant/transportProperties", HEADER.format(cls="dictionary", obj="transportProperties") +
       "transportModel Newtonian;\nnu 1.5e-05;\n")
     w(f"{c}/constant/momentumTransport", HEADER.format(cls="dictionary", obj="momentumTransport") +
