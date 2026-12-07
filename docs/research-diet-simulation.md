@@ -140,3 +140,67 @@ weight log (Kalman correction). Microbiome: an absorption range (about +-100 kca
 Genetics: not a diet-response input. Diet-type scenarios (e.g. DIRECT-PLUS visceral effect) only as labelled
 "one trial" options. A pre-registered check would compare predicted vs measured DXA change in a person who logs
 weight and intake (the owner's planned DXA scans).
+
+## 6. Food types, sleep and recovery (added 2026-12-07)
+
+Food types (what is eaten, beyond calories)
+- Ultra-processed vs unprocessed, eating freely: +508 kcal/day on the ultra-processed diet, from carbohydrate and
+  fat, not protein ([Hall 2019, Cell Metab](https://www.cell.com/cell-metabolism/pdf/S1550-4131(19)30248-7.pdf)). Eating rate
+  alone changed intake by 369 kcal/day across diets that were both ~95 % ultra-processed
+  ([AJCN 2025](https://pubmed.ncbi.nlm.nih.gov/41314613/)); free-living UPDATE trial 327 kcal/day (secondary). These are
+  effects on how much people choose to eat, so they apply only when intake is not fixed.
+- Fibre: ~116 kcal/day more lost in stool on a high-fibre diet (section 4).
+- Diet pattern and visceral or liver fat: DIRECT-PLUS (section 3).
+
+Sleep -> body
+- Intake: partial sleep deprivation +385 kcal/day (meta-analysis, cited in a later trial; not read); sleep extension
+  in short sleepers -270 kcal/day, about -162 kcal/day per extra hour ([Tasali 2022, JAMA Intern Med](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8822469/)).
+- Composition of loss: with the same calorie deficit, short sleep shifts loss from fat to lean. Nedeltcheva 2010:
+  56 % of loss as fat with 8.5 h vs 25 % with 5.5 h (secondary); 8-week trial: same total loss, smaller fat share with
+  sleep restriction ([Sleep 2018](https://academic.oup.com/sleep/article-abstract/41/5/zsy027/4846324)). Small trials; no 2024-2026 replication found.
+- Muscle building: one night without sleep cut post-meal muscle protein synthesis 18 %, cortisol +21 %, testosterone
+  -24 % ([Lamon 2021](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7785053/)). Acute only; no trial measured weeks of muscle gain.
+
+Food and drink -> sleep
+- Caffeine: -45 min total sleep, -7 % efficiency, -11 min deep sleep; a 107 mg coffee at least 8.8 h before bed avoids
+  the loss of sleep time ([Gardiner 2023, Sleep Med Rev](https://pubmed.ncbi.nlm.nih.gov/36870101/)).
+- Alcohol: REM sleep falls with dose from about 2 standard drinks (0.5 g/kg); total sleep effects uncertain
+  ([Gardiner 2025, Sleep Med Rev](https://research.monash.edu/en/publications/the-effect-of-alcohol-on-subsequent-sleep-in-healthy-adults-a-sys/)).
+- Diet quality and Mediterranean diet go with better sleep, observationally only
+  ([Brain Behav 2025](https://pubmed.ncbi.nlm.nih.gov/40635363/); [Mediterranean review](https://www.researchgate.net/publication/388810831_Sleep_and_the_Mediterranean_diet_A_systematic_review_and_meta-analysis));
+  supplements did not reduce PSQI overall ([Nutrients 2025](https://pubmed.ncbi.nlm.nih.gov/41470897/)).
+
+Recovery
+- Strength after hard resistance or eccentric exercise is lowest at 24-72 h; trained people back near baseline by
+  day 3, untrained still ~40 % down ([time-course study](https://researchportal.northumbria.ac.uk/en/publications/time-course-of-strength-and-echo-intensity-recovery-after-resista/);
+  [sprint meta-analysis](https://www.researchgate.net/publication/377840434_Acute_effects_of_exercise-induced_muscle_damage_on_sprint_and_change_of_direction_performance_A_systematic_review_and_metaanalysis)).
+  Protein around training: small-to-medium benefit for soreness at 24-96 h ([Eur J Clin Nutr 2022](https://www.nature.com/articles/s41430-022-01250-y)).
+- Fitness-fatigue (Banister) models are still the basis of training-load tools, but their parameters are poorly
+  identifiable and the fatigue term adds little prediction ([arXiv 2025](https://arxiv.org/abs/2505.20859);
+  [swimmers](https://www.researchgate.net/publication/368542079_Validity_and_Accuracy_of_Impulse-Response_Models_for_Modeling_and_Predicting_Training_Effects_on_Performance_of_Swimmers);
+  [3-D variant 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12880663/)). A recovery state is therefore an
+  assumption to be calibrated on the person (e.g. by sensor-sole or video strength/jump checks), not a validated prediction.
+
+## 7. Simulator design (prototype)
+
+Daily steps, two modes: `fixed` (the plan states what is eaten; behaviour effects off) and `free` (behaviour effects on
+intake: sleep, ultra-processed share).
+- Energy: Hall 2011 adult model (fat F, fat-free L; Forbes partition; adaptive thermogenesis with a 14-day lag).
+  Absorbed energy = intake minus a fibre term (Corbin).
+- Partition modifiers: short sleep lowers the fat share of a loss (Nedeltcheva, Wang); resistance training plus
+  protein adds fat-free mass at average rates (Morton), cut by large deficits (~500 kcal/day abolishes gains) and by
+  short sleep (Lamon, as an assumption).
+- Sleep: planned hours, reduced by caffeine near bedtime (Gardiner 2023); alcohol lowers a REM/quality score (Gardiner 2025).
+- Recovery: per muscle group, fatigue from each session decays exponentially (trained faster than untrained); short
+  sleep slows it (assumption). Shown as a readiness value per group, which the animation can colour.
+- Uncertainty: every effect has a range; Monte Carlo gives median and 10-90 % band.
+- Every effect is listed with its source and evidence grade in the output, so the display can label it.
+
+Built (2026-12-07): `pipeline/rehabtwin/lifestyle_sim.py` (`python -m rehabtwin.lifestyle_sim plan.json --out r.json`,
+`--example` for a built-in plan), tests in `pipeline/tests/test_lifestyle_sim.py` (Hall's 10 kcal/day ~ 1 lb rule,
+direction of each modifier), chart `validation/runs/tissue_hit/animate/plot_lifestyle.py`. Two additions found while
+testing: resistance training spares lean tissue in a deficit (Nutrients 2018 meta-analysis,
+[PMC5946208](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5946208/); >= 10 weekly sets per group gave low-to-no lean loss,
+[Roth 2022](https://link.springer.com/article/10.1007/s00421-022-04896-5)), and the person's true maintenance energy is
+the largest uncertainty (equations within +-10 % for most adults), now sampled at +-15 %; a weight log would narrow it.
+Not yet connected to the animation.
