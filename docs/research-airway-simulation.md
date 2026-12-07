@@ -84,3 +84,13 @@ From the [JawHacks episode #104](https://jawhacks.com/episode/104-daniel-grafton
   models are informational only, not FDA-approved, not for diagnosis. Its research and case-study posts were not read.
 - For us: confirms CBCT as the practical, often already-available scan (dental), and sleep-disordered breathing as the
   main use; it does not change the validation gap above.
+
+## Prototype on the generic template (2026-12-07)
+
+Built in `validation/runs/airway/` (OpenFOAM 2412 from conda-forge, steady laminar) on the Carleton standardised nasal
+cavity (CC-BY 4.0). Verified on pipe flow (1 %) and a mesh check (1.3 %). One side at 15 L/min: 17.6 Pa (resistance
+0.07 Pa per ml/s), most of it lost at the nasal valve; lining swollen 0.5 mm in the cavity: 32.5 Pa (x1.85);
+decongested 0.5 mm: 13.9 Pa (x0.79); ~1 mm swelling nearly closes the side passages (under-resolved). Results table
+and limits: `validation/runs/airway/README.md`; figure `docs/figures/airway_template.png`.
+Next for tongue position: the USC 75-speaker speech MRI database (3D vocal-tract scans at many tongue positions; one
+subject's files 7.4 GB, all 3D scans 92.6 GB; licence stated as CC BY in the paper, none listed on figshare).

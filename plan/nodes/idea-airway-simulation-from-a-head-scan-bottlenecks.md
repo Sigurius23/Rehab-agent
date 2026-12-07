@@ -15,3 +15,8 @@ CT/CBCT/MRI -> air-space segmentation -> OpenFOAM airflow: resistance per side, 
 ## Resources
 
 - [Scoping review](https://www.mdpi.com/2077-0383/15/20/8069)
+
+**Prototype (2026-12-07):** OpenFOAM pipeline on the Carleton standardised nasal template, verified on pipe flow;
+swelling and decongestion what-ifs. Results: `validation/runs/airway/README.md`. Open: a personal scan, tongue and
+throat (needs a dataset such as the USC speech MRI database), measurement to test against.
+
