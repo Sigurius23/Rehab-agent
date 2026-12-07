@@ -98,8 +98,14 @@ EFFECTS = {
                           source="Morton 2018 BJSM: +0.3 kg FFM with protein, plateau ~1.6 g/kg/day",
                           note="relative extra gain at >= 1.6 g/kg/day, linear from 0.8"),
     "deficit_stop_kcal": dict(range=(350.0, 500.0, 700.0), grade="meta-regression (review)",
-                              source="recomposition review 2025/2026: ~500 kcal/day deficit abolishes FFM gain",
-                              note="gain scales linearly to 0 at this deficit"),
+                              source="recomposition review 2025/2026: ~500 kcal/day deficit abolishes FFM gain in "
+                                     "resistance-trained people",
+                              note="gain scales linearly to 0 at this deficit (trained people)"),
+    "deficit_stop_untrained_kcal": dict(range=(800.0, 1200.0, 1800.0), grade="review statement + development studies",
+                                        source="recomposition review 2025/2026: beginners and people with more body fat "
+                                               "gain lean mass in a moderate deficit; round 3 (2026-12-07) after Longland "
+                                               "2016 and the 2010 DASH + training holdout",
+                                        note="the same cut-off for untrained people"),
     "sleep_mps_cut": dict(range=(0.0, 0.18, 0.25), grade="one acute crossover (n 13), extrapolated",
                           source="Lamon 2021: -18 % muscle protein synthesis after one night without sleep",
                           note="assumption: scales with hours below 7, full at 0 h"),
@@ -260,7 +266,7 @@ def simulate(plan: dict, rng=None, effects: dict | None = None) -> dict:
         # resistance training adds fat-free mass (energy taken from fat), per trained group, at average rates
         pf = 1 + e["protein_bonus"] * min(1.0, max(0.0, (prot - PROTEIN_LO) / (PROTEIN_HI - PROTEIN_LO)))
         deficit = max(0.0, -bal)
-        df = max(0.0, 1 - deficit / e["deficit_stop_kcal"])
+        df = max(0.0, 1 - deficit / e["deficit_stop_kcal" if trained else "deficit_stop_untrained_kcal"])
         sf = 1 - e["sleep_mps_cut"] * min(1.0, short / SLEEP_REF_H)
         gain = stim * e["train_ffm_kg_per_12wk"] / 84.0 * (0.5 if trained else 1.0) * pf * df * sf
         dL += gain

@@ -50,3 +50,7 @@ now fall under the pooled threshold although obvious in their own studies (Nedel
 **Declared now, for the next suite (not applied to results already seen):** a defect also counts as caught if any
 single study's mean CRPS rises by 25 % or more. The pooled rule dilutes as studies are added.
 
+**Round 3 (2026-12-07):** study intake with traced evidence sheets (`pipeline/rehabtwin/study_intake.py`), regression
+runner, coverage targets (7 of 13 terms met), per-study defect rule, noise-free comparisons. Full log:
+`validation/results/study_sim/ITERATION_LOG.md`.
+

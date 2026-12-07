@@ -1,0 +1,270 @@
+{
+ "study": {
+  "id": "rt_weightloss_2010",
+  "title": "DASH weight-loss diet with or without moderate resistance training, older adults, 10 weeks",
+  "citation": "2010, PMID 20169360",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20169360/",
+  "numbers_source": "abstract: lean +0.8 +- 0.4 vs -1.4 +- 0.4 kg, fat -4.1 +- 0.9 vs -0.2 +- 1.0 kg (mean +- SE), n 15 vs 12; age 67 +- 4, BMI 31.7 +- 3.6",
+  "design": "parallel",
+  "duration_days": 70,
+  "used_to_build_model": false,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "energy deficit not in the abstract: 500 kcal/day assumed for a DASH weight-loss diet",
+  "60 % women assumed; height 166 +- 9 cm",
+  "moderate resistance training assumed 3 sessions a week, 18 sets, effort 7/10",
+  "protein 1.0 g/kg, fibre 30 g/day (DASH) assumed"
+ ],
+ "population": {
+  "n": 27,
+  "female_share": 0.6,
+  "age": [
+   67,
+   4
+  ],
+  "height_cm": [
+   166,
+   9
+  ],
+  "bmi": [
+   31.7,
+   3.6
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  "DASH + resistance training",
+  "DASH only"
+ ],
+ "virtual_people_per_arm": 13,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "DASH + resistance training": {
+   "weight_kg": {
+    "p10": -5.193793634939346,
+    "p50": -4.829420574558572,
+    "p90": -4.6197457680129395,
+    "sd_between_people": 0.8227327150424717,
+    "rule_p50": -5.967606431492564
+   },
+   "fat_kg": {
+    "p10": -4.1737442833937015,
+    "p50": -3.9300558849022034,
+    "p90": -3.778630196447043,
+    "sd_between_people": 0.6639301548874208,
+    "rule_p50": -4.475704823619423
+   },
+   "ffm_kg": {
+    "p10": -1.0465987220086381,
+    "p50": -0.9271232778132517,
+    "p90": -0.771318452206784,
+    "sd_between_people": 0.2696673943951613,
+    "rule_p50": -1.491901607873141
+   }
+  },
+  "DASH only": {
+   "weight_kg": {
+    "p10": -4.163751459627878,
+    "p50": -3.859229707277778,
+    "p90": -3.424389198815005,
+    "sd_between_people": 0.8351114430011831,
+    "rule_p50": -4.545454545454546
+   },
+   "fat_kg": {
+    "p10": -3.0105701842521397,
+    "p50": -2.7764585140792173,
+    "p90": -2.464584136911885,
+    "sd_between_people": 0.5935270576148021,
+    "rule_p50": -3.409090909090909
+   },
+   "ffm_kg": {
+    "p10": -1.1898355239266964,
+    "p50": -1.070955680262097,
+    "p90": -0.9167134275188448,
+    "sd_between_people": 0.31640141358952273,
+    "rule_p50": -1.1363636363636365
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "ffm_kg",
+   "what": "DASH + resistance training",
+   "reported_mean": 0.8,
+   "reported_ci95": [
+    0.016000000000000014,
+    1.584
+   ],
+   "predicted_p50": -0.9271232778132517,
+   "predicted_p10_p90": [
+    -1.0465987220086381,
+    -0.771318452206784
+   ],
+   "error": -1.7271232778132517,
+   "inside_band": false,
+   "crps_twin": 1.646926799763529,
+   "crps_baselines": {
+    "no change": 0.8,
+    "7700 kcal/kg rule": 2.2831047029649083
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -1.491901607873141
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "DASH only",
+   "reported_mean": -1.4,
+   "reported_ci95": [
+    -2.184,
+    -0.6159999999999999
+   ],
+   "predicted_p50": -1.070955680262097,
+   "predicted_p10_p90": [
+    -1.1898355239266964,
+    -0.9167134275188448
+   ],
+   "error": 0.32904431973790293,
+   "inside_band": false,
+   "crps_twin": 0.2751452251261435,
+   "crps_baselines": {
+    "no change": 1.4,
+    "7700 kcal/kg rule": 0.2636363636363634
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -1.1363636363636365
+   },
+   "note": null
+  },
+  {
+   "measure": "fat_kg",
+   "what": "DASH + resistance training",
+   "reported_mean": -4.1,
+   "reported_ci95": [
+    -5.864,
+    -2.3359999999999994
+   ],
+   "predicted_p50": -3.9300558849022034,
+   "predicted_p10_p90": [
+    -4.1737442833937015,
+    -3.778630196447043
+   ],
+   "error": 0.16994411509779628,
+   "inside_band": true,
+   "crps_twin": 0.10227449924442138,
+   "crps_baselines": {
+    "no change": 4.1,
+    "7700 kcal/kg rule": 0.3493141088947239
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -4.475704823619423
+   },
+   "note": null
+  },
+  {
+   "measure": "fat_kg",
+   "what": "DASH only",
+   "reported_mean": -0.2,
+   "reported_ci95": [
+    -2.16,
+    1.76
+   ],
+   "predicted_p50": -2.7764585140792173,
+   "predicted_p10_p90": [
+    -3.0105701842521397,
+    -2.464584136911885
+   ],
+   "error": -2.576458514079217,
+   "inside_band": false,
+   "crps_twin": 2.419893489257782,
+   "crps_baselines": {
+    "no change": 0.2,
+    "7700 kcal/kg rule": 3.209090909090909
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -3.409090909090909
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 4,
+  "inside_band": 1,
+  "mean_crps_twin_kg": 1.111060003347969,
+  "mean_crps_no change_kg": 1.625,
+  "skill_vs_no change": 0.31627076717048064,
+  "outcomes_twin_beats_no change": 2,
+  "mean_crps_7700 kcal/kg rule_kg": 1.526286521146726,
+  "skill_vs_7700 kcal/kg rule": 0.27205017671700993,
+  "outcomes_twin_beats_7700 kcal/kg rule": 3
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "source_trace": {
+  "traced": 14,
+  "fields": 24,
+  "false_trace_rate": 0.008333333333333333,
+  "outcomes_untraced": [],
+  "spec_diff": [
+   "population.female_share",
+   "population.height_cm[0]",
+   "population.height_cm[1]",
+   "population.pal",
+   "arms[DASH + resistance training].intake.delta_kcal",
+   "arms[DASH + resistance training].protein_g_per_kg",
+   "arms[DASH + resistance training].fibre_g",
+   "arms[DASH only].intake.delta_kcal",
+   "arms[DASH only].protein_g_per_kg",
+   "arms[DASH only].fibre_g"
+  ],
+  "evidence_sha256": "0eed23a07ee7b432587c089d91968e673d2e77a8652050b44472231c61c2d43a"
+ },
+ "evidence": "fresh and pre-registered (2026-12-07), self-approved under the owner's waiver: evidence, weaker than owner-approved",
+ "evidence_status": "preregistered",
+ "prereg_check": {
+  "outcomes": [
+   {
+    "index": 0,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   },
+   {
+    "index": 1,
+    "expected_inside_band": true,
+    "got": false,
+    "met": false
+   },
+   {
+    "index": 2,
+    "expected_inside_band": false,
+    "got": true,
+    "met": false
+   },
+   {
+    "index": 3,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   }
+  ],
+  "beats_baselines": {
+   "expected": true,
+   "got": true,
+   "met": true
+  },
+  "expected_result_met": false
+ },
+ "log_hash": "5ecfe06248e1c25bd8ab63beed2ebd11089fb82a6fb85dc042d13f9bf2597ada"
+}

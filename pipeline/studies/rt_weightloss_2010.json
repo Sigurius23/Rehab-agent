@@ -134,5 +134,7 @@
   "60 % women assumed; height 166 +- 9 cm",
   "moderate resistance training assumed 3 sessions a week, 18 sets, effort 7/10",
   "protein 1.0 g/kg, fibre 30 g/day (DASH) assumed"
- ]
+ ],
+ "spent_on": "2026-12-07 (round 3 holdout)",
+ "build_note": "after its holdout run, motivated the untrained deficit cut-off (round 3)"
 }

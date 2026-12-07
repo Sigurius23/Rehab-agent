@@ -1,0 +1,1184 @@
+{
+ "model_sha256": "dd6ca921cdc477dc5909d90c472e855f647a267be08bc5a389c9035432f94313",
+ "worlds": 30,
+ "studies": {
+  "bouchard1990": {
+   "mean_crps_twin_kg": 0.41080034361081713,
+   "mean_crps_rule_kg": 1.074545454545454,
+   "inside_band": 1,
+   "outcomes": 3,
+   "role": "development",
+   "comparisons": [
+    {
+     "measure": "weight_kg",
+     "what": "overfed",
+     "reported_mean": 8.1,
+     "reported_ci95": [
+      7.139800020828994,
+      9.060199979171006
+     ],
+     "predicted_p50": 7.700170043898279,
+     "predicted_p10_p90": [
+      7.282200991450499,
+      8.048968823129439
+     ],
+     "error": -0.3998299561017209,
+     "inside_band": false,
+     "crps_twin": 0.26063863008300386,
+     "crps_baselines": {
+      "no change": 8.1,
+      "7700 kcal/kg rule": 1.2490909090909093
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 9.34909090909091
+     },
+     "note": null
+    },
+    {
+     "measure": "fat_kg",
+     "what": "overfed",
+     "reported_mean": 5.4,
+     "reported_ci95": null,
+     "predicted_p50": 4.535664132377185,
+     "predicted_p10_p90": [
+      4.264352681708668,
+      4.81948650403281
+     ],
+     "error": -0.864335867622815,
+     "inside_band": false,
+     "crps_twin": 0.7297350859324566,
+     "crps_baselines": {
+      "no change": 5.4,
+      "7700 kcal/kg rule": 1.6118181818181805
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 7.011818181818182
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "overfed",
+     "reported_mean": 2.7,
+     "reported_ci95": null,
+     "predicted_p50": 3.143259993895914,
+     "predicted_p10_p90": [
+      2.67579269238348,
+      3.744706068600906
+     ],
+     "error": 0.44325999389591386,
+     "inside_band": true,
+     "crps_twin": 0.2420273148169909,
+     "crps_baselines": {
+      "no change": 2.7,
+      "7700 kcal/kg rule": 0.36272727272727273
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 2.3372727272727274
+     },
+     "note": null
+    }
+   ]
+  },
+  "bray2012_protein": {
+   "mean_crps_twin_kg": 0.5312982300890612,
+   "mean_crps_rule_kg": 1.4637882572567629,
+   "inside_band": 1,
+   "outcomes": 6,
+   "role": null,
+   "comparisons": [
+    {
+     "measure": "weight_kg",
+     "what": "5 % protein",
+     "reported_mean": 3.16,
+     "reported_ci95": [
+      1.88,
+      4.44
+     ],
+     "predicted_p50": 4.065575690729684,
+     "predicted_p10_p90": [
+      3.7436887684183744,
+      4.517904306158368
+     ],
+     "error": 0.9055756907296839,
+     "inside_band": false,
+     "crps_twin": 0.7767796962540843,
+     "crps_baselines": {
+      "no change": 3.16,
+      "7700 kcal/kg rule": 3.2970804922196555
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 6.620003442204657
+     },
+     "note": null
+    },
+    {
+     "measure": "weight_kg",
+     "what": "15 % protein",
+     "reported_mean": 6.05,
+     "reported_ci95": [
+      4.84,
+      7.26
+     ],
+     "predicted_p50": 5.5283766344689,
+     "predicted_p10_p90": [
+      5.102338365510316,
+      6.083377276726204
+     ],
+     "error": -0.5216233655310996,
+     "inside_band": true,
+     "crps_twin": 0.3292342839440784,
+     "crps_baselines": {
+      "no change": 6.05,
+      "7700 kcal/kg rule": 0.4135072251577703
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 6.6179694696620945
+     },
+     "note": null
+    },
+    {
+     "measure": "weight_kg",
+     "what": "25 % protein",
+     "reported_mean": 6.51,
+     "reported_ci95": [
+      5.23,
+      7.79
+     ],
+     "predicted_p50": 5.930836140924923,
+     "predicted_p10_p90": [
+      5.359450216506556,
+      6.394361849254783
+     ],
+     "error": -0.5791638590750772,
+     "inside_band": false,
+     "crps_twin": 0.43269162620592494,
+     "crps_baselines": {
+      "no change": 6.51,
+      "7700 kcal/kg rule": 0.08140986038462442
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 6.654853445964108
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "5 % protein",
+     "reported_mean": -0.7,
+     "reported_ci95": null,
+     "predicted_p50": 0.1578959835896372,
+     "predicted_p10_p90": [
+      -0.16095676267207945,
+      0.5227109069447496
+     ],
+     "error": 0.8578959835896371,
+     "inside_band": false,
+     "crps_twin": 0.7269827475796842,
+     "crps_baselines": {
+      "no change": 0.7,
+      "7700 kcal/kg rule": 2.314270123054914
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 1.6550008605511644
+     },
+     "note": "not in the abstract; from summaries (secondary)"
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "15 % protein",
+     "reported_mean": 2.87,
+     "reported_ci95": [
+      2.11,
+      3.62
+     ],
+     "predicted_p50": 2.1458306927477464,
+     "predicted_p10_p90": [
+      1.854753872831374,
+      2.6225814411213917
+     ],
+     "error": -0.7241693072522537,
+     "inside_band": false,
+     "crps_twin": 0.4663938490632096,
+     "crps_baselines": {
+      "no change": 2.87,
+      "7700 kcal/kg rule": 1.1865622423658022
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 1.6544923674155236
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "25 % protein",
+     "reported_mean": 3.18,
+     "reported_ci95": [
+      2.37,
+      3.98
+     ],
+     "predicted_p50": 2.5019922734453077,
+     "predicted_p10_p90": [
+      2.026696165265263,
+      2.9855086318974395
+     ],
+     "error": -0.6780077265546924,
+     "inside_band": false,
+     "crps_twin": 0.4557071774873853,
+     "crps_baselines": {
+      "no change": 3.18,
+      "7700 kcal/kg rule": 1.4898996003578107
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 1.663713361491027
+     },
+     "note": null
+    }
+   ]
+  },
+  "calerie2": {
+   "mean_crps_twin_kg": 1.559737288752092,
+   "mean_crps_rule_kg": 10.92097621972851,
+   "inside_band": 1,
+   "outcomes": 3,
+   "role": null,
+   "comparisons": [
+    {
+     "measure": "weight_kg",
+     "what": "calorie restriction",
+     "reported_mean": -7.5,
+     "reported_ci95": [
+      -8.284,
+      -6.716
+     ],
+     "predicted_p50": -10.972999850727147,
+     "predicted_p10_p90": [
+      -11.598153794677488,
+      -9.908769679296347
+     ],
+     "error": -3.472999850727147,
+     "inside_band": false,
+     "crps_twin": 2.9711204655222163,
+     "crps_baselines": {
+      "no change": 7.5,
+      "7700 kcal/kg rule": 18.47881637667745
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -26.177357199504677
+     },
+     "note": null
+    },
+    {
+     "measure": "fat_kg",
+     "what": "calorie restriction",
+     "reported_mean": -5.3,
+     "reported_ci95": [
+      -5.888,
+      -4.712
+     ],
+     "predicted_p50": -7.036812091438753,
+     "predicted_p10_p90": [
+      -7.5330703258746965,
+      -6.468699117929831
+     ],
+     "error": -1.736812091438753,
+     "inside_band": false,
+     "crps_twin": 1.4657606764322517,
+     "crps_baselines": {
+      "no change": 5.3,
+      "7700 kcal/kg rule": 14.184112282508083
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -19.633017899628506
+     },
+     "note": null
+    },
+    {
+     "measure": "weight_kg",
+     "what": "usual diet",
+     "reported_mean": 0.1,
+     "reported_ci95": [
+      -0.88,
+      1.08
+     ],
+     "predicted_p50": -0.11372880044123507,
+     "predicted_p10_p90": [
+      -1.5223841562860672,
+      0.7695091152566831
+     ],
+     "error": -0.21372880044123507,
+     "inside_band": true,
+     "crps_twin": 0.2423307243018077,
+     "crps_baselines": {
+      "no change": 0.1,
+      "7700 kcal/kg rule": 0.09999999999999917
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.4370803729312505e-15
+     },
+     "note": null
+    }
+   ]
+  },
+  "hall2015_fat_vs_carb": {
+   "mean_crps_twin_kg": 0.07874929224243189,
+   "mean_crps_rule_kg": 0.13866633947816706,
+   "inside_band": 0,
+   "outcomes": 3,
+   "role": "holdout",
+   "comparisons": [
+    {
+     "measure": "fat_kg",
+     "what": "carbohydrate cut",
+     "reported_mean": -0.318,
+     "reported_ci95": [
+      -0.38856,
+      -0.24744
+     ],
+     "predicted_p50": -0.38056687673445433,
+     "predicted_p10_p90": [
+      -0.4235337178474704,
+      -0.3477616627815926
+     ],
+     "error": -0.06256687673445432,
+     "inside_band": false,
+     "crps_twin": 0.04926319609796043,
+     "crps_baselines": {
+      "no change": 0.318,
+      "7700 kcal/kg rule": 0.18910260003194534
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -0.5182352263015783
+     },
+     "note": null
+    },
+    {
+     "measure": "fat_kg",
+     "what": "fat cut",
+     "reported_mean": -0.534,
+     "reported_ci95": [
+      -0.60456,
+      -0.46344
+     ],
+     "predicted_p50": -0.4566601724820983,
+     "predicted_p10_p90": [
+      -0.4913619391707201,
+      -0.4299732824443132
+     ],
+     "error": 0.07733982751790175,
+     "inside_band": false,
+     "crps_twin": 0.061245013425794255,
+     "crps_baselines": {
+      "no change": 0.534,
+      "7700 kcal/kg rule": 0.010896418402555768
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -0.5182352263015783
+     },
+     "note": null
+    },
+    {
+     "measure": "fat_kg",
+     "what": "fat cut minus carbohydrate cut",
+     "reported_mean": -0.216,
+     "reported_ci95": [
+      -0.31596,
+      -0.11604
+     ],
+     "predicted_p50": -0.07309552847722184,
+     "predicted_p10_p90": [
+      -0.10874295403003303,
+      -0.037813144029821485
+     ],
+     "error": 0.14290447152277816,
+     "inside_band": false,
+     "crps_twin": 0.12573966720354102,
+     "crps_baselines": {
+      "no change": 0.216,
+      "7700 kcal/kg rule": 0.21600000000000005
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 0.0
+     },
+     "note": null
+    }
+   ]
+  },
+  "hall2019_upf": {
+   "mean_crps_twin_kg": 0.5191328464859704,
+   "mean_crps_rule_kg": 0.8999999999999997,
+   "inside_band": 0,
+   "outcomes": 2,
+   "role": null,
+   "comparisons": [
+    {
+     "measure": "weight_kg",
+     "what": "ultra-processed",
+     "reported_mean": 0.9,
+     "reported_ci95": [
+      0.31200000000000006,
+      1.488
+     ],
+     "predicted_p50": 0.5170317117181411,
+     "predicted_p10_p90": [
+      0.415754033542658,
+      0.6461944408908868
+     ],
+     "error": -0.3829682882818589,
+     "inside_band": false,
+     "crps_twin": 0.31317029105868677,
+     "crps_baselines": {
+      "no change": 0.9,
+      "7700 kcal/kg rule": 0.8999999999999997
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.0335167065601455e-17
+     },
+     "note": null
+    },
+    {
+     "measure": "weight_kg",
+     "what": "unprocessed",
+     "reported_mean": -0.9,
+     "reported_ci95": [
+      -1.488,
+      -0.31200000000000006
+     ],
+     "predicted_p50": -0.1305852570736695,
+     "predicted_p10_p90": [
+      -0.21971868863155072,
+      -0.07105715499130538
+     ],
+     "error": 0.7694147429263305,
+     "inside_band": false,
+     "crps_twin": 0.725095401913254,
+     "crps_baselines": {
+      "no change": 0.9,
+      "7700 kcal/kg rule": 0.8999999999999997
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -3.1005501196804367e-17
+     },
+     "note": null
+    }
+   ]
+  },
+  "hamano2024_upf": {
+   "mean_crps_twin_kg": 0.7335880809233717,
+   "mean_crps_rule_kg": 1.1000000000000003,
+   "inside_band": 0,
+   "outcomes": 1,
+   "role": null,
+   "comparisons": [
+    {
+     "measure": "weight_kg",
+     "what": "ultra-processed minus non-ultra-processed",
+     "reported_mean": 1.1,
+     "reported_ci95": [
+      0.2,
+      2.0
+     ],
+     "predicted_p50": 0.32258282344945854,
+     "predicted_p10_p90": [
+      0.18645880744572957,
+      0.40393475968841036
+     ],
+     "error": -0.7774171765505415,
+     "inside_band": false,
+     "crps_twin": 0.7335880809233717,
+     "crps_baselines": {
+      "no change": 1.1,
+      "7700 kcal/kg rule": 1.1000000000000003
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 0.0
+     },
+     "note": null
+    }
+   ]
+  },
+  "levine1999_overfeeding": {
+   "mean_crps_twin_kg": 1.7149794402039935,
+   "mean_crps_rule_kg": 2.7727272727272734,
+   "inside_band": 0,
+   "outcomes": 1,
+   "role": "holdout",
+   "comparisons": [
+    {
+     "measure": "weight_kg",
+     "what": "overfed",
+     "reported_mean": 4.5,
+     "reported_ci95": null,
+     "predicted_p50": 6.30821887769034,
+     "predicted_p10_p90": [
+      6.045832150153381,
+      6.637747263938743
+     ],
+     "error": 1.80821887769034,
+     "inside_band": false,
+     "crps_twin": 1.7149794402039935,
+     "crps_baselines": {
+      "no change": 4.5,
+      "7700 kcal/kg rule": 2.7727272727272734
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 7.272727272727273
+     },
+     "note": "press summary (about 10 lb); not in the abstract"
+    }
+   ]
+  },
+  "longland2016": {
+   "mean_crps_twin_kg": 1.1593145859785037,
+   "mean_crps_rule_kg": 1.2280327908622064,
+   "inside_band": 0,
+   "outcomes": 4,
+   "role": null,
+   "comparisons": [
+    {
+     "measure": "ffm_kg",
+     "what": "2.4 g/kg protein",
+     "reported_mean": 1.2,
+     "reported_ci95": null,
+     "predicted_p50": -0.8247904976339842,
+     "predicted_p10_p90": [
+      -0.9158491951584834,
+      -0.717673411622351
+     ],
+     "error": -2.024790497633984,
+     "inside_band": false,
+     "crps_twin": 1.9811604662386877,
+     "crps_baselines": {
+      "no change": 1.2,
+      "7700 kcal/kg rule": 2.406632845585372
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.2201018720456713
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "1.2 g/kg protein",
+     "reported_mean": 0.1,
+     "reported_ci95": null,
+     "predicted_p50": -0.8626818124025049,
+     "predicted_p10_p90": [
+      -0.9642207146566816,
+      -0.8240219691333739
+     ],
+     "error": -0.9626818124025048,
+     "inside_band": false,
+     "crps_twin": 0.9470097297840322,
+     "crps_baselines": {
+      "no change": 0.1,
+      "7700 kcal/kg rule": 1.298491734394562
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.213408813400026
+     },
+     "note": null
+    },
+    {
+     "measure": "fat_kg",
+     "what": "2.4 g/kg protein",
+     "reported_mean": -4.8,
+     "reported_ci95": null,
+     "predicted_p50": -3.260370721171971,
+     "predicted_p10_p90": [
+      -3.438045567493839,
+      -3.1215445878459116
+     ],
+     "error": 1.5396292788280288,
+     "inside_band": false,
+     "crps_twin": 1.4701263161044076,
+     "crps_baselines": {
+      "no change": 4.8,
+      "7700 kcal/kg rule": 1.1111492306548645
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -3.660305616137013
+     },
+     "note": null
+    },
+    {
+     "measure": "fat_kg",
+     "what": "1.2 g/kg protein",
+     "reported_mean": -3.5,
+     "reported_ci95": null,
+     "predicted_p50": -3.186164877624128,
+     "predicted_p10_p90": [
+      -3.375051674458771,
+      -2.9989567576389917
+     ],
+     "error": 0.3138351223758722,
+     "inside_band": false,
+     "crps_twin": 0.23896183178688735,
+     "crps_baselines": {
+      "no change": 3.5,
+      "7700 kcal/kg rule": 0.09585735281402724
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -3.640226440200078
+     },
+     "note": null
+    }
+   ]
+  },
+  "nedeltcheva2010": {
+   "mean_crps_twin_kg": 0.5419231246256997,
+   "mean_crps_rule_kg": 0.9775852826617606,
+   "inside_band": 0,
+   "outcomes": 4,
+   "role": null,
+   "comparisons": [
+    {
+     "measure": "fat_kg",
+     "what": "8.5 h sleep",
+     "reported_mean": -1.4,
+     "reported_ci95": null,
+     "predicted_p50": -0.8916204840854005,
+     "predicted_p10_p90": [
+      -0.9588713563509512,
+      -0.8148980241156601
+     ],
+     "error": 0.5083795159145994,
+     "inside_band": false,
+     "crps_twin": 0.475567097340123,
+     "crps_baselines": {
+      "no change": 1.4,
+      "7700 kcal/kg rule": 0.2655930896048415
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.117638900582761
+     },
+     "note": null
+    },
+    {
+     "measure": "fat_kg",
+     "what": "5.5 h sleep",
+     "reported_mean": -0.6,
+     "reported_ci95": null,
+     "predicted_p50": -0.7333219152666568,
+     "predicted_p10_p90": [
+      -0.8035118652020464,
+      -0.6906950221207542
+     ],
+     "error": -0.13332191526665682,
+     "inside_band": false,
+     "crps_twin": 0.11346391071235504,
+     "crps_baselines": {
+      "no change": 0.6,
+      "7700 kcal/kg rule": 0.5010193146389733
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.117638900582761
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "8.5 h sleep",
+     "reported_mean": -1.5,
+     "reported_ci95": null,
+     "predicted_p50": -0.7534211374123423,
+     "predicted_p10_p90": [
+      -0.8107670414697953,
+      -0.6891921365014971
+     ],
+     "error": 0.7465788625876577,
+     "inside_band": false,
+     "crps_twin": 0.7248854751104133,
+     "crps_baselines": {
+      "no change": 1.5,
+      "7700 kcal/kg rule": 1.1218643632016136
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -0.37254630019425367
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "5.5 h sleep",
+     "reported_mean": -2.4,
+     "reported_ci95": null,
+     "predicted_p50": -1.4617767736714407,
+     "predicted_p10_p90": [
+      -1.6305448204405255,
+      -1.2410423807649738
+     ],
+     "error": 0.9382232263285593,
+     "inside_band": false,
+     "crps_twin": 0.8537760153399077,
+     "crps_baselines": {
+      "no change": 2.4,
+      "7700 kcal/kg rule": 2.021864363201614
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -0.37254630019425367
+     },
+     "note": null
+    }
+   ]
+  },
+  "protein_men_2013": {
+   "mean_crps_twin_kg": 0.6526964681055617,
+   "mean_crps_rule_kg": 0.5499999999999997,
+   "inside_band": 0,
+   "outcomes": 2,
+   "role": "holdout",
+   "comparisons": [
+    {
+     "measure": "ffm_kg",
+     "what": "normal protein 0.8 g/kg",
+     "reported_mean": -3.0,
+     "reported_ci95": [
+      -3.784,
+      -2.216
+     ],
+     "predicted_p50": -1.835730655737832,
+     "predicted_p10_p90": [
+      -1.9744018744366425,
+      -1.6723394266542804
+     ],
+     "error": 1.164269344262168,
+     "inside_band": false,
+     "crps_twin": 1.0956222017837953,
+     "crps_baselines": {
+      "no change": 3.0,
+      "7700 kcal/kg rule": 0.9545454545454538
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -2.045454545454546
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "higher protein 1.4 g/kg",
+     "reported_mean": -1.9,
+     "reported_ci95": [
+      -2.488,
+      -1.3119999999999998
+     ],
+     "predicted_p50": -1.6156213001699498,
+     "predicted_p10_p90": [
+      -1.773799035992714,
+      -1.508334755324605
+     ],
+     "error": 0.28437869983005015,
+     "inside_band": false,
+     "crps_twin": 0.2097707344273281,
+     "crps_baselines": {
+      "no change": 1.9,
+      "7700 kcal/kg rule": 0.14545454545454567
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -2.045454545454546
+     },
+     "note": null
+    }
+   ]
+  },
+  "rt_volume_2023": {
+   "mean_crps_twin_kg": 1.8420973788395485,
+   "mean_crps_rule_kg": 3.0148934387104056,
+   "inside_band": 0,
+   "outcomes": 4,
+   "role": "holdout",
+   "comparisons": [
+    {
+     "measure": "weight_kg",
+     "what": "high volume (5 sets)",
+     "reported_mean": -1.69,
+     "reported_ci95": [
+      -2.193613418992657,
+      -1.1863865810073428
+     ],
+     "predicted_p50": -5.211623818671351,
+     "predicted_p10_p90": [
+      -5.6021979191718385,
+      -4.857609811129926
+     ],
+     "error": -3.5216238186713507,
+     "inside_band": false,
+     "crps_twin": 3.3523198342369107,
+     "crps_baselines": {
+      "no change": 1.69,
+      "7700 kcal/kg rule": 5.07148779936705
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -6.822966916778505
+     },
+     "note": null
+    },
+    {
+     "measure": "weight_kg",
+     "what": "moderate volume (3 sets)",
+     "reported_mean": -1.76,
+     "reported_ci95": [
+      -2.5513925155598898,
+      -0.9686074844401102
+     ],
+     "predicted_p50": -5.425792864435631,
+     "predicted_p10_p90": [
+      -5.768087665571814,
+      -5.144038054841441
+     ],
+     "error": -3.6657928644356312,
+     "inside_band": false,
+     "crps_twin": 3.5231811084450664,
+     "crps_baselines": {
+      "no change": 1.76,
+      "7700 kcal/kg rule": 5.030171204506246
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -6.850478605029366
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "high volume (5 sets)",
+     "reported_mean": -0.51,
+     "reported_ci95": [
+      -1.5442061282884922,
+      0.5242061282884922
+     ],
+     "predicted_p50": -0.9519312004964999,
+     "predicted_p10_p90": [
+      -1.112218261152631,
+      -0.6943305209990722
+     ],
+     "error": -0.4419312004964999,
+     "inside_band": false,
+     "crps_twin": 0.30832010293192746,
+     "crps_baselines": {
+      "no change": 0.51,
+      "7700 kcal/kg rule": 1.1803719498417629
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.7057417291946262
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "moderate volume (3 sets)",
+     "reported_mean": -0.92,
+     "reported_ci95": [
+      -1.6349511930342187,
+      -0.20504880696578143
+     ],
+     "predicted_p50": -1.1825529385449305,
+     "predicted_p10_p90": [
+      -1.4656399790268668,
+      -0.99259866966837
+     ],
+     "error": -0.26255293854493045,
+     "inside_band": false,
+     "crps_twin": 0.18456846974428937,
+     "crps_baselines": {
+      "no change": 0.92,
+      "7700 kcal/kg rule": 0.7775428011265619
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.7126196512573415
+     },
+     "note": null
+    }
+   ]
+  },
+  "rt_weightloss_2010": {
+   "mean_crps_twin_kg": 1.0680840360644206,
+   "mean_crps_rule_kg": 1.5248037998409705,
+   "inside_band": 1,
+   "outcomes": 4,
+   "role": "holdout",
+   "comparisons": [
+    {
+     "measure": "ffm_kg",
+     "what": "DASH + resistance training",
+     "reported_mean": 0.8,
+     "reported_ci95": [
+      0.016000000000000014,
+      1.584
+     ],
+     "predicted_p50": -0.7465406591193589,
+     "predicted_p10_p90": [
+      -0.8409918799476147,
+      -0.5648779932293541
+     ],
+     "error": -1.546540659119359,
+     "inside_band": false,
+     "crps_twin": 1.4460226954241575,
+     "crps_baselines": {
+      "no change": 0.8,
+      "7700 kcal/kg rule": 2.2816219816591525
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.489903888025634
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "DASH only",
+     "reported_mean": -1.4,
+     "reported_ci95": [
+      -2.184,
+      -0.6159999999999999
+     ],
+     "predicted_p50": -1.095765397898965,
+     "predicted_p10_p90": [
+      -1.1861029108149939,
+      -1.0063735997022776
+     ],
+     "error": 0.3042346021010349,
+     "inside_band": false,
+     "crps_twin": 0.2618674163074977,
+     "crps_baselines": {
+      "no change": 1.4,
+      "7700 kcal/kg rule": 0.2636363636363634
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -1.1363636363636365
+     },
+     "note": null
+    },
+    {
+     "measure": "fat_kg",
+     "what": "DASH + resistance training",
+     "reported_mean": -4.1,
+     "reported_ci95": [
+      -5.864,
+      -2.3359999999999994
+     ],
+     "predicted_p50": -3.95463379084429,
+     "predicted_p10_p90": [
+      -4.178837292196542,
+      -3.7169759171588677
+     ],
+     "error": 0.14536620915570975,
+     "inside_band": true,
+     "crps_twin": 0.08825028058605824,
+     "crps_baselines": {
+      "no change": 4.1,
+      "7700 kcal/kg rule": 0.3448659449774582
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -4.469711664076901
+     },
+     "note": null
+    },
+    {
+     "measure": "fat_kg",
+     "what": "DASH only",
+     "reported_mean": -0.2,
+     "reported_ci95": [
+      -2.16,
+      1.76
+     ],
+     "predicted_p50": -2.7597589957684825,
+     "predicted_p10_p90": [
+      -3.0145318513093344,
+      -2.5825912914402664
+     ],
+     "error": -2.5597589957684823,
+     "inside_band": false,
+     "crps_twin": 2.4761957519399687,
+     "crps_baselines": {
+      "no change": 0.2,
+      "7700 kcal/kg rule": 3.209090909090908
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -3.409090909090909
+     },
+     "note": null
+    }
+   ]
+  },
+  "tasali2022": {
+   "mean_crps_twin_kg": 0.35065585342996863,
+   "mean_crps_rule_kg": 0.5800000000000001,
+   "inside_band": 0,
+   "outcomes": 3,
+   "role": "development",
+   "comparisons": [
+    {
+     "measure": "weight_kg",
+     "what": "sleep extension",
+     "reported_mean": -0.48,
+     "reported_ci95": [
+      -0.85,
+      -0.11
+     ],
+     "predicted_p50": -0.04050983754045881,
+     "predicted_p10_p90": [
+      -0.10240651913711968,
+      0.009479054053115813
+     ],
+     "error": 0.4394901624595412,
+     "inside_band": false,
+     "crps_twin": 0.404640860928586,
+     "crps_baselines": {
+      "no change": 0.48,
+      "7700 kcal/kg rule": 0.48000000000000004
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -5.167583532800722e-18
+     },
+     "note": null
+    },
+    {
+     "measure": "weight_kg",
+     "what": "habitual sleep",
+     "reported_mean": 0.39,
+     "reported_ci95": [
+      0.02,
+      0.76
+     ],
+     "predicted_p50": 0.2585824149840882,
+     "predicted_p10_p90": [
+      0.15726489600889212,
+      0.3100527971632605
+     ],
+     "error": -0.13141758501591183,
+     "inside_band": false,
+     "crps_twin": 0.10933649629992404,
+     "crps_baselines": {
+      "no change": 0.39,
+      "7700 kcal/kg rule": 0.39
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 0.0
+     },
+     "note": null
+    },
+    {
+     "measure": "weight_kg",
+     "what": "sleep extension minus habitual sleep",
+     "reported_mean": -0.87,
+     "reported_ci95": [
+      -1.39,
+      -0.35
+     ],
+     "predicted_p50": -0.2960950749634257,
+     "predicted_p10_p90": [
+      -0.374948376566198,
+      -0.18486817584945284
+     ],
+     "error": 0.5739049250365743,
+     "inside_band": false,
+     "crps_twin": 0.5379902030613959,
+     "crps_baselines": {
+      "no change": 0.87,
+      "7700 kcal/kg rule": 0.8700000000000002
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": 5.167583532800731e-18
+     },
+     "note": null
+    }
+   ]
+  },
+  "villareal2017": {
+   "mean_crps_twin_kg": 0.16724309457062964,
+   "mean_crps_rule_kg": 3.9934202153997633,
+   "inside_band": 1,
+   "outcomes": 2,
+   "role": "development",
+   "comparisons": [
+    {
+     "measure": "ffm_kg",
+     "what": "diet + resistance",
+     "reported_mean": -1.0,
+     "reported_ci95": null,
+     "predicted_p50": -0.5983467552661916,
+     "predicted_p10_p90": [
+      -0.9689791497505734,
+      -0.14893251871195387
+     ],
+     "error": 0.40165324473380837,
+     "inside_band": false,
+     "crps_twin": 0.26909519679742955,
+     "crps_baselines": {
+      "no change": 1.0,
+      "7700 kcal/kg rule": 3.9375780674350866
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -4.952952791072937
+     },
+     "note": null
+    },
+    {
+     "measure": "ffm_kg",
+     "what": "diet + combined",
+     "reported_mean": -1.7000000000000028,
+     "reported_ci95": null,
+     "predicted_p50": -1.6208151697771171,
+     "predicted_p10_p90": [
+      -1.9288705998280011,
+      -1.2981895805206343
+     ],
+     "error": 0.0791848302228857,
+     "inside_band": true,
+     "crps_twin": 0.0653909923438297,
+     "crps_baselines": {
+      "no change": 1.7000000000000028,
+      "7700 kcal/kg rule": 4.04926236336444
+     },
+     "baseline_p50": {
+      "no change": 0.0,
+      "7700 kcal/kg rule": -5.761314830180112
+     },
+     "note": null
+    }
+   ]
+  }
+ },
+ "pooled_crps_twin_kg": 0.8085715846696351,
+ "pooled_crps_rule_kg": 2.1110981556339317
+}

@@ -41,7 +41,7 @@ def test_training_adds_ffm_unless_deficit_is_large():
     tr = [dict(groups=list(ls.MUSCLE_GROUPS), sets=21, rpe=8, minutes=0)]
     base = ls.simulate(_plan(0, protein_g=140))
     gym = ls.simulate(_plan(0, protein_g=140, training=tr))
-    starve = ls.simulate(_plan(-900, protein_g=140, training=tr))
+    starve = ls.simulate(_plan(-900, protein_g=140, training=tr, trained=True))
     assert gym["ffm_from_training_kg"][-1] > 0.5
     assert gym["ffm_kg"][-1] > base["ffm_kg"][-1]
     assert starve["ffm_from_training_kg"][-1] < 0.05
@@ -113,3 +113,11 @@ def test_protein_spares_lean_tissue_in_a_deficit():
     lo = ls.simulate(_plan(-600, n=84, protein_g=65))
     hi = ls.simulate(_plan(-600, n=84, protein_g=140))
     assert (63.0 - hi["ffm_kg"][-1]) < (63.0 - lo["ffm_kg"][-1])
+
+
+def test_untrained_people_still_gain_in_a_moderate_deficit():
+    """Beginners build lean tissue in a moderate deficit; trained people stop (round 3 cut-offs)."""
+    tr = [dict(groups=list(ls.MUSCLE_GROUPS), sets=21, rpe=8, minutes=0)]
+    beginner = ls.simulate(_plan(-700, protein_g=140, training=tr))
+    trained = ls.simulate(_plan(-700, protein_g=140, training=tr, trained=True))
+    assert beginner["ffm_from_training_kg"][-1] > 0.15 > trained["ffm_from_training_kg"][-1]

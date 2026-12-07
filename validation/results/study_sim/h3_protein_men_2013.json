@@ -1,0 +1,208 @@
+{
+ "study": {
+  "id": "protein_men_2013",
+  "title": "Normal vs higher protein (0.8 vs 1.4 g/kg) in a 750 kcal/day deficit, men, 12 weeks",
+  "citation": "Obesity (Silver Spring) 2013, PMID 23592676",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/23592676/",
+  "numbers_source": "abstract (Europe PMC record, evidence sheet): lean body mass change -3.0 +- 0.4 vs -1.9 +- 0.3 kg (mean +- SE), n 21 vs 22",
+  "design": "parallel",
+  "duration_days": 84,
+  "used_to_build_model": false,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "age 50 +- 12, BMI 31 +- 4, height 178 +- 7 cm: not in the abstract (overweight and obese men)",
+  "protein per kg of body weight as printed (0.8 vs 1.4 g/kg/day); carbohydrate 60 vs 50 % of energy (printed)",
+  "750 kcal/day below each twin's maintenance (printed); no training"
+ ],
+ "population": {
+  "n": 43,
+  "female_share": 0.0,
+  "age": [
+   50,
+   12
+  ],
+  "height_cm": [
+   178,
+   7
+  ],
+  "bmi": [
+   31,
+   4
+  ],
+  "pal": 1.5
+ },
+ "arms": [
+  "normal protein 0.8 g/kg",
+  "higher protein 1.4 g/kg"
+ ],
+ "virtual_people_per_arm": 21,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "normal protein 0.8 g/kg": {
+   "weight_kg": {
+    "p10": -6.6315571599510434,
+    "p50": -6.338747008723404,
+    "p90": -5.959756044011068,
+    "sd_between_people": 1.4617443838009414,
+    "rule_p50": -8.181818181818183
+   },
+   "fat_kg": {
+    "p10": -4.700722704643365,
+    "p50": -4.485525852475602,
+    "p90": -4.244800448568201,
+    "sd_between_people": 0.9701642373012991,
+    "rule_p50": -6.136363636363637
+   },
+   "ffm_kg": {
+    "p10": -2.035334155301475,
+    "p50": -1.8450296265194046,
+    "p90": -1.6205437208781248,
+    "sd_between_people": 0.7215841842425605,
+    "rule_p50": -2.045454545454546
+   }
+  },
+  "higher protein 1.4 g/kg": {
+   "weight_kg": {
+    "p10": -6.521734278443119,
+    "p50": -6.094645240950717,
+    "p90": -5.727859190258729,
+    "sd_between_people": 1.3895708632437693,
+    "rule_p50": -8.181818181818183
+   },
+   "fat_kg": {
+    "p10": -4.8013277099541884,
+    "p50": -4.486391323258253,
+    "p90": -4.175369367364162,
+    "sd_between_people": 1.0048008747961923,
+    "rule_p50": -6.136363636363637
+   },
+   "ffm_kg": {
+    "p10": -1.783358422804828,
+    "p50": -1.6176101028485217,
+    "p90": -1.4532439603205094,
+    "sd_between_people": 0.5864232836340707,
+    "rule_p50": -2.045454545454546
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "ffm_kg",
+   "what": "normal protein 0.8 g/kg",
+   "reported_mean": -3.0,
+   "reported_ci95": [
+    -3.784,
+    -2.216
+   ],
+   "predicted_p50": -1.8450296265194046,
+   "predicted_p10_p90": [
+    -2.035334155301475,
+    -1.6205437208781248
+   ],
+   "error": 1.1549703734805954,
+   "inside_band": false,
+   "crps_twin": 1.0664518842009652,
+   "crps_baselines": {
+    "no change": 3.0,
+    "7700 kcal/kg rule": 0.9545454545454543
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -2.045454545454546
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "higher protein 1.4 g/kg",
+   "reported_mean": -1.9,
+   "reported_ci95": [
+    -2.488,
+    -1.3119999999999998
+   ],
+   "predicted_p50": -1.6176101028485217,
+   "predicted_p10_p90": [
+    -1.783358422804828,
+    -1.4532439603205094
+   ],
+   "error": 0.2823898971514782,
+   "inside_band": false,
+   "crps_twin": 0.21403823012123308,
+   "crps_baselines": {
+    "no change": 1.9,
+    "7700 kcal/kg rule": 0.1454545454545457
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -2.045454545454546
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 2,
+  "inside_band": 0,
+  "mean_crps_twin_kg": 0.6402450571610991,
+  "mean_crps_no change_kg": 2.45,
+  "skill_vs_no change": 0.7386754868730208,
+  "outcomes_twin_beats_no change": 2,
+  "mean_crps_7700 kcal/kg rule_kg": 0.5499999999999999,
+  "skill_vs_7700 kcal/kg rule": -0.1640819221110894,
+  "outcomes_twin_beats_7700 kcal/kg rule": 0
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "source_trace": {
+  "traced": 9,
+  "fields": 22,
+  "false_trace_rate": 0.02857142857142857,
+  "outcomes_untraced": [],
+  "spec_diff": [
+   "population.n",
+   "population.female_share",
+   "population.age[0]",
+   "population.age[1]",
+   "population.height_cm[0]",
+   "population.height_cm[1]",
+   "population.bmi[0]",
+   "population.bmi[1]",
+   "population.pal",
+   "arms[normal protein 0.8 g/kg].intake.delta_kcal",
+   "arms[normal protein 0.8 g/kg].fibre_g",
+   "arms[higher protein 1.4 g/kg].intake.delta_kcal",
+   "arms[higher protein 1.4 g/kg].fibre_g"
+  ],
+  "evidence_sha256": "bb69f6db9746b6947efbedf165504f0d255f4ab555e0a8dafd910e6cd4980da2"
+ },
+ "evidence": "fresh and pre-registered (2026-12-07), self-approved under the owner's waiver: evidence, weaker than owner-approved",
+ "evidence_status": "preregistered",
+ "prereg_check": {
+  "outcomes": [
+   {
+    "index": 0,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   },
+   {
+    "index": 1,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   }
+  ],
+  "beats_baselines": {
+   "expected": false,
+   "got": false,
+   "met": true
+  },
+  "expected_result_met": true
+ },
+ "log_hash": "15f253cbb500f2f6120f3b18d5b5948c70aaf55c2ce14dc42e561c5d4a14b556"
+}

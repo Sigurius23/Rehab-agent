@@ -59,3 +59,45 @@ Both are now spent: any change made because of them makes them build studies.
 (Levine); (2) nutrient-specific fat oxidation: carbohydrate restriction raises fat oxidation but loses less body fat
 — the model only gets the glycogen part; (3) sleep's weight effect over 2 weeks too small even after the intake fix
 (water? expenditure?); (4) protein x training and sleep -> muscle building still exercised by no study.
+
+## Round 3 (2026-12-07) — process, data and intake
+
+**Intake (new, `pipeline/rehabtwin/study_intake.py`).** Europe PMC search (recorded in `pool_searches.jsonl`),
+full text for open-access PMC articles else the abstract record, evidence sheets kept outside the repository
+(`~/rehab-agent-data/study_evidence/`), and a trace check: every spec number must appear within 80 characters of a
+context word in the source. Its false-trace rate is measured by planting wrong numbers: 0-8 % on abstracts, 13-24 %
+on long full texts (Tasali, Bray); reported with every trace (`traces/`). Traces found: Bray's lean CIs (added) and
+its low-protein -0.70 kg (not in the abstract: secondary); CALERIE's URL pointed to another paper (fixed); Villareal's
+lean values are not in the Europe PMC record; Longland's and Levine's outcomes are untraced (secondary sources).
+Fixes in the tool: Lancet middle-dot decimals, small-number tolerance, truncated sentences.
+
+**Process.** `study_sim regress` (all non-fresh studies on the current model, compared with the previous run),
+per-study catch rule for planted defects (25 %, declared before use), coverage targets (2 development + 1 holdout
+per term), spent-holdout status, measurement method per outcome, source trace in every run. Regressions were noisy
+(+-13 % with no relevant change) because adding an effect shifted every random draw; each effect now has its own
+random stream, after which unchanged studies show exactly 0 %.
+
+**Model, tried and rejected** (both made their target studies worse): nutrient-specific thermic effect (Westerterp
+2004; Bray high-protein gain fell further from the data) and an age penalty on training gains (Morton 2018 direction;
+Villareal's older adults got worse). Reverted.
+**Model, kept:** a separate deficit cut-off for untrained people (beginners gain lean in a moderate deficit, review;
+800-1800 kcal/day vs 350-700 trained). Noise-free regression: Villareal -29 %, 2010 DASH study -5 %, Longland -2 %,
+nothing worse. Pooled CRPS 0.81 kg over 42 outcomes (7,700 rule 2.11).
+
+**Holdouts** (fresh from the recorded search, pre-registered and committed in 1ad2979 before running, self-approved):
+- protein_men_2013 (0.8 vs 1.4 g/kg, 12 weeks): **met**. Twin's protein effect far too small (difference 0.2 vs 1.1 kg).
+- rt_volume_2023 (5 vs 3 sets, trained, 6 weeks at 30 kcal/kg): **not met**. Weight -5.3 vs -1.7 kg (the stated 45
+  kcal/kg maintenance is probably too high); lean results inverted relative to my expectation (model: less lean
+  loss with more volume; study: no difference).
+- rt_weightloss_2010 (DASH +- resistance training, older): **not met**. Fat with training right (-3.9 vs -4.1); model
+  cannot produce the +0.8 kg lean gain with training, and overpredicts fat loss on diet alone (-2.8 vs -0.2).
+All five are now spent. Holdout record so far: 6 of 8 pre-registered expectations met (round 1: 1/2, round 2: 2/2,
+round 3: 1/3; i.e. 4 of 7 studies).
+
+**Coverage target** (`coverage3.json`): met for 7 of 13 terms. Open: sleep -> intake (no holdout), ultra-processed
+-> intake (no holdout), sleep -> fat share (no holdout), protein -> lean share of a surplus (no holdout), training
+builds lean (1 development study), protein x training and sleep -> muscle building (none).
+
+**Next:** holdouts for the open terms (pool `still_needed`); the protein-sparing size (protein_men_2013); training
+gains in a deficit for beginners still too small (2010 study); measurement-method differences once a study with two
+methods is in.

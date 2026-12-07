@@ -1,0 +1,283 @@
+{
+ "study": {
+  "id": "rt_volume_2023",
+  "title": "High vs moderate resistance-training volume during a 6-week energy restriction, trained men",
+  "citation": "Sci Rep / journal 2023, PMID 36114738",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/36114738/",
+  "numbers_source": "abstract: body mass -1.69 +- 1.12 vs -1.76 +- 1.76 kg, lean mass -0.51 +- 2.30 vs -0.92 +- 1.59 kg (mean +- SD), 38 men",
+  "design": "parallel",
+  "duration_days": 42,
+  "used_to_build_model": false,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "intake 30 kcal/kg body mass (printed); maintenance stated as 45 kcal/kg, modelled as PAL 1.9 plus training energy",
+  "protein 2.8 g/kg fat-free mass (printed) = about 2.3 g/kg body mass",
+  "4 sessions a week, upper/lower split, 6 exercises x 5 or 3 sets (structure assumed)",
+  "19 per group (38 randomised); age 25 +- 4, weight 85 +- 10 kg assumed; outcomes over the 6-week restriction"
+ ],
+ "population": {
+  "n": 38,
+  "female_share": 0.0,
+  "age": [
+   25,
+   4
+  ],
+  "height_cm": [
+   180,
+   7
+  ],
+  "weight_kg": [
+   85,
+   10
+  ],
+  "pal": 1.9,
+  "trained": true
+ },
+ "arms": [
+  "high volume (5 sets)",
+  "moderate volume (3 sets)"
+ ],
+ "virtual_people_per_arm": 19,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "high volume (5 sets)": {
+   "weight_kg": {
+    "p10": -5.489775980465654,
+    "p50": -5.200930203099348,
+    "p90": -4.9674593641092155,
+    "sd_between_people": 0.9506313286710985,
+    "rule_p50": -6.830088956638794
+   },
+   "fat_kg": {
+    "p10": -4.538991456614796,
+    "p50": -4.3485129550610155,
+    "p90": -4.119332226052627,
+    "sd_between_people": 0.7124893564867556,
+    "rule_p50": -5.122566717479096
+   },
+   "ffm_kg": {
+    "p10": -1.175807333697091,
+    "p50": -0.857189581882601,
+    "p90": -0.658494303071198,
+    "sd_between_people": 0.3865080114614831,
+    "rule_p50": -1.7075222391596985
+   }
+  },
+  "moderate volume (3 sets)": {
+   "weight_kg": {
+    "p10": -5.741001114869576,
+    "p50": -5.429326630966711,
+    "p90": -5.12110790733105,
+    "sd_between_people": 1.0612515632121649,
+    "rule_p50": -6.8755832090527695
+   },
+   "fat_kg": {
+    "p10": -4.411265681020784,
+    "p50": -4.218177852954094,
+    "p90": -4.039237236818141,
+    "sd_between_people": 0.6675850502462424,
+    "rule_p50": -5.156687406789577
+   },
+   "ffm_kg": {
+    "p10": -1.4270853053859418,
+    "p50": -1.129309260784642,
+    "p90": -0.9137814219533882,
+    "sd_between_people": 0.5476260131069012,
+    "rule_p50": -1.7188958022631924
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "high volume (5 sets)",
+   "reported_mean": -1.69,
+   "reported_ci95": [
+    -2.193613418992657,
+    -1.1863865810073428
+   ],
+   "predicted_p50": -5.200930203099348,
+   "predicted_p10_p90": [
+    -5.489775980465654,
+    -4.9674593641092155
+   ],
+   "error": -3.5109302030993477,
+   "inside_band": false,
+   "crps_twin": 3.3910283192474977,
+   "crps_baselines": {
+    "no change": 1.69,
+    "7700 kcal/kg rule": 5.057950477856421
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -6.830088956638794
+   },
+   "note": null
+  },
+  {
+   "measure": "weight_kg",
+   "what": "moderate volume (3 sets)",
+   "reported_mean": -1.76,
+   "reported_ci95": [
+    -2.5513925155598898,
+    -0.9686074844401102
+   ],
+   "predicted_p50": -5.429326630966711,
+   "predicted_p10_p90": [
+    -5.741001114869576,
+    -5.12110790733105
+   ],
+   "error": -3.6693266309667116,
+   "inside_band": false,
+   "crps_twin": 3.4980595603693345,
+   "crps_baselines": {
+    "no change": 1.76,
+    "7700 kcal/kg rule": 5.0386353071171195
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -6.8755832090527695
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "high volume (5 sets)",
+   "reported_mean": -0.51,
+   "reported_ci95": [
+    -1.5442061282884922,
+    0.5242061282884922
+   ],
+   "predicted_p50": -0.857189581882601,
+   "predicted_p10_p90": [
+    -1.175807333697091,
+    -0.658494303071198
+   ],
+   "error": -0.34718958188260096,
+   "inside_band": false,
+   "crps_twin": 0.257337053599749,
+   "crps_baselines": {
+    "no change": 0.51,
+    "7700 kcal/kg rule": 1.1769876194641054
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -1.7075222391596985
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "moderate volume (3 sets)",
+   "reported_mean": -0.92,
+   "reported_ci95": [
+    -1.6349511930342187,
+    -0.20504880696578143
+   ],
+   "predicted_p50": -1.129309260784642,
+   "predicted_p10_p90": [
+    -1.4270853053859418,
+    -0.9137814219533882
+   ],
+   "error": -0.20930926078464196,
+   "inside_band": true,
+   "crps_twin": 0.1451158413749929,
+   "crps_baselines": {
+    "no change": 0.92,
+    "7700 kcal/kg rule": 0.77965882677928
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -1.7188958022631924
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 4,
+  "inside_band": 1,
+  "mean_crps_twin_kg": 1.8228851936478936,
+  "mean_crps_no change_kg": 1.22,
+  "skill_vs_no change": -0.49416819151466695,
+  "outcomes_twin_beats_no change": 2,
+  "mean_crps_7700 kcal/kg rule_kg": 3.0133080578042315,
+  "skill_vs_7700 kcal/kg rule": 0.3950551491319436,
+  "outcomes_twin_beats_7700 kcal/kg rule": 4
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "source_trace": {
+  "traced": 11,
+  "fields": 28,
+  "false_trace_rate": 0.037037037037037035,
+  "outcomes_untraced": [
+   "outcomes[0].n",
+   "outcomes[1].n",
+   "outcomes[2].n",
+   "outcomes[3].n"
+  ],
+  "spec_diff": [
+   "population.n",
+   "population.female_share",
+   "population.age[0]",
+   "population.age[1]",
+   "population.height_cm[0]",
+   "population.height_cm[1]",
+   "population.weight_kg[0]",
+   "population.weight_kg[1]",
+   "population.pal",
+   "arms[high volume (5 sets)].protein_g_per_kg",
+   "arms[high volume (5 sets)].fibre_g",
+   "arms[moderate volume (3 sets)].protein_g_per_kg",
+   "arms[moderate volume (3 sets)].fibre_g",
+   "outcomes[0].n",
+   "outcomes[1].n",
+   "outcomes[2].n",
+   "outcomes[3].n"
+  ],
+  "evidence_sha256": "a5ac9e12b4f6c73b3f01cc7950b15eb2744695c6ec16f389526a5a146d04dcb0"
+ },
+ "evidence": "fresh and pre-registered (2026-12-07), self-approved under the owner's waiver: evidence, weaker than owner-approved",
+ "evidence_status": "preregistered",
+ "prereg_check": {
+  "outcomes": [
+   {
+    "index": 0,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   },
+   {
+    "index": 1,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   },
+   {
+    "index": 2,
+    "expected_inside_band": true,
+    "got": false,
+    "met": false
+   },
+   {
+    "index": 3,
+    "expected_inside_band": false,
+    "got": true,
+    "met": false
+   }
+  ],
+  "beats_baselines": {
+   "expected": false,
+   "got": false,
+   "met": true
+  },
+  "expected_result_met": false
+ },
+ "log_hash": "938ed9633c9714a3b37d0892ac5cafddd9c8c702dd73aa05e6b37440f35a6d61"
+}

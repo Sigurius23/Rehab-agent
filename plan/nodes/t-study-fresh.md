@@ -44,3 +44,7 @@ not fresh for the changed model.
 cut) and Levine 1999 (overfeeding): both expected results met, including the predicted misses. Log:
 `validation/results/study_sim/ITERATION_LOG.md`.
 
+**Round 3 holdouts (2026-12-07, self-approved):** protein_men_2013 met; rt_volume_2023 and rt_weightloss_2010 not
+met. Per study, 4 of 7 pre-registered expectations met so far. Log and details:
+`validation/results/study_sim/ITERATION_LOG.md`.
+

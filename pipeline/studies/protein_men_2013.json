@@ -67,5 +67,6 @@
   "age 50 +- 12, BMI 31 +- 4, height 178 +- 7 cm: not in the abstract (overweight and obese men)",
   "protein per kg of body weight as printed (0.8 vs 1.4 g/kg/day); carbohydrate 60 vs 50 % of energy (printed)",
   "750 kcal/day below each twin's maintenance (printed); no training"
- ]
+ ],
+ "spent_on": "2026-12-07 (round 3 holdout)"
 }

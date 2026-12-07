@@ -118,7 +118,11 @@ def arm_plan(arm: dict, person: dict, days: int) -> dict:
 
 
 def _world_effects(rng):
-    return {k: ls._draw(rng, k) for k in ls.EFFECTS}
+    """One world: every effect drawn from its own stream (seeded by the world and the effect's name), so adding or
+    switching off one effect leaves the others' draws unchanged and regressions compare like with like."""
+    import zlib
+    w = int(rng.integers(0, 2 ** 31))
+    return {k: ls._draw(np.random.default_rng([w, zlib.crc32(k.encode())]), k) for k in ls.EFFECTS}
 
 
 def simulate_arm_people(arm, people, days, effects, rng):
