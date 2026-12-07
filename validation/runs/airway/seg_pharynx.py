@@ -24,6 +24,9 @@ import scipy.io as sio
 from scipy import ndimage as ndi
 
 
+JOINS: list = []
+
+
 def join_pieces(mask, radius=1.2):
     """Connect a mask's 3D pieces (in order along x) with thin straight tubes between their closest voxels, so the
     airway is one piece. Each tube is ~2-3 voxels wide, small against the lumen; the count is reported."""
@@ -38,6 +41,8 @@ def join_pieces(mask, radius=1.2):
         pa, pb = np.argwhere(lab == a_), np.argwhere(lab == b_)
         d, k = cKDTree(pb).query(pa)
         p0, p1 = pa[np.argmin(d)], pb[k[np.argmin(d)]]
+        JOINS.append({"from_vox": p0.tolist(), "to_vox": p1.tolist(), "gap_vox": float(np.min(d)),
+                      "sizes_vox": [int(len(pa)), int(len(pb))]})
         for t in np.linspace(0, 1, int(np.ceil(np.linalg.norm(p1 - p0))) * 2 + 2):
             c = p0 + t * (p1 - p0)
             lo = np.maximum(np.floor(c - radius).astype(int), 0)
@@ -103,6 +108,8 @@ def main():
     ap.add_argument("--method", choices=["threshold", "track"], default="threshold")
     ap.add_argument("--start-yz", type=int, nargs=2, default=[14, 22], help="track: start (y, z) inside the box, voxels")
     ap.add_argument("--window", type=int, default=5, help="track: search radius per slice, voxels")
+    ap.add_argument("--smooth-sigma", type=float, default=0.0, help="Gaussian smoothing of the mask (voxels) before the "
+                    "surface is built: removes the voxel staircase, which adds contraction losses a real wall does not have")
     ap.add_argument("--max-area-mm2", type=float, default=400.0, help="track: larger slice regions are cut to the core")
     a = ap.parse_args()
     r = np.abs(sio.loadmat(a.volume)["recon"]).astype(np.float32)
@@ -135,11 +142,24 @@ def main():
     sx = sy = sz = None
     v = a.voxel_mm
     csa = air.sum(axis=(1, 2)) * v * v                          # mm2 per x slice
+    # area shared by consecutive slices: the passage the flow actually has between them (a sideways shift of the
+    # outline from one slice to the next leaves only the overlap open, however large each slice is)
+    overlap = (air[1:] & air[:-1]).sum(axis=(1, 2)) * v * v
     present = np.flatnonzero(csa > 0)
     from skimage import measure
-    pad = np.pad(air.astype(np.float32), 1)
-    verts, faces, _, _ = measure.marching_cubes(pad, 0.5, spacing=(v, v, v))
-    verts = verts - v + np.array([x0, y0, z0]) * v               # back to volume coordinates, mm
+    pad = np.pad(air.astype(np.float32), ((3, 3), (3, 3), (3, 3)))
+    if a.smooth_sigma > 0:
+        # copy the end slices outwards so smoothing does not round the open ends, smooth, then cut flat caps again
+        pad[:3], pad[-3:] = pad[3], pad[-4]
+        pad = ndi.gaussian_filter(pad, a.smooth_sigma)
+        pad[:3] = 0
+        pad[-3:] = 0
+        # level that keeps the voxel count (0.5 would shrink a thin lumen: -9 % volume at sigma 0.8, -21 % at 1.2)
+        level = float(np.sort(pad.ravel())[::-1][int(air.sum()) - 1])
+    else:
+        level = 0.5
+    verts, faces, _, _ = measure.marching_cubes(pad, level, spacing=(v, v, v))
+    verts = verts - 3 * v + np.array([x0, y0, z0]) * v               # back to volume coordinates, mm
     fx = verts[faces][:, :, 0].mean(1)
     lo_x, hi_x = (x0 + present.min()) * v, (x0 + present.max()) * v
     patch = np.where(fx < lo_x + 0.3 * v, "INLET", np.where(fx > hi_x - 0.3 * v, "OUTLET", "WALL"))
@@ -155,12 +175,16 @@ def main():
                         "    endloop\n  endfacet\n")
             f.write(f"endsolid {name}\n")
     inner = csa[present.min() + 2: present.max() - 1]
-    res = {"volume": a.volume, "connected": True, "threshold_used": t_used, "voxels": int(air.sum()), "volume_ml": float(air.sum() * v ** 3 / 1000),
+    p0, p1, p2 = verts[faces[:, 0]], verts[faces[:, 1]], verts[faces[:, 2]]
+    surf_ml = abs(float(np.einsum("ij,ij->i", p0, np.cross(p1, p2)).sum()) / 6000)   # divergence theorem, closed surface
+    res = {"smooth_sigma": a.smooth_sigma, "iso_level": level, "surface_volume_ml": surf_ml, "volume": a.volume, "connected": True, "threshold_used": t_used, "voxels": int(air.sum()), "volume_ml": float(air.sum() * v ** 3 / 1000),
            "length_mm": float((present.max() - present.min() + 1) * v),
            "csa_mm2": [float(c) for c in csa], "x_mm": [float((x0 + i) * v) for i in range(len(csa))],
            "min_csa_mm2": float(inner[inner > 0].min()) if np.any(inner > 0) else None,
            "min_csa_at_x_mm": float((x0 + present.min() + 2 + int(np.argmin(np.where(inner > 0, inner, 1e9)))) * v),
-           "faces": {k: int((patch == k).sum()) for k in ("WALL", "INLET", "OUTLET")}}
+           "faces": {k: int((patch == k).sum()) for k in ("WALL", "INLET", "OUTLET")},
+           "overlap_mm2": [float(o) for o in overlap],
+           "joins": [dict(j, from_x_mm=(x0 + j["from_vox"][0]) * v, to_x_mm=(x0 + j["to_vox"][0]) * v) for j in JOINS]}
     json.dump(res, open(a.json, "w"), indent=1)
     print(f'{a.out}: {a.method} (threshold {t_used:.2f}); airway {res["volume_ml"]:.1f} ml over {res["length_mm"]:.0f} mm, smallest section '
           f'{res["min_csa_mm2"]:.0f} mm2 at x={res["min_csa_at_x_mm"]:.0f} mm; faces {res["faces"]}')
