@@ -3,7 +3,9 @@
   "nedeltcheva2010",
   "hall2019_upf",
   "calerie2",
-  "longland2016"
+  "longland2016",
+  "hamano2024_upf",
+  "bray2012_protein"
  ],
  "worlds": 15,
  "seed": 0,
@@ -11,87 +13,115 @@
  "variants": [
   {
    "variant": "model as built",
-   "mean_crps_kg": 0.901680168345792,
+   "mean_crps_kg": 0.8481798121930133,
    "inside_band": 1,
-   "outcomes": 13,
+   "outcomes": 20,
    "per_study_crps": {
-    "nedeltcheva2010": 0.6572829305443852,
-    "hall2019_upf": 0.5543322880227706,
-    "calerie2": 1.1993548538270196,
-    "longland2016": 1.096495332197789
+    "nedeltcheva2010": 0.5754107217545797,
+    "hall2019_upf": 0.5188289682755877,
+    "calerie2": 1.45353595421311,
+    "longland2016": 1.2017927913129611,
+    "hamano2024_upf": 0.7381539640475733,
+    "bray2012_protein": 0.6197270713920034
    }
   },
   {
-   "variant": "protein effect reversed",
-   "mean_crps_kg": 0.9017012327373064,
+   "variant": "protein-with-training effect reversed",
+   "mean_crps_kg": 0.8482026022667133,
    "inside_band": 1,
-   "outcomes": 13,
-   "crps_change": 2.3361267391663887e-05,
+   "outcomes": 20,
+   "crps_change": 2.6869389452954806e-05,
    "caught": false,
    "per_study_crps": {
-    "nedeltcheva2010": 0.6572829305443852,
-    "hall2019_upf": 0.5543322880227706,
-    "calerie2": 1.1993548538270196,
-    "longland2016": 1.0965637914702098
+    "nedeltcheva2010": 0.5754107217545797,
+    "hall2019_upf": 0.5188289682755877,
+    "calerie2": 1.45353595421311,
+    "longland2016": 1.201906741681462,
+    "hamano2024_upf": 0.7381539640475733,
+    "bray2012_protein": 0.6197270713920034
+   }
+  },
+  {
+   "variant": "protein outside training reversed",
+   "mean_crps_kg": 1.1611808973474953,
+   "inside_band": 2,
+   "outcomes": 20,
+   "crps_change": 0.3690268038155746,
+   "caught": true,
+   "per_study_crps": {
+    "nedeltcheva2010": 0.5211752113066287,
+    "hall2019_upf": 0.46578356841663915,
+    "calerie2": 1.2518673746569855,
+    "longland2016": 1.3529109016743424,
+    "hamano2024_upf": 0.6636858597455682,
+    "bray2012_protein": 1.729403062412703
    }
   },
   {
    "variant": "sleep effects removed",
-   "mean_crps_kg": 1.0053255708175008,
+   "mean_crps_kg": 0.9025764912740257,
    "inside_band": 1,
-   "outcomes": 13,
-   "crps_change": 0.11494696912526647,
-   "caught": true,
+   "outcomes": 20,
+   "crps_change": 0.06413342819415502,
+   "caught": false,
    "per_study_crps": {
-    "nedeltcheva2010": 0.9282625577899335,
-    "hall2019_upf": 0.5417240287733043,
-    "calerie2": 1.3467479175389334,
-    "longland2016": 1.0581225948260922
+    "nedeltcheva2010": 0.7721422827512178,
+    "hall2019_upf": 0.509453041045761,
+    "calerie2": 1.458108029421428,
+    "longland2016": 1.1896239606996764,
+    "hamano2024_upf": 0.6543289510253935,
+    "bray2012_protein": 0.6928176217159566
    }
   },
   {
    "variant": "maintenance overestimated 20 %",
-   "mean_crps_kg": 3.963250844449779,
-   "inside_band": 2,
-   "outcomes": 13,
-   "crps_change": 3.395406468482827,
+   "mean_crps_kg": 3.347626625610528,
+   "inside_band": 1,
+   "outcomes": 20,
+   "crps_change": 2.9468360098727935,
    "caught": true,
    "per_study_crps": {
-    "nedeltcheva2010": 0.4103569064839041,
-    "hall2019_upf": 0.5902960909860291,
-    "calerie2": 14.80443657100074,
-    "longland2016": 1.0717328642343071
+    "nedeltcheva2010": 0.2998853700758131,
+    "hall2019_upf": 0.6801593116678318,
+    "calerie2": 15.531687972472895,
+    "longland2016": 1.2012700466179116,
+    "hamano2024_upf": 0.7271075122022779,
+    "bray2012_protein": 2.0442367987465047
    }
   },
   {
    "variant": "fat/lean partition inverted",
-   "mean_crps_kg": 1.4380723528814638,
-   "inside_band": 2,
-   "outcomes": 13,
-   "crps_change": 0.594880760790967,
+   "mean_crps_kg": 1.7410880889209825,
+   "inside_band": 4,
+   "outcomes": 20,
+   "crps_change": 1.0527346488232348,
    "caught": true,
    "per_study_crps": {
-    "nedeltcheva2010": 0.47922478516580314,
-    "hall2019_upf": 0.3126347753049386,
-    "calerie2": 1.4321859577007674,
-    "longland2016": 2.96405350577091
+    "nedeltcheva2010": 0.4881894736124657,
+    "hall2019_upf": 0.30753089468680467,
+    "calerie2": 1.4723501038602373,
+    "longland2016": 2.6594959080391107,
+    "hamano2024_upf": 0.6054348812094702,
+    "bray2012_protein": 2.765578878274926
    }
   },
   {
    "variant": "ultra-processed effect reversed",
-   "mean_crps_kg": 0.9706995318954612,
+   "mean_crps_kg": 0.9304619879559551,
    "inside_band": 1,
-   "outcomes": 13,
-   "crps_change": 0.07654528287595697,
+   "outcomes": 20,
+   "crps_change": 0.09701029732150412,
    "caught": false,
    "per_study_crps": {
-    "nedeltcheva2010": 0.6572829305443852,
-    "hall2019_upf": 1.0029581510956196,
-    "calerie2": 1.1993548538270196,
-    "longland2016": 1.096495332197789
+    "nedeltcheva2010": 0.5754107217545797,
+    "hall2019_upf": 1.0380415273510446,
+    "calerie2": 1.45353595421311,
+    "longland2016": 1.2017927913129611,
+    "hamano2024_upf": 1.3453723611554977,
+    "bray2012_protein": 0.6197270713920034
    }
   }
  ],
  "caught": 3,
- "planted": 5
+ "planted": 6
 }

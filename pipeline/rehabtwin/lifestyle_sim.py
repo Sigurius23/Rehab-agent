@@ -6,8 +6,9 @@ Evidence and sources: docs/research-diet-simulation.md.
 
     python -m rehabtwin.lifestyle_sim plan.json --out result.json [--samples 200 --seed 0]
 
-Core (Hall et al. 2011, Lancet, web appendix; adult model): fat mass F and fat-free mass L (kg), body weight
-F + L (glycogen and water shifts of the first days are not modelled), energy expenditure from body composition,
+Core (Hall et al. 2011, Lancet, web appendix; adult model): fat mass F and fat-free mass L (kg), glycogen G following
+carbohydrate intake with 2.7 g water per g (added 2026-12-07; weight and fat-free mass include it; sodium and
+extracellular water are not modelled), energy expenditure from body composition,
 physical activity, the thermic effect of food and adaptive thermogenesis (14-day lag), partition of an imbalance
 between F and L by the Forbes curve p = C / (C + F). Constants are Hall's.
 
@@ -40,6 +41,12 @@ GAMMA_F, GAMMA_L = 3.2, 22.0           # kcal/kg/day maintenance
 ETA_F, ETA_L = 180.0, 230.0            # kcal/kg cost of depositing
 BETA_TEF, BETA_AT, TAU_AT = 0.1, 0.14, 14.0
 FORBES_C = 10.4 * RHO_L / RHO_F        # kg
+# glycogen (Hall 2011 appendix): rho_G dG/dt = CI - k_G G^2, k_G = CI_b / G_b^2; each g stored with ~2.7 g water.
+# Added 2026-12-07 after Nedeltcheva 2010 and Hamano 2024 showed early weight changes the model could not make.
+RHO_G, G_B, GLYCOGEN_WATER = 4206.0, 0.5, 2.7
+CARB_SHARE_DEFAULT = 0.5               # share of food energy from carbohydrate when the plan gives no carb_g
+EXTRA_INTAKE_CARB_SHARE = 0.55         # extra energy eaten freely: Hall 2019, +280 of +508 kcal/day from carbohydrate
+PROTEIN_EAR = 0.66                     # g/kg/day, average protein requirement (WHO/FAO/UNU 2007)
 
 MUSCLE_GROUPS = ("legs", "hips", "back", "chest", "shoulders", "arms", "core")
 
@@ -66,6 +73,15 @@ EFFECTS = {
     "train_ffm_kg_per_12wk": dict(range=(0.5, 1.0, 1.5), grade="assumption from training-study averages",
                                   source="resistance-training trials (Morton 2018 data set)",
                                   note="untrained, >= 2 sessions/week of the group; trained x0.5"),
+    "protein_partition_surplus": dict(range=(0.6, 1.0, 1.4), grade="physiology anchor + assumption on shape",
+                                      source="nitrogen balance: below the average requirement (0.66 g/kg/day, WHO/FAO/UNU "
+                                             "2007) lean tissue is lost; plateau ~1.6 g/kg (Morton 2018)",
+                                      note="in a surplus the Forbes lean share scales with protein: unchanged at >= 1.6 g/kg, "
+                                           "cut by this much at 0.66 g/kg, negative below (added 2026-12-07 after Bray 2012)"),
+    "protein_spares_lean_deficit": dict(range=(0.1, 0.25, 0.4), grade="meta-regression",
+                                        source="Krieger 2006 Am J Clin Nutr: higher protein during energy restriction "
+                                               "retained more fat-free mass",
+                                        note="relative cut in the lean share of a loss at >= 1.6 g/kg/day, linear from 0.8"),
     "training_spares_lean": dict(range=(0.5, 0.75, 0.95), grade="meta-analysis (older adults) + review",
                                  source="Nutrients 2018 (PMC5946208): resistance training prevents muscle loss in "
                                         "caloric restriction; Roth 2022 Eur J Appl Physiol: >= 10 weekly sets per "
@@ -124,6 +140,7 @@ def mifflin_rmr(sex, age, height_cm, weight_kg):
 def day_inputs(day: dict, weight_kg: float) -> dict:
     foods = day.get("foods", [])
     tot = {k: sum(float(f.get(k, 0.0)) for f in foods) for k in ("kcal", "protein_g", "carb_g", "fat_g", "fibre_g")}
+    carb_kcal = 4.0 * tot["carb_g"] if any("carb_g" in f for f in foods) else CARB_SHARE_DEFAULT * tot["kcal"]
     upf = sum(float(f.get("kcal", 0.0)) for f in foods if f.get("upf")) / tot["kcal"] if tot["kcal"] > 0 else 0.0
     alcohol_g = float(day.get("alcohol_g", 0.0)) + sum(float(f.get("alcohol_g", 0.0)) for f in foods)
     tot["kcal"] += 7.0 * float(day.get("alcohol_g", 0.0))         # alcohol given outside foods carries 7 kcal/g
@@ -135,7 +152,7 @@ def day_inputs(day: dict, weight_kg: float) -> dict:
         for g in groups:                       # the session's hard sets, shared over the groups it trains
             sets[g] += hard / len(groups)
         train_kcal += float(s.get("met", RESISTANCE_MET)) * weight_kg * float(s.get("minutes", 0.0)) / 60.0
-    return dict(kcal=tot["kcal"], protein_g=tot["protein_g"], fibre_g=tot["fibre_g"], upf_share=upf,
+    return dict(kcal=tot["kcal"], protein_g=tot["protein_g"], fibre_g=tot["fibre_g"], upf_share=upf, carb_kcal=carb_kcal,
                 alcohol_g=alcohol_g, caffeine=day.get("caffeine", []), sleep_h=float(day.get("sleep_h", 7.5)),
                 sets=sets, train_kcal=train_kcal)
 
@@ -173,6 +190,8 @@ def simulate(plan: dict, rng=None, effects: dict | None = None) -> dict:
                            "sleep_h", "sleep_quality", "ffm_from_training_kg")}
     out["readiness"] = {g: [] for g in MUSCLE_GROUPS}
     trained_ffm = 0.0
+    k_g = CARB_SHARE_DEFAULT * ei0 / G_B ** 2
+    G = G_B
     for t in range(n):
         d = day_inputs(days[t % len(days)], F + L)
         W = F + L
@@ -192,6 +211,12 @@ def simulate(plan: dict, rng=None, effects: dict | None = None) -> dict:
         if free:
             ei += e["sleep_intake_kcal_per_h"] * short + e["upf_intake_kcal"] * d["upf_share"]
         absorbed = ei - e["fibre_kcal_per_g"] * max(0.0, d["fibre_g"] - FIBRE_REF_G)
+        # glycogen follows carbohydrate intake (10 sub-steps: the store settles within days)
+        ci = (d["carb_kcal"] + EXTRA_INTAKE_CARB_SHARE * (ei - d["kcal"])) * (absorbed / ei if ei > 0 else 0.0)
+        g0 = G
+        for _ in range(10):
+            G = max(0.05, G + 0.1 * (ci - k_g * G * G) / RHO_G)
+        dG = G - g0
         # Hall 2011 expenditure
         p = FORBES_C / (FORBES_C + F)
         dei = absorbed - ei0
@@ -199,19 +224,24 @@ def simulate(plan: dict, rng=None, effects: dict | None = None) -> dict:
         a = ETA_F / RHO_F * (1 - p) + ETA_L / RHO_L * p
         ee = (K + GAMMA_F * F + GAMMA_L * L + delta * W + BETA_TEF * dei + AT + a * absorbed) / (1 + a)
         ee += d["train_kcal"]
-        bal = absorbed - ee
+        bal = absorbed - ee - RHO_G * dG               # energy left for fat and lean tissue after glycogen
+        prot = d["protein_g"] / W
         # partition: short sleep moves a loss towards fat-free tissue
         for g in MUSCLE_GROUPS:
             weekly_sets[g].append(d["sets"][g])
         stim = float(np.mean([min(1.0, sum(weekly_sets[g][-7:]) / 10.0) for g in MUSCLE_GROUPS]))  # ~10 sets/wk saturates
         fat_share = 1 - p
-        if bal < 0:
+        if bal >= 0:                       # surplus: protein below the plateau moves the gain from lean to fat
+            gp = min(1.0, max(-0.6, (prot - PROTEIN_EAR) / (PROTEIN_HI - PROTEIN_EAR)))
+            fat_share = 1 - p * (1 - e["protein_partition_surplus"] * (1 - gp))
+        else:
             fat_share *= max(0.0, 1 - e["sleep_fat_share_per_h"] * short)
             fat_share = 1 - (1 - fat_share) * (1 - e["training_spares_lean"] * stim)   # training spares lean tissue
+            fat_share = 1 - (1 - fat_share) * (1 - e["protein_spares_lean_deficit"] *     # so does protein
+                                               min(1.0, max(0.0, (prot - PROTEIN_LO) / (PROTEIN_HI - PROTEIN_LO))))
         dF = fat_share * bal / RHO_F
         dL = (1 - fat_share) * bal / RHO_L
         # resistance training adds fat-free mass (energy taken from fat), per trained group, at average rates
-        prot = d["protein_g"] / W
         pf = 1 + e["protein_bonus"] * min(1.0, max(0.0, (prot - PROTEIN_LO) / (PROTEIN_HI - PROTEIN_LO)))
         deficit = max(0.0, -bal)
         df = max(0.0, 1 - deficit / e["deficit_stop_kcal"])
@@ -227,7 +257,8 @@ def simulate(plan: dict, rng=None, effects: dict | None = None) -> dict:
         for g in MUSCLE_GROUPS:
             fatigue[g] = fatigue[g] * math.exp(-1.0 / tau) + d["sets"][g]
             out["readiness"][g].append(1.0 / (1.0 + fatigue[g] / FATIGUE_REF_SETS))
-        for k, v in (("weight_kg", F + L), ("fat_kg", F), ("ffm_kg", L), ("intake_kcal", ei),
+        gw = (1 + GLYCOGEN_WATER) * (G - G_B)          # glycogen and its water: weight and fat-free mass, not tissue
+        for k, v in (("weight_kg", F + L + gw), ("fat_kg", F), ("ffm_kg", L + gw), ("intake_kcal", ei),
                      ("absorbed_kcal", absorbed), ("expenditure_kcal", ee), ("sleep_h", sleep),
                      ("sleep_quality", quality), ("ffm_from_training_kg", trained_ffm)):
             out[k].append(float(v))

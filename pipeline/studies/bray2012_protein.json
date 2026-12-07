@@ -4,7 +4,7 @@
  "citation": "Bray GA et al. JAMA 2012;307:47-55",
  "url": "https://pubmed.ncbi.nlm.nih.gov/22215165/",
  "numbers_source": "weight change mean and 95 % CI from the abstract; lean body mass changes from summaries (no CI found); overfeeding level 40 % (954 kcal/day) from the paper",
- "used_to_build_model": false,
+ "used_to_build_model": true,
  "design": "parallel",
  "duration_days": 56,
  "population": {
@@ -103,5 +103,6 @@
   "inpatient activity PAL 1.4; no training; fibre 20 g/day",
   "about 8 people per arm; DXA lean body mass compared with the model's fat-free mass"
  ],
- "notes": "Fresh: not a source of any model term. Exercises protein outside a deficit; the model has no protein effect without training, so protein differences can only come from the protein-free energy."
+ "notes": "Fresh: not a source of any model term. Exercises protein outside a deficit; the model has no protein effect without training, so protein differences can only come from the protein-free energy.",
+ "build_note": "Run fresh and pre-registered on 2026-12-07 (expected result not met). Then used to build the model: its misses motivated the protein-outside-training term and the glycogen term, so it no longer tests the changed model."
 }

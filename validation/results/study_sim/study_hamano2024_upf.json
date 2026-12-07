@@ -7,7 +7,7 @@
   "numbers_source": "weight difference and 95 % CI from the PubMed abstract",
   "design": "crossover",
   "duration_days": 7,
-  "used_to_build_model": false,
+  "used_to_build_model": true,
   "seen_before_prereg": null
  },
  "assumptions": [
@@ -43,47 +43,47 @@
  "predicted_change": {
   "ultra-processed": {
    "weight_kg": {
-    "p10": 0.15006690603816142,
-    "p50": 0.24032196798101582,
-    "p90": 0.3295751228324651,
-    "sd_between_people": 0.12138726530006341,
+    "p10": 0.14665213244101727,
+    "p50": 0.2801104860304516,
+    "p90": 0.4017650952623184,
+    "sd_between_people": 0.148369098373794,
     "rule_p50": 0.0
    },
    "fat_kg": {
-    "p10": 0.10194156788758044,
-    "p50": 0.1582837824221831,
-    "p90": 0.21625640650863368,
-    "sd_between_people": 0.08042530914831576,
+    "p10": 0.0771091203504956,
+    "p50": 0.14414925126143954,
+    "p90": 0.21844746165157616,
+    "sd_between_people": 0.07741184621620607,
     "rule_p50": 0.0
    },
    "ffm_kg": {
-    "p10": 0.04812533815057962,
-    "p50": 0.07984217173237104,
-    "p90": 0.1168910404833351,
-    "sd_between_people": 0.04562065566473298,
+    "p10": 0.06954301209052376,
+    "p50": 0.1351174986649409,
+    "p90": 0.19574803346582317,
+    "sd_between_people": 0.07223175707364252,
     "rule_p50": 0.0
    }
   },
   "non-ultra-processed": {
    "weight_kg": {
-    "p10": -0.1050305559347862,
-    "p50": -0.04049438454830442,
-    "p90": 0.040992124856840444,
-    "sd_between_people": 0.1183220530072709,
+    "p10": -0.11655233838192344,
+    "p50": -0.036963385421292586,
+    "p90": 0.033738899555161975,
+    "sd_between_people": 0.14995328066440697,
     "rule_p50": 0.0
    },
    "fat_kg": {
-    "p10": -0.06556024842273922,
-    "p50": -0.026752580616088158,
-    "p90": 0.028369420220449883,
-    "sd_between_people": 0.07785039990365944,
+    "p10": -0.05367105785151014,
+    "p50": -0.01539134765629867,
+    "p90": 0.02196384657206102,
+    "sd_between_people": 0.07379787873496642,
     "rule_p50": 0.0
    },
    "ffm_kg": {
-    "p10": -0.039470307512048206,
-    "p50": -0.013741803932216752,
-    "p90": 0.012134712293908166,
-    "sd_between_people": 0.041368349876868674,
+    "p10": -0.06526072400660657,
+    "p50": -0.02296219184149785,
+    "p90": 0.014282915608889057,
+    "sd_between_people": 0.07658683717612917,
     "rule_p50": 0.0
    }
   }
@@ -97,14 +97,14 @@
     0.2,
     2.0
    ],
-   "predicted_p50": 0.2621689958744804,
+   "predicted_p50": 0.3128168925558472,
    "predicted_p10_p90": [
-    0.16959604767411396,
-    0.40334128954379395
+    0.1811488061839085,
+    0.46897122403441954
    ],
-   "error": -0.8378310041255197,
+   "error": -0.7871831074441529,
    "inside_band": false,
-   "crps_twin": 0.7726082300498365,
+   "crps_twin": 0.7193835855405082,
    "crps_baselines": {
     "no change": 1.1,
     "7700 kcal/kg rule": 1.1
@@ -119,12 +119,12 @@
  "summary": {
   "outcomes": 1,
   "inside_band": 0,
-  "mean_crps_twin_kg": 0.7726082300498365,
+  "mean_crps_twin_kg": 0.7193835855405082,
   "mean_crps_no change_kg": 1.1,
-  "skill_vs_no change": 0.29762888177287594,
+  "skill_vs_no change": 0.3460149222359017,
   "outcomes_twin_beats_no change": 1,
   "mean_crps_7700 kcal/kg rule_kg": 1.1,
-  "skill_vs_7700 kcal/kg rule": 0.29762888177287594,
+  "skill_vs_7700 kcal/kg rule": 0.3460149222359017,
   "outcomes_twin_beats_7700 kcal/kg rule": 1
  },
  "engine": "lifestyle_sim (Tier C prototype)",
@@ -133,23 +133,7 @@
   "measurement method differences (DXA, 4-compartment, BIA)",
   "adherence different from what the study reports"
  ],
- "evidence": "fresh and pre-registered (2026-12-07, approved by owner, in chat on 2026-12-07 (\"Approve both\")): evidence",
- "evidence_status": "preregistered",
- "prereg_check": {
-  "outcomes": [
-   {
-    "index": 0,
-    "expected_inside_band": false,
-    "got": false,
-    "met": true
-   }
-  ],
-  "beats_baselines": {
-   "expected": true,
-   "got": true,
-   "met": true
-  },
-  "expected_result_met": true
- },
- "log_hash": "b6e4c16226209b945f6f438a611b9b4304c1cc59920ff3dc62e2f0db2c6224ea"
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "evidence_status": "built",
+ "log_hash": "78d05a6b20b0c65f8a18838a3f0ad62c161524ffdb2d1e24387144e8f25ddc95"
 }

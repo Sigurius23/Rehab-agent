@@ -87,3 +87,28 @@ def test_training_spares_lean_tissue_in_a_deficit():
     both = ls.simulate(_plan(-600, protein_g=140, training=tr))
     lean_lost = lambda r: 63.0 - r["ffm_kg"][-1]
     assert lean_lost(both) < 0.5 * lean_lost(diet)
+
+
+def test_glycogen_and_water_move_weight_early_in_a_deficit():
+    """A low-carbohydrate deficit drops scale weight within days, beyond fat and lean tissue (Hall's glycogen term)."""
+    p = _plan(-800, n=7)
+    p["days"][0]["foods"][0]["carb_g"] = 100.0
+    r = ls.simulate(p)
+    tissue = (85 - r["weight_kg"][-1]) - ((22.0 - r["fat_kg"][-1]) + (63.0 - r["ffm_kg"][-1]))
+    assert abs(tissue) < 1e-6                                  # weight = fat + fat-free (which holds glycogen water)
+    assert 85 - r["weight_kg"][-1] > 1.0                       # more than tissue alone (~0.5 kg) in a week
+    assert r["ffm_kg"][-1] < 63.0 - 0.5
+
+
+def test_protein_sets_the_lean_share_of_a_surplus():
+    low = ls.simulate(_plan(+900, n=56, protein_g=40))         # ~0.5 g/kg, below the average requirement
+    norm = ls.simulate(_plan(+900, n=56, protein_g=135))       # ~1.6 g/kg
+    assert low["ffm_kg"][-1] < 63.0 + 0.3 < norm["ffm_kg"][-1]
+    assert low["fat_kg"][-1] > norm["fat_kg"][-1]
+    assert low["weight_kg"][-1] < norm["weight_kg"][-1]        # fat stores more energy per kg than lean tissue
+
+
+def test_protein_spares_lean_tissue_in_a_deficit():
+    lo = ls.simulate(_plan(-600, n=84, protein_g=65))
+    hi = ls.simulate(_plan(-600, n=84, protein_g=140))
+    assert (63.0 - hi["ffm_kg"][-1]) < (63.0 - lo["ffm_kg"][-1])

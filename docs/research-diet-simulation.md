@@ -204,3 +204,7 @@ testing: resistance training spares lean tissue in a deficit (Nutrients 2018 met
 [Roth 2022](https://link.springer.com/article/10.1007/s00421-022-04896-5)), and the person's true maintenance energy is
 the largest uncertainty (equations within +-10 % for most adults), now sampled at +-15 %; a weight log would narrow it.
 Not yet connected to the animation.
+
+Model change (2026-12-07), after the first pre-registered fresh runs: glycogen with its water (Hall 2011 appendix)
+and protein outside training (average requirement 0.66 g/kg, WHO/FAO/UNU 2007; Krieger 2006 for deficits). Study
+testing ground results and the planted-defect suite: `plan/nodes/study-testing-ground-published-studies-simulated-on.md`.

@@ -70,7 +70,7 @@ def test_energy_rule_baseline():
 def test_planted_defect_changes_the_model_and_is_restored():
     r0 = ls.EFFECTS["protein_bonus"]["range"]
     c0 = ls.FORBES_C
-    with ss.mutant("protein effect reversed"):
+    with ss.mutant("protein-with-training effect reversed"):
         assert ls.EFFECTS["protein_bonus"]["range"][1] < 0
     with ss.mutant("fat/lean partition inverted"):
         assert ls.FORBES_C == pytest.approx(c0 * 10)

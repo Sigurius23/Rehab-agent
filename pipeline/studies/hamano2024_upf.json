@@ -4,7 +4,7 @@
  "citation": "Hamano S et al. Diabetes Obes Metab 2024 (PMID 39267249)",
  "url": "https://pubmed.ncbi.nlm.nih.gov/39267249/",
  "numbers_source": "weight difference and 95 % CI from the PubMed abstract",
- "used_to_build_model": false,
+ "used_to_build_model": true,
  "design": "crossover",
  "duration_days": 7,
  "population": {
@@ -66,5 +66,6 @@
   "eating freely modelled as maintenance plus the simulator's ultra-processed intake effect",
   "2-week washout treated as full return to baseline"
  ],
- "notes": "Fresh: not among the sources of the ultra-processed effect (Hall 2019, eating-rate trial 2025, UPDATE). Exercises the ultra-processed term the planted-defect suite could not see in pooled scores."
+ "notes": "Fresh: not among the sources of the ultra-processed effect (Hall 2019, eating-rate trial 2025, UPDATE). Exercises the ultra-processed term the planted-defect suite could not see in pooled scores.",
+ "build_note": "Run fresh and pre-registered on 2026-12-07 (expected result met). Then used to build the model: its 1-week miss motivated the glycogen and water term, so it no longer tests the changed model."
 }

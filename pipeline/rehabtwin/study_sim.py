@@ -352,7 +352,9 @@ def verify_log(log_path) -> bool:
 def _mutant_patches():
     E = ls.EFFECTS
     return {
-        "protein effect reversed": [("EFFECTS", "protein_bonus", (-0.45, -0.27, -0.1))],
+        "protein-with-training effect reversed": [("EFFECTS", "protein_bonus", (-0.45, -0.27, -0.1))],
+        "protein outside training reversed": [("EFFECTS", "protein_partition_surplus", (-1.4, -1.0, -0.6)),
+                                              ("EFFECTS", "protein_spares_lean_deficit", (-0.4, -0.25, -0.1))],
         "sleep effects removed": [("EFFECTS", "sleep_fat_share_per_h", (0.0, 0.0, 0.0)),
                                   ("EFFECTS", "sleep_intake_kcal_per_h", (0.0, 0.0, 0.0)),
                                   ("EFFECTS", "sleep_mps_cut", (0.0, 0.0, 0.0))],

@@ -35,3 +35,18 @@ vagueness; planted defects check the referee; sealed, hashed pre-registration):
   which spends the study. Every run goes to a hash-chained log (`validation/results/study_sim/runs.jsonl`,
   `study_sim verify-log`). Longland 2016 is marked seen. Every spec lists the assumptions it adds.
 
+**Model fixes after the first fresh runs (2026-12-07).** Bray 2012 and Hamano 2024 re-labelled "used to build the model"
+first. Added to `lifestyle_sim`: (1) glycogen with 2.7 g water per g following carbohydrate intake (Hall 2011
+appendix); weight and fat-free mass include it; (2) protein outside training: in a surplus the Forbes lean share
+scales with protein between the average requirement (0.66 g/kg, WHO/FAO/UNU 2007; negative below) and ~1.6 g/kg;
+in a deficit higher protein spares lean tissue (Krieger 2006). No separate correction for the surplus gain.
+In-sample (all six studies are now build studies, so this is not evidence): pooled CRPS 1.06 -> 0.85 kg (20 outcomes;
+7,700 kcal rule 2.66). Bray 1.41 -> 0.61, Nedeltcheva 0.68 -> 0.57, Hall 0.57 -> 0.52, Hamano 0.77 -> 0.72 (still +0.31
+vs +1.1 kg in a week), CALERIE 1.27 -> 1.50 worse, Longland 1.07 -> 1.18 worse (glycogen loss in a deficit pulls lean
+further from the reported gain). Planted defects on six studies (rule unchanged, pooled +10 %): 3 of 6 caught;
+the new protein term's reversal is caught (+37 %; Bray +179 %); sleep (+6 %) and ultra-processed (+9.99 %) reversals
+now fall under the pooled threshold although obvious in their own studies (Nedeltcheva +34 %, Hall +100 %, Hamano
++82 %); the protein-with-training term is still exercised by no study.
+**Declared now, for the next suite (not applied to results already seen):** a defect also counts as caught if any
+single study's mean CRPS rises by 25 % or more. The pooled rule dilutes as studies are added.
+
