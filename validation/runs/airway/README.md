@@ -15,6 +15,8 @@ geometry is a generic template, not a person: the **Carleton standardised nasal 
 | `pressure_profile.py` | cell pressure averaged in slabs along the airway; where the pressure is lost (flow bottlenecks) |
 | `regional_swell.py` | swelling or decongestion of the lining inside one region (blend of the surface and its `surfaceInflate` version, shift capped at the target thickness) |
 | `plot_airway.py` | figure: cross-section, pressure along the airway, pressure-flow curve, swelling |
+| `seg_pharynx.py` | pharynx from a 3D speech MRI volume (slice-wise tracing, leak guard, optional volume-preserving smoothing) -> STL with INLET/OUTLET/WALL; areas, slice overlap, joins logged |
+| `plot_postures.py` | figure: throat cross-section and volume by tongue position, scan and repeat |
 
 Environment: `conda create -p ~/rehab-agent-data/airway/envs/openfoam -c conda-forge openfoam=2412` (no system
 install). Runs: about 5-15 minutes each at ~0.5 M cells on one core.
@@ -28,6 +30,9 @@ install). Runs: about 5-15 minutes each at ~0.5 M cells on one core.
   and an in-vitro model 1.8.
 - **Swelling thickness** is measured, not assumed: area change divided by perimeter along the passage (surfaceInflate
   asked for 1 mm gave 0.86 mm uniformly).
+- **Run reliability:** `summary.json` records the local continuity error and the outlet-pressure drift over the last
+  10 % of iterations; `reliable` is true only if continuity < 1e-3 and the run converged or drifted < 1 %. All nasal
+  cases reported as converged below pass; the three marked "no" fail.
 - **Not checked against measurement:** no rhinometry for this geometry; any personal use needs that test first.
 
 ## Results on the template (2026-12-07, one side, 15 L/min unless stated)
@@ -46,3 +51,36 @@ install). Runs: about 5-15 minutes each at ~0.5 M cells on one core.
 Reading: the nasal valve dominates the healthy template; half a millimetre of swelling in the cavity nearly doubles
 resistance; about a millimetre closes the narrow side passages and moves the bottleneck backwards. Cases marked
 "no" need a finer mesh (or transient runs) before their numbers mean anything. Figure: `docs/figures/airway_template.png`.
+
+## Tongue position (USC speech MRI, sub001, 2026-12-08)
+
+Data: Lim et al. 2021 (Sci Data), figshare 10.6084/m9.figshare.13725546, one subject's 3D scans (kept in
+`~/rehab-agent-data/airway/usc_speech_mri/`). Box x 62-136, y 70-96, z 18-62 voxels (pharynx behind the tongue, 92 mm),
+`--method track --start-yz 17 22 --window 4`, same for every scan.
+
+| Posture | Volume ml (scan / repeat) | Narrowest slice mm² | Narrowest 5 mm mean mm² |
+|---|---|---|---|
+| quiet breathing | 4.9 / 4.8 | 23 / 17 | 30 / 26 |
+| /i/ 'beet' (tongue high, forward) | 5.6 / 5.5 | 3 / 8 | 7 / 15 |
+| /u/ 'boot' (tongue high, back) | 5.3 / 6.1 | 8 / 8 | 12 / 12 |
+| /a/ 'pot' (tongue low, back) | 4.5 / 4.5 | 9 / 11 | 15 / 23 |
+| teeth clenched | 4.6 / 4.2 | 11 / 9 | 18 / 21 |
+| breath held | 3.7 / 4.4 | 9 / 9 | 16 / 12 |
+
+Flow (breathing scan, robust solver):
+
+| Surface | 3 L/min | 7.5 L/min | Reliable |
+|---|---|---|---|
+| voxel surface (no smoothing) | 34 Pa | ~214 Pa | no (continuity 1e-3 / 7e-2) |
+| smoothed, sigma 0.8 voxel | 19 Pa | - | no (continuity 4e-3) |
+| smoothed, sigma 1.2 voxel | 13 Pa | ~68 Pa | no (continuity 2e-3 / 4e-2) |
+| 1D estimate (Poiseuille + one velocity head) | ~3 Pa | 12-16 Pa | - |
+
+Reading: volume tracks tongue position and repeats; the narrowest point and the pressure drop do not. The lumen behind
+the epiglottis is ~2 voxels wide, so the result depends on how the voxel staircase is smoothed, not on the person.
+Flow on these scans is not used further; it needs a scan at 0.5-0.8 mm (or a transient solver at higher flows).
+Figure: `docs/figures/airway_postures.png`.
+
+Corrections on the way: (1) a fixed 25-voxel cap in the tracing cut every section above 39 mm² to its dark core
+(volumes ~40 % low; now `--max-area-mm2`, default 400); (2) the first posture run reported 3.1 kPa at 7.5 L/min with
+peak 72 m/s and continuity error 4.3, i.e. a non-conserving solver state, which led to the reliability flag above.

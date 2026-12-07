@@ -94,3 +94,22 @@ decongested 0.5 mm: 13.9 Pa (x0.79); ~1 mm swelling nearly closes the side passa
 and limits: `validation/runs/airway/README.md`; figure `docs/figures/airway_template.png`.
 Next for tongue position: the USC 75-speaker speech MRI database (3D vocal-tract scans at many tongue positions; one
 subject's files 7.4 GB, all 3D scans 92.6 GB; licence stated as CC BY in the paper, none listed on figshare).
+
+## Tongue position: one subject from the USC speech MRI (2026-12-08)
+
+One subject (sub001), six postures, each scanned twice: quiet breathing, /i/ (tongue high and forward), /u/ (high and
+back), /a/ (low and back), teeth clenched, breath held. 1.25 mm voxels, supine. The pharynx behind the tongue was
+traced slice by slice (`seg_pharynx.py`); details and numbers in `validation/runs/airway/README.md`.
+
+- **Volume is repeatable and moves with tongue position:** breathing 4.9/4.8 ml (scan/repeat), /i/ 5.6/5.5,
+  /u/ 5.3/6.1, /a/ 4.5/4.5, clenched 4.6/4.2, held 3.7/4.4. A low, back tongue (/a/) narrows the throat; a high one
+  widens it behind the tongue. Holding the breath and clenching vary more between repeats.
+- **The single narrowest section is not repeatable** (e.g. /i/ 3 vs 8 mm²): at 1.25 mm it is one or two voxels.
+- **Pressure drop cannot be read from these scans.** The lumen behind the epiglottis is a 2-3 mm slit, about two
+  voxels across; the voxel staircase adds losses, and smoothing it changes the answer more than any posture would
+  (breathing at 3 L/min: 34, 19 and 13 Pa for no, light and stronger smoothing, never settling). Published pharyngeal
+  CFD uses CT or MRI at 0.5-0.8 mm. For a person's twin, airflow numbers need such a scan; a speech MRI supports
+  volume and area comparisons only.
+- Two mistakes found and fixed on the way: a size cap in the tracing cut every normal section to its dark core
+  (volumes were ~40 % low), and the first flow run reported 3.1 kPa from a solver state that did not conserve mass;
+  every run now records its continuity error and is marked unreliable when it fails.
