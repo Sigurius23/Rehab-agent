@@ -68,3 +68,19 @@ what-ifs: swelling (inward offset of the lining by region, mm), decongested, sep
   template nasal geometry for a generic demonstration.
 - **A measurement to test against** for any personal claim (acoustic rhinometry or peak nasal inspiratory flow are
   the cheapest).
+
+## A practitioner example: Daniel Grafton / REMetrics (added 2026-12-07)
+
+From the [JawHacks episode #104](https://jawhacks.com/episode/104-daniel-grafton) show notes (no transcript) and
+[remetrics.org](https://www.remetrics.org/) (home, provider and about pages), read as summaries:
+- A self-taught practitioner (upper airway resistance syndrome after nine failed soft-tissue surgeries) who runs CFD on
+  **dental cone-beam CT (CBCT)**: segment the upper airway, solve in Ansys, report pressure and velocity maps, wall
+  shear, streamlines, slice-by-slice pressure drop, and an obstruction severity class; before/after comparisons
+  (e.g. a jaw expansion: peak airspeed 3.6 -> 2.7 m/s, single case, location and flow not stated).
+- Points worth copying: **head and tongue posture during the scan changes the airway** and can corrupt the result;
+  a single number such as nasal aperture area misleads; over-opening the nose risks empty nose syndrome (heat and
+  moisture exchange matter, not only resistance).
+- Not given: segmentation method, mesh, boundary conditions, flow rates, or any validation data; the site states its
+  models are informational only, not FDA-approved, not for diagnosis. Its research and case-study posts were not read.
+- For us: confirms CBCT as the practical, often already-available scan (dental), and sleep-disordered breathing as the
+  main use; it does not change the validation gap above.
