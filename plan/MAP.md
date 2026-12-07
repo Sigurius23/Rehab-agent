@@ -714,5 +714,4 @@ Open steps whose dependencies are done and that no open decision blocks.
 
 ## Check
 
-0 errors, 1 warnings.
-- warning: t-study-fresh: record 'validation/results/study_sim/ (study_hamano2024_upf.json, study_bray2012_protein.json, runs.jsonl)' does not exist in the repository
+0 errors, 0 warnings.
