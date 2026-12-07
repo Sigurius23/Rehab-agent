@@ -11,8 +11,9 @@
 3. SKEL's bones are drawn from their per-frame rigid transforms. Vertical position: each frame's lowest skin point
    sits on the floor, unless --seq is given and the video puts it clearly higher (a box, a jump's flight):
    then it sits at the height the camera track gives (see `heights_from_track`), drawn over a floor plane.
-   --prop draws the trial's box or seat, placed from the motion (`props_from_motion`). The track overstates box
-   height by 0.1-0.17 m against mocap (plan/nodes/tissue-animation.md), so heights are labelled approximate.
+   Everything is first rotated so the heels' up axis is vertical (`gravity_rotation`; tilted cameras). --prop draws
+   the trial's box or seat, placed from the motion (`props_from_motion`). Heights are labelled approximate (box
+   within 0.03 m of mocap in two of three drop jumps, 0.10 m high in the third).
 
 Writes the MP4 (H.264 through imageio-ffmpeg), a PNG of the middle frame, a GLB of that frame for a 3D viewer, and
 a JSON with the fit residuals. With --tape (tape_tissue.py), the fat thickness in the legs and the trunk is
@@ -180,21 +181,46 @@ def tape_fat_factor(fat_mesh, cano, factors, smooth_iters=30):
                'head_arms': int((~body | (reg < 0)).sum())}
 
 
-LIFT_RAMP_M = (0.15, 0.30)       # camera-track heights below 0.15 m are noise (squats read up to 0.14 m)
+LIFT_RAMP_M = (0.15, 0.30)       # heights below 0.15 m are noise (sit-to-stand reads up to 0.16 m with the feet down)
+HSMR_FOCAL_PX = 5000.0           # HSMR's demo places the person with this focal length on the full image
+PHONE_FOCAL_OF_LONG_SIDE = 0.71  # LabValidation's iPhones: 913 px on 1280 x 720; typical phone main camera
+CALCANEI = (4, 9)                # SKEL bones calcn_r, calcn_l
 
 
-def heights_from_track(seq_path, frames, skin):
+def gravity_rotation(bone_R):
+    """Rotation taking the camera frame to a gravity-aligned one (camera y down, so world up -> (0, -1, 0)).
+
+    World up = the median heel-bone up axis (SKEL rest pose is y-up) over all frames: feet are flat on the ground most
+    of the time. LabValidation's cameras come out tilted 7-16 degrees; without this the body and the floor render
+    tilted."""
+    ups = np.concatenate([bone_R[:, c] @ np.array([0.0, 1.0, 0.0]) for c in CALCANEI])
+    ups /= np.linalg.norm(ups, axis=1)[:, None]
+    up = np.median(ups, 0)
+    up /= np.linalg.norm(up)
+    target = np.array([0.0, -1.0, 0.0])
+    v, c = np.cross(up, target), float(up @ target)
+    if np.linalg.norm(v) < 1e-9:
+        return np.eye(3), 0.0
+    vx = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + vx + vx @ vx / (1 + c), float(np.degrees(np.arccos(np.clip(c, -1, 1))))
+
+
+def heights_from_track(seq_path, frames, skin, Rg=np.eye(3), focal_px=None):
     """Height of the lowest skin point above the floor per frame, from HSMR's camera-frame pelvis track.
 
-    In the camera frame (y down) the pelvis height scales with the body's image size, not the guessed focal length,
-    so vertical moves are roughly metric. Floor = the 5th percentile of the lowest point over the clip. The track
-    reads up to 0.14 m in squats where the feet never leave the floor (posture-dependent bias), so heights are
-    ramped in between 0.15 and 0.30 m: squats stay on the floor, a 0.3-0.5 m box or jump shows. Median of 5 frames."""
+    `skin` is already gravity-aligned (`Rg`). The pelvis track is rotated the same way after its depth is rescaled
+    from HSMR's 5000 px focal length to the camera's (`focal_px`): with 5000 px the depth is ~5x too large, and on a
+    tilted camera walking towards it reads as rising. Floor = the 5th percentile over the clip; median of 5 frames;
+    ramped in between 0.15 and 0.30 m so squats and sit-to-stand stay down. Informal check against mocap box
+    heights (0.37, 0.40, 0.39 m; subjects 5, 2, 9): 0.36, 0.50, 0.36 m (camera-y only, no focal fix: 0.51, 0.57, 0.50)."""
     from scipy.ndimage import median_filter
     d = np.load(seq_path)
     pos = np.searchsorted(d['frame_index'], frames['frame_index'][:len(skin)])
-    pelvis_y = d['joints'][pos, 0, 1]
-    h = -(skin[:, :, 1].max(1) + pelvis_y)
+    p = d['joints'][pos, 0].astype(float).copy()
+    if focal_px:
+        p[:, 2] *= focal_px / HSMR_FOCAL_PX
+    p = p @ Rg.T
+    h = -(skin[:, :, 1].max(1) + p[:, 1])
     h = median_filter(h - np.percentile(h, 5), size=5, mode='nearest')
     lo, hi = LIFT_RAMP_M
     w = np.clip((h - lo) / (hi - lo), 0, 1)
@@ -280,11 +306,14 @@ def main():
     ap.add_argument('--max-frames', type=int)
     ap.add_argument('--tape', help='tape_tissue.json: scale the fat layer by the tape model (legs, trunk)')
     ap.add_argument('--skeleton-view', type=float, default=-45.0,
-                    help='skeleton panel camera, degrees around the vertical from the video camera (negative: '
+                    help='skeleton panel camera, degrees around the vertical from the person\'s front (negative: '
                          "towards the person's right, the skeleton side; shows knee and hip flexion)")
     ap.add_argument('--seq', help='HSMR skel_seq.npz: vertical moves (box, jump) from its camera track')
     ap.add_argument('--prop', choices=['none', 'box', 'chair'], default='none',
                     help='draw a box (drop jump, start on it) or a seat (sit-to-stand), placed from the motion')
+    ap.add_argument('--focal-px', type=float, help='camera focal length in pixels (default: 0.71 x the long side, '
+                    'a typical phone main camera); used for vertical moves only')
+    ap.add_argument('--no-level', action='store_true', help='keep the camera tilt (do not align the floor to the heels)')
     ap.add_argument('--tag', default='', help='short label drawn on the fat panel (e.g. which tape input)')
     a = ap.parse_args()
     os.environ.setdefault('PYOPENGL_PLATFORM', 'egl')
@@ -300,7 +329,15 @@ def main():
     skin = fr['skin']
     n = len(skin) if a.max_frames is None else min(len(skin), a.max_frames)
     skin = skin[:n]
-    lift = heights_from_track(a.seq, fr, skin) if a.seq else np.zeros(n)
+    Rg, tilt = (np.eye(3), 0.0) if a.no_level else gravity_rotation(fr['bone_R'][:n])
+    skin = skin @ Rg.T
+    focal = a.focal_px
+    if a.seq and not focal:
+        c = cv2.VideoCapture(a.video)
+        focal = PHONE_FOCAL_OF_LONG_SIDE * max(c.get(cv2.CAP_PROP_FRAME_WIDTH), c.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        c.release()
+    print(f'camera tilt {tilt:.1f} deg removed, focal {focal} px', flush=True)
+    lift = heights_from_track(a.seq, fr, skin, Rg, focal) if a.seq else np.zeros(n)
     hit = ht.Hit(person['gender'], compression=False)
     meshes, cano = tissue_meshes(hit, person['betas'])
     tape = json.load(open(a.tape)) if a.tape else None
@@ -353,7 +390,7 @@ def main():
             so = hit.hl.smpl.forward(betas=b, body_pose=bp, global_orient=go, transl=tr)
             posed = {'lean': pose_tissue(hit, meshes['lean'], so)}
         R, t = fr['bone_R'][f][vslot], fr['bone_t'][f][vslot]
-        bv = np.einsum('vij,vj->vi', R, bones_rest) + t
+        bv = (np.einsum('vij,vj->vi', R, bones_rest) + t) @ Rg.T
         out = {'bone': (bv, bones_f)}
         out.update(posed)
         out['skin'] = (so.vertices[0].cpu().numpy().astype(float), faces)
@@ -382,7 +419,13 @@ def main():
         P[:3, :3] = R
         P[:3, 3] = centre + R @ [0, 0, dist]
         return P
-    cam_front, cam_side = orbit(0), orbit(a.skeleton_view)
+    # panels follow the person, not the camera: the fat map faces them, the skeleton is 45 deg to their right
+    Gl = skin @ TO_GL.T
+    lat = np.median(Gl[:, part == 1].mean(1) - Gl[:, part == 2].mean(1), 0)   # SMPL 1 = left thigh, 2 = right
+    face = np.cross(lat, [0.0, 1.0, 0.0])
+    facing_deg = float(np.degrees(np.arctan2(face[0], face[2])))
+    cam_front, cam_side = orbit(facing_deg), orbit(facing_deg + a.skeleton_view)
+    print(f'person faces {facing_deg:+.0f} deg from the video camera', flush=True)
     renderer = pyrender.OffscreenRenderer(W, H)
     mats = {k: pyrender.MetallicRoughnessMaterial(baseColorFactor=linear(c), metallicFactor=0.0, roughnessFactor=0.8,
                                                   doubleSided=True)
@@ -500,6 +543,7 @@ def main():
                                               'vertices_per_region': tape_counts, 'warnings': tape['warnings']},
                'prop': None if prop is None else {'kind': a.prop, 'top_m': float(prop[0].bounds[1][1]),
                                                   'frames_shown': int((prop[1] > 0).sum())},
+               'camera_tilt_deg': tilt, 'person_facing_deg_from_camera': facing_deg, 'focal_px': focal,
                'lift_m_max': float(lift.max()), 'lifted_frames': int((lift > 0).sum()),
                'seconds': time.time() - t0}, open(os.path.splitext(a.out)[0] + '_info.json', 'w'), indent=1)
     print(f'done {time.time() - t0:.0f}s -> {a.out}')

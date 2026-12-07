@@ -134,3 +134,20 @@ the first batch showed, and the changes:
   exaggerated (camera-frame z 15 -> 11), and the tilted camera turns travel in depth into apparent height. Not
   corrected; the skeleton panel now says "heights from video: approximate". A fix needs the floor plane (camera
   pitch and true depth), which a single uncalibrated video does not give directly.
+
+**Any video in one command; level floor; person-facing panels (2026-12-07, fourth display version).**
+- `animate/run_video.sh VIDEO OUT_DIR SEX HEIGHT_M MASS_KG [render args]` runs the whole route on any clip (the
+  owner's own training videos): HSMR -> adapter -> body shape -> SKEL frames -> render. Tested from scratch on a
+  view HSMR had not been run on (subject 3, squats1, Cam1, re-encoded to a portrait H.264 MP4 like a phone's).
+- `animate/hsmr_dump.py`: HSMR's demo without its overlay video; dump identical to the demo's (max difference 0 in
+  every field). Saves 4.5 of ~14 minutes for 710 frames; person detection (ViTDet, ~0.7 s per frame) is the rest.
+- Tilted cameras rendered the body and floor tilted (LabValidation cameras 7-16 degrees). Everything is now rotated
+  so the median heel-bone up axis is vertical (`gravity_rotation`).
+- Heights: HSMR places the person with a 5000 px focal length, so depth is ~5x too large (LabValidation's phones:
+  913 px). Rescaling depth to the camera's focal length (default 0.71 x the long side, a typical phone; `--focal-px`)
+  and measuring height along the levelled vertical: box 0.36, 0.50, 0.36 m against mocap 0.37, 0.40, 0.39 m (before:
+  0.51, 0.57, 0.50). Informal, the same three clips that showed the problem; not a test. Subject 2 is still 0.10 m
+  high. Squats and sit-to-stand still stay on the floor (false lift up to 0.16 m, under the 0.15-0.30 ramp's top).
+- The fat panel faces the person and the skeleton panel is 45 degrees to their right, whatever the camera's
+  position (Cam1 sees subject 3 23 degrees off; a side-on phone clip would otherwise show the fat map side-on).
+
