@@ -88,6 +88,9 @@ Forces
 - `twin-tier-a-subject` (blocked on MRI/CT access, D-02).
 - `twin-bone-geometry` (`t-bone-geometry` planned), `twin-anatomy-into-geometry` (`t-anatomy-geometry` planned).
 - `twin-personalised-foot` (`t-personalised-foot` planned), `foot-capture-pilot` (`t-foot-capture-pilot` planned).
+- Airway: nasal template CFD with swelling done; throat by tongue position done for volume only (1.25 mm speech MRI
+  is too coarse for flow). Personal airflow needs a CT/MRI at 0.5-0.8 mm (same access as D-02) and a check against
+  rhinometry. Details: `docs/research-airway-simulation.md`.
 
 ## 5. Simulate: loads and muscles
 
