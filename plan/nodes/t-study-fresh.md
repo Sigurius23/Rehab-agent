@@ -40,3 +40,7 @@ that); (2) the twins underpredict weight gain in a surplus by ~1 kg over 8 weeks
 dominate one-week changes (Hamano). Two fresh studies spent; any model change made because of them makes them
 not fresh for the changed model.
 
+**Round 2 holdouts (2026-12-07, self-approved under the owner's waiver for this loop):** Hall 2015 (carbohydrate vs fat
+cut) and Levine 1999 (overfeeding): both expected results met, including the predicted misses. Log:
+`validation/results/study_sim/ITERATION_LOG.md`.
+

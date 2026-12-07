@@ -1,0 +1,128 @@
+{
+ "study": {
+  "id": "levine1999_overfeeding",
+  "title": "Overfeeding 1000 kcal/day for 8 weeks in non-obese adults",
+  "citation": "Levine JA et al. Science 1999;283:212-214",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/9880251/",
+  "numbers_source": "mean weight gain about 10 lb (4.5 kg) from the Mayo Clinic press summary; no spread used",
+  "design": "parallel",
+  "duration_days": 56,
+  "used_to_build_model": false,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "+1000 kcal/day above weight maintenance for 56 days (abstract)",
+  "sedentary, PAL 1.5; diet 15 % protein, 50 % carbohydrate (not in the abstract)",
+  "12 men and 4 women, age 30 +- 4, BMI 23 +- 2.5 (approximate)",
+  "weight from a press summary (10 lb), not the paper's table"
+ ],
+ "population": {
+  "n": 16,
+  "female_share": 0.25,
+  "age": [
+   30,
+   4
+  ],
+  "height_cm": [
+   175,
+   8
+  ],
+  "bmi": [
+   23,
+   2.5
+  ],
+  "pal": 1.5
+ },
+ "arms": [
+  "overfed"
+ ],
+ "virtual_people_per_arm": 16,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "overfed": {
+   "weight_kg": {
+    "p10": 5.894920853022089,
+    "p50": 6.358975280966407,
+    "p90": 6.884644484216584,
+    "sd_between_people": 0.9074273018775303,
+    "rule_p50": 7.272727272727273
+   },
+   "fat_kg": {
+    "p10": 3.3883971650494282,
+    "p50": 3.6511248204442355,
+    "p90": 3.829747330816201,
+    "sd_between_people": 0.5155176527558332,
+    "rule_p50": 5.454545454545455
+   },
+   "ffm_kg": {
+    "p10": 2.1400017551747523,
+    "p50": 2.697171190428342,
+    "p90": 3.3102743116921745,
+    "sd_between_people": 0.40569284079308987,
+    "rule_p50": 1.8181818181818183
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "overfed",
+   "reported_mean": 4.5,
+   "reported_ci95": null,
+   "predicted_p50": 6.358975280966407,
+   "predicted_p10_p90": [
+    5.894920853022089,
+    6.884644484216584
+   ],
+   "error": 1.8589752809664066,
+   "inside_band": false,
+   "crps_twin": 1.6537661730807418,
+   "crps_baselines": {
+    "no change": 4.5,
+    "7700 kcal/kg rule": 2.772727272727272
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 7.272727272727273
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 1,
+  "inside_band": 0,
+  "mean_crps_twin_kg": 1.6537661730807418,
+  "mean_crps_no change_kg": 4.5,
+  "skill_vs_no change": 0.6324964059820574,
+  "outcomes_twin_beats_no change": 1,
+  "mean_crps_7700 kcal/kg rule_kg": 2.772727272727272,
+  "skill_vs_7700 kcal/kg rule": 0.4035597408561258,
+  "outcomes_twin_beats_7700 kcal/kg rule": 1
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "evidence": "fresh and pre-registered (2026-12-07), self-approved under the owner's waiver: evidence, weaker than owner-approved",
+ "evidence_status": "preregistered",
+ "prereg_check": {
+  "outcomes": [
+   {
+    "index": 0,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   }
+  ],
+  "beats_baselines": {
+   "expected": true,
+   "got": true,
+   "met": true
+  },
+  "expected_result_met": true
+ },
+ "log_hash": "3fedb192afba86936ec9850ba1e274bf09d7fba87ab30d6be76831293a62362a"
+}

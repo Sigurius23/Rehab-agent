@@ -1,0 +1,219 @@
+{
+ "study": {
+  "id": "hall2015_fat_vs_carb",
+  "title": "Cutting 30 % of energy from carbohydrate vs from fat for 6 days, metabolic ward",
+  "citation": "Hall KD et al. Cell Metab 2015;22:427-436",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26278052/",
+  "numbers_source": "body fat loss rates from the abstract (carbohydrate restriction 53 +- 6 g/day, fat restriction 89 +- 6 g/day), x 6 days",
+  "design": "crossover",
+  "duration_days": 6,
+  "used_to_build_model": false,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "baseline diet 50 % carbohydrate, 15 % protein; each arm removes 30 % of energy from one nutrient only, so carbohydrate is 28.6 % vs 71.4 % and protein 21.4 % of the reduced intake",
+  "daily exercise on the ward modelled as PAL 1.6",
+  "population: obesity, BMI 36 +- 4, age 35 +- 7, 10 men and 9 women (approximate)",
+  "fat loss totals = abstract daily rates x 6 days; SE of the difference = sqrt(2) x 36 g; body fat by balance (chamber), not DXA"
+ ],
+ "population": {
+  "n": 19,
+  "female_share": 0.47,
+  "age": [
+   35,
+   7
+  ],
+  "height_cm": [
+   170,
+   9
+  ],
+  "bmi": [
+   36,
+   4
+  ],
+  "pal": 1.6
+ },
+ "arms": [
+  "carbohydrate cut",
+  "fat cut"
+ ],
+ "virtual_people_per_arm": 19,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "carbohydrate cut": {
+   "weight_kg": {
+    "p10": -1.1959934264522414,
+    "p50": -1.146225986325812,
+    "p90": -1.1086748189775921,
+    "sd_between_people": 0.15408599312386953,
+    "rule_p50": -0.6921757178780588
+   },
+   "fat_kg": {
+    "p10": -0.4167025271220246,
+    "p50": -0.38322065790335347,
+    "p90": -0.3550621467449043,
+    "sd_between_people": 0.10335841487250026,
+    "rule_p50": -0.519131788408544
+   },
+   "ffm_kg": {
+    "p10": -0.7805270583373831,
+    "p50": -0.7631526798048535,
+    "p90": -0.7484911187133467,
+    "sd_between_people": 0.0575397761796322,
+    "rule_p50": -0.1730439294695147
+   }
+  },
+  "fat cut": {
+   "weight_kg": {
+    "p10": -0.623944337462144,
+    "p50": -0.5738002118793925,
+    "p90": -0.5268205141903806,
+    "sd_between_people": 0.17453362230915748,
+    "rule_p50": -0.6921757178780588
+   },
+   "fat_kg": {
+    "p10": -0.4992464447391649,
+    "p50": -0.4622779157697313,
+    "p90": -0.43778785618714433,
+    "sd_between_people": 0.1037158334679166,
+    "rule_p50": -0.519131788408544
+   },
+   "ffm_kg": {
+    "p10": -0.1319372895466295,
+    "p50": -0.10494362835595551,
+    "p90": -0.08876740648270733,
+    "sd_between_people": 0.0803304438648214,
+    "rule_p50": -0.1730439294695147
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "fat_kg",
+   "what": "carbohydrate cut",
+   "reported_mean": -0.318,
+   "reported_ci95": [
+    -0.38856,
+    -0.24744
+   ],
+   "predicted_p50": -0.38322065790335347,
+   "predicted_p10_p90": [
+    -0.4167025271220246,
+    -0.3550621467449043
+   ],
+   "error": -0.06522065790335346,
+   "inside_band": false,
+   "crps_twin": 0.054965006227245684,
+   "crps_baselines": {
+    "no change": 0.318,
+    "7700 kcal/kg rule": 0.19291175787365097
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -0.519131788408544
+   },
+   "note": null
+  },
+  {
+   "measure": "fat_kg",
+   "what": "fat cut",
+   "reported_mean": -0.534,
+   "reported_ci95": [
+    -0.60456,
+    -0.46344
+   ],
+   "predicted_p50": -0.4622779157697313,
+   "predicted_p10_p90": [
+    -0.4992464447391649,
+    -0.43778785618714433
+   ],
+   "error": 0.07172208423026871,
+   "inside_band": false,
+   "crps_twin": 0.05565525948800023,
+   "crps_baselines": {
+    "no change": 0.534,
+    "7700 kcal/kg rule": 0.008691646028978865
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -0.519131788408544
+   },
+   "note": null
+  },
+  {
+   "measure": "fat_kg",
+   "what": "fat cut minus carbohydrate cut",
+   "reported_mean": -0.216,
+   "reported_ci95": [
+    -0.31596,
+    -0.11604
+   ],
+   "predicted_p50": -0.07543498534249787,
+   "predicted_p10_p90": [
+    -0.11729356641578986,
+    -0.047791268211827255
+   ],
+   "error": 0.14056501465750212,
+   "inside_band": false,
+   "crps_twin": 0.12226694532688408,
+   "crps_baselines": {
+    "no change": 0.216,
+    "7700 kcal/kg rule": 0.21600000000000003
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 0.0
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 3,
+  "inside_band": 0,
+  "mean_crps_twin_kg": 0.07762907034737666,
+  "mean_crps_no change_kg": 0.35600000000000004,
+  "skill_vs_no change": 0.7819408136309645,
+  "outcomes_twin_beats_no change": 3,
+  "mean_crps_7700 kcal/kg rule_kg": 0.13920113463420994,
+  "skill_vs_7700 kcal/kg rule": 0.4423244426033679,
+  "outcomes_twin_beats_7700 kcal/kg rule": 2
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "evidence": "fresh and pre-registered (2026-12-07), self-approved under the owner's waiver: evidence, weaker than owner-approved",
+ "evidence_status": "preregistered",
+ "prereg_check": {
+  "outcomes": [
+   {
+    "index": 0,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   },
+   {
+    "index": 1,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   },
+   {
+    "index": 2,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   }
+  ],
+  "beats_baselines": {
+   "expected": true,
+   "got": true,
+   "met": true
+  },
+  "expected_result_met": true
+ },
+ "log_hash": "eed8a0ac07e9f995614bc585ca6248f2013cc2ed27dabcff3ca8d6c2c0773bed"
+}

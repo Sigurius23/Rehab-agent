@@ -1,0 +1,164 @@
+{
+ "study": {
+  "id": "bouchard1990",
+  "title": "Overfeeding 1000 kcal/day for 84 days in 12 pairs of young male twins",
+  "citation": "Bouchard C et al. N Engl J Med 1990;322:1477-1482",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/2336074/",
+  "numbers_source": "Table 1 and text of the paper (PDF read 2026-12-07): weight 60.3 +- 8.0 -> 68.4 +- 8.2 kg (+8.1, SD 2.4), fat 6.9 -> 12.3 kg, fat-free 53.4 -> 56.1 kg, percent fat 11.3 +- 5.0",
+  "design": "parallel",
+  "duration_days": 84,
+  "used_to_build_model": true,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "+1000 kcal/day on 6 days a week (84 of 100 days) = +857 kcal/day on average over 84 days",
+  "sedentary unit stay, PAL 1.3; diet 50 % carbohydrate, 35 % fat, 15 % protein (paper)",
+  "height 176 +- 6 cm assumed (not in the extracted text)"
+ ],
+ "population": {
+  "n": 24,
+  "female_share": 0.0,
+  "age": [
+   21,
+   2
+  ],
+  "height_cm": [
+   176,
+   6
+  ],
+  "pal": 1.3,
+  "fat_pct": [
+   11.3,
+   5.0
+  ],
+  "weight_kg": [
+   60.3,
+   8.0
+  ]
+ },
+ "arms": [
+  "overfed"
+ ],
+ "virtual_people_per_arm": 24,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "overfed": {
+   "weight_kg": {
+    "p10": 7.233864651055656,
+    "p50": 7.671269840017031,
+    "p90": 8.385442434968624,
+    "sd_between_people": 1.1353599691510425,
+    "rule_p50": 9.34909090909091
+   },
+   "fat_kg": {
+    "p10": 4.324868221076398,
+    "p50": 4.504270472057841,
+    "p90": 4.738226900507724,
+    "sd_between_people": 0.6626872829210166,
+    "rule_p50": 7.011818181818182
+   },
+   "ffm_kg": {
+    "p10": 2.695611906720136,
+    "p50": 3.145296769436111,
+    "p90": 4.021290480294659,
+    "sd_between_people": 0.48901171126123577,
+    "rule_p50": 2.3372727272727274
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "overfed",
+   "reported_mean": 8.1,
+   "reported_ci95": [
+    7.139800020828994,
+    9.060199979171006
+   ],
+   "predicted_p50": 7.671269840017031,
+   "predicted_p10_p90": [
+    7.233864651055656,
+    8.385442434968624
+   ],
+   "error": -0.42873015998296893,
+   "inside_band": true,
+   "crps_twin": 0.25465404271000525,
+   "crps_baselines": {
+    "no change": 8.1,
+    "7700 kcal/kg rule": 1.24909090909091
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 9.34909090909091
+   },
+   "note": null
+  },
+  {
+   "measure": "fat_kg",
+   "what": "overfed",
+   "reported_mean": 5.4,
+   "reported_ci95": null,
+   "predicted_p50": 4.504270472057841,
+   "predicted_p10_p90": [
+    4.324868221076398,
+    4.738226900507724
+   ],
+   "error": -0.8957295279421595,
+   "inside_band": false,
+   "crps_twin": 0.7807831953109248,
+   "crps_baselines": {
+    "no change": 5.4,
+    "7700 kcal/kg rule": 1.6118181818181814
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 7.011818181818182
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "overfed",
+   "reported_mean": 2.7,
+   "reported_ci95": null,
+   "predicted_p50": 3.145296769436111,
+   "predicted_p10_p90": [
+    2.695611906720136,
+    4.021290480294659
+   ],
+   "error": 0.44529676943611074,
+   "inside_band": true,
+   "crps_twin": 0.27393142176222907,
+   "crps_baselines": {
+    "no change": 2.7,
+    "7700 kcal/kg rule": 0.36272727272727256
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 2.3372727272727274
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 3,
+  "inside_band": 2,
+  "mean_crps_twin_kg": 0.4364562199277197,
+  "mean_crps_no change_kg": 5.3999999999999995,
+  "skill_vs_no change": 0.9191747740874593,
+  "outcomes_twin_beats_no change": 3,
+  "mean_crps_7700 kcal/kg rule_kg": 1.0745454545454545,
+  "skill_vs_7700 kcal/kg rule": 0.5938224687643894,
+  "outcomes_twin_beats_7700 kcal/kg rule": 3
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "evidence_status": "built",
+ "log_hash": "b8e0b6abef33983670df532c25083f6d8ca8eb00b8465d19656e9f2a503e007f"
+}

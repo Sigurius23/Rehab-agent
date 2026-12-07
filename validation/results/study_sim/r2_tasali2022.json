@@ -1,0 +1,190 @@
+{
+ "study": {
+  "id": "tasali2022",
+  "title": "Sleep extension in short sleepers with overweight, eating freely (2 weeks)",
+  "citation": "Tasali E et al. JAMA Intern Med 2022;182:365-374",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8822469",
+  "numbers_source": "weight change per group and difference with 95 % CI from a news summary (Healio) of the paper",
+  "design": "parallel",
+  "duration_days": 14,
+  "used_to_build_model": true,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "sleep 6.2 h habitual vs 7.4 h extended: the measured between-group difference was +1.2 h (95 % CI 1.0-1.4, actigraphy; abstract)",
+  "eating freely = maintenance plus the simulator's sleep -> intake effect",
+  "age 30 +- 6, BMI 28 +- 1.4"
+ ],
+ "population": {
+  "n": 80,
+  "female_share": 0.5,
+  "age": [
+   30,
+   6
+  ],
+  "height_cm": [
+   170,
+   9
+  ],
+  "bmi": [
+   28,
+   1.4
+  ],
+  "pal": 1.5
+ },
+ "arms": [
+  "sleep extension",
+  "habitual sleep"
+ ],
+ "virtual_people_per_arm": 40,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "sleep extension": {
+   "weight_kg": {
+    "p10": -0.09125931702000101,
+    "p50": -0.029772840722026305,
+    "p90": 0.028465647868365487,
+    "sd_between_people": 0.25971634953697115,
+    "rule_p50": 2.465190328815662e-33
+   },
+   "fat_kg": {
+    "p10": -0.048609536436657955,
+    "p50": -0.010170198067241,
+    "p90": 0.02518423255149247,
+    "sd_between_people": 0.1625579275832541,
+    "rule_p50": 0.0
+   },
+   "ffm_kg": {
+    "p10": -0.04720845630103509,
+    "p50": -0.020185672731290617,
+    "p90": -0.0010307521759907463,
+    "sd_between_people": 0.09805686808145035,
+    "rule_p50": 6.162975822039155e-34
+   }
+  },
+  "habitual sleep": {
+   "weight_kg": {
+    "p10": 0.17439072531307595,
+    "p50": 0.2354764679415517,
+    "p90": 0.29315408848321983,
+    "sd_between_people": 0.2704757106187641,
+    "rule_p50": -2.0670334131202916e-17
+   },
+   "fat_kg": {
+    "p10": 0.12153626287330896,
+    "p50": 0.16212155046289578,
+    "p90": 0.20137332449680298,
+    "sd_between_people": 0.16947907694131126,
+    "rule_p50": -1.5502750598402186e-17
+   },
+   "ffm_kg": {
+    "p10": 0.05159105872801194,
+    "p50": 0.06983522863565561,
+    "p90": 0.09623152375625628,
+    "sd_between_people": 0.10303609767007575,
+    "rule_p50": -5.167583532800729e-18
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "sleep extension",
+   "reported_mean": -0.48,
+   "reported_ci95": [
+    -0.85,
+    -0.11
+   ],
+   "predicted_p50": -0.029772840722026305,
+   "predicted_p10_p90": [
+    -0.09125931702000101,
+    0.028465647868365487
+   ],
+   "error": 0.4502271592779737,
+   "inside_band": false,
+   "crps_twin": 0.422325409227737,
+   "crps_baselines": {
+    "no change": 0.48,
+    "7700 kcal/kg rule": 0.4799999999999999
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 2.465190328815662e-33
+   },
+   "note": null
+  },
+  {
+   "measure": "weight_kg",
+   "what": "habitual sleep",
+   "reported_mean": 0.39,
+   "reported_ci95": [
+    0.02,
+    0.76
+   ],
+   "predicted_p50": 0.2354764679415517,
+   "predicted_p10_p90": [
+    0.17439072531307595,
+    0.29315408848321983
+   ],
+   "error": -0.15452353205844832,
+   "inside_band": false,
+   "crps_twin": 0.12648326776209243,
+   "crps_baselines": {
+    "no change": 0.39,
+    "7700 kcal/kg rule": 0.38999999999999996
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -2.0670334131202916e-17
+   },
+   "note": null
+  },
+  {
+   "measure": "weight_kg",
+   "what": "sleep extension minus habitual sleep",
+   "reported_mean": -0.87,
+   "reported_ci95": [
+    -1.39,
+    -0.35
+   ],
+   "predicted_p50": -0.26846140847057365,
+   "predicted_p10_p90": [
+    -0.34086444113182846,
+    -0.19899149254216106
+   ],
+   "error": 0.6015385915294263,
+   "inside_band": false,
+   "crps_twin": 0.5682250931039508,
+   "crps_baselines": {
+    "no change": 0.87,
+    "7700 kcal/kg rule": 0.8699999999999999
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 5.167583532800724e-18
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 3,
+  "inside_band": 0,
+  "mean_crps_twin_kg": 0.37234459003126,
+  "mean_crps_no change_kg": 0.58,
+  "skill_vs_no change": 0.35802656891162055,
+  "outcomes_twin_beats_no change": 3,
+  "mean_crps_7700 kcal/kg rule_kg": 0.58,
+  "skill_vs_7700 kcal/kg rule": 0.35802656891162055,
+  "outcomes_twin_beats_7700 kcal/kg rule": 3
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "evidence_status": "built",
+ "log_hash": "1125d5c5bbc87a0d291a8467c90aaa83f38b7f92eaca4aa278ac34fc1cc2c810"
+}

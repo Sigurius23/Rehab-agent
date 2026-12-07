@@ -1,0 +1,284 @@
+{
+ "study": {
+  "id": "bray2012_protein",
+  "title": "Eight weeks of overeating with 5, 15 or 25 % of energy from protein, inpatient",
+  "citation": "Bray GA et al. JAMA 2012;307:47-55",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22215165/",
+  "numbers_source": "weight change mean and 95 % CI from the abstract; lean body mass changes from summaries (no CI found); overfeeding level 40 % (954 kcal/day) from the paper",
+  "design": "parallel",
+  "duration_days": 56,
+  "used_to_build_model": true,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "overfed at 140 % of each twin's maintenance (the study: 40 % above weight-stabilisation energy, about 954 kcal/day; verified in the paper's text)",
+  "sex share 40 % women, age 25 +- 5, BMI 25 +- 3, height 172 +- 9 cm (abstract gives ranges only: 18-35 years, BMI 19-30)",
+  "inpatient activity PAL 1.4; no training; fibre 20 g/day",
+  "about 8 people per arm; DXA lean body mass compared with the model's fat-free mass"
+ ],
+ "population": {
+  "n": 25,
+  "female_share": 0.4,
+  "age": [
+   25,
+   5
+  ],
+  "height_cm": [
+   172,
+   9
+  ],
+  "bmi": [
+   25,
+   3
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  "5 % protein",
+  "15 % protein",
+  "25 % protein"
+ ],
+ "virtual_people_per_arm": 8,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "5 % protein": {
+   "weight_kg": {
+    "p10": 3.7947865545094777,
+    "p50": 4.121293312359726,
+    "p90": 4.504997341193126,
+    "sd_between_people": 0.7128154514122038,
+    "rule_p50": 6.646745616399252
+   },
+   "fat_kg": {
+    "p10": 3.741290990019707,
+    "p50": 4.012793630104444,
+    "p90": 4.482180356382777,
+    "sd_between_people": 0.7159888555072668,
+    "rule_p50": 4.98505921229944
+   },
+   "ffm_kg": {
+    "p10": -0.2587943576406389,
+    "p50": 0.08957174308451199,
+    "p90": 0.39577977914296886,
+    "sd_between_people": 0.09711013264787895,
+    "rule_p50": 1.661686404099813
+   }
+  },
+  "15 % protein": {
+   "weight_kg": {
+    "p10": 5.233290771989909,
+    "p50": 5.94399840107279,
+    "p90": 6.347262042653253,
+    "sd_between_people": 0.9722950526002279,
+    "rule_p50": 6.682736255112175
+   },
+   "fat_kg": {
+    "p10": 3.034819782289307,
+    "p50": 3.4280322729263775,
+    "p90": 3.8073446632731267,
+    "sd_between_people": 0.58654396977617,
+    "rule_p50": 5.012052191334131
+   },
+   "ffm_kg": {
+    "p10": 2.0999862982268884,
+    "p50": 2.4203452309295224,
+    "p90": 2.834418919164213,
+    "sd_between_people": 0.44426735526247185,
+    "rule_p50": 1.6706840637780438
+   }
+  },
+  "25 % protein": {
+   "weight_kg": {
+    "p10": 5.461866703327255,
+    "p50": 5.940422151734866,
+    "p90": 6.631699370697502,
+    "sd_between_people": 1.0575851395663913,
+    "rule_p50": 6.579021809758876
+   },
+   "fat_kg": {
+    "p10": 2.943014295173041,
+    "p50": 3.3268341144313265,
+    "p90": 3.627305348174221,
+    "sd_between_people": 0.5928283914757219,
+    "rule_p50": 4.934266357319157
+   },
+   "ffm_kg": {
+    "p10": 2.2637567655161845,
+    "p50": 2.5903484678730795,
+    "p90": 3.0456273193684438,
+    "sd_between_people": 0.46545566625100865,
+    "rule_p50": 1.644755452439719
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "5 % protein",
+   "reported_mean": 3.16,
+   "reported_ci95": [
+    1.88,
+    4.44
+   ],
+   "predicted_p50": 4.121293312359726,
+   "predicted_p10_p90": [
+    3.7947865545094777,
+    4.504997341193126
+   ],
+   "error": 0.961293312359726,
+   "inside_band": false,
+   "crps_twin": 0.8060330026364706,
+   "crps_baselines": {
+    "no change": 3.16,
+    "7700 kcal/kg rule": 3.3404521827111813
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 6.646745616399252
+   },
+   "note": null
+  },
+  {
+   "measure": "weight_kg",
+   "what": "15 % protein",
+   "reported_mean": 6.05,
+   "reported_ci95": [
+    4.84,
+    7.26
+   ],
+   "predicted_p50": 5.94399840107279,
+   "predicted_p10_p90": [
+    5.233290771989909,
+    6.347262042653253
+   ],
+   "error": -0.10600159892721006,
+   "inside_band": true,
+   "crps_twin": 0.128322036957856,
+   "crps_baselines": {
+    "no change": 6.05,
+    "7700 kcal/kg rule": 0.4357817570918705
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 6.682736255112175
+   },
+   "note": null
+  },
+  {
+   "measure": "weight_kg",
+   "what": "25 % protein",
+   "reported_mean": 6.51,
+   "reported_ci95": [
+    5.23,
+    7.79
+   ],
+   "predicted_p50": 5.940422151734866,
+   "predicted_p10_p90": [
+    5.461866703327255,
+    6.631699370697502
+   ],
+   "error": -0.5695778482651335,
+   "inside_band": true,
+   "crps_twin": 0.3561879661595338,
+   "crps_baselines": {
+    "no change": 6.51,
+    "7700 kcal/kg rule": 0.06863654629355762
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 6.579021809758876
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "5 % protein",
+   "reported_mean": -0.7,
+   "reported_ci95": null,
+   "predicted_p50": 0.08957174308451199,
+   "predicted_p10_p90": [
+    -0.2587943576406389,
+    0.39577977914296886
+   ],
+   "error": 0.789571743084512,
+   "inside_band": false,
+   "crps_twin": 0.6648098557655218,
+   "crps_baselines": {
+    "no change": 0.7,
+    "7700 kcal/kg rule": 2.3251130456777953
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 1.661686404099813
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "15 % protein",
+   "reported_mean": 2.87,
+   "reported_ci95": null,
+   "predicted_p50": 2.4203452309295224,
+   "predicted_p10_p90": [
+    2.0999862982268884,
+    2.834418919164213
+   ],
+   "error": -0.44965476907047774,
+   "inside_band": false,
+   "crps_twin": 0.2821971577833839,
+   "crps_baselines": {
+    "no change": 2.87,
+    "7700 kcal/kg rule": 1.1596810833570133
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 1.6706840637780438
+   },
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "25 % protein",
+   "reported_mean": 3.18,
+   "reported_ci95": null,
+   "predicted_p50": 2.5903484678730795,
+   "predicted_p10_p90": [
+    2.2637567655161845,
+    3.0456273193684438
+   ],
+   "error": -0.5896515321269207,
+   "inside_band": false,
+   "crps_twin": 0.3538231975370943,
+   "crps_baselines": {
+    "no change": 3.18,
+    "7700 kcal/kg rule": 1.485266432883891
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 1.644755452439719
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 6,
+  "inside_band": 2,
+  "mean_crps_twin_kg": 0.4318955361399767,
+  "mean_crps_no change_kg": 3.7450000000000006,
+  "skill_vs_no change": 0.8846740891482039,
+  "outcomes_twin_beats_no change": 6,
+  "mean_crps_7700 kcal/kg rule_kg": 1.4691551746692182,
+  "skill_vs_7700 kcal/kg rule": 0.7060245618797767,
+  "outcomes_twin_beats_7700 kcal/kg rule": 5
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "evidence_status": "built",
+ "log_hash": "459f8510826dfb6fc784451b04dc7b28e1cc570ded0c14f603674151503c0df8"
+}
