@@ -3,7 +3,7 @@
  "spec_sha256": "1d14fb9391ea248f8986c9578e5dd681a0532ad408fd8a6fd0a1a61dda878e4d",
  "date": "2026-12-07",
  "drafted_by": "Claude",
- "approved_by": "",
+ "approved_by": "owner, in chat on 2026-12-07 (\"Approve both\")",
  "expected": {
   "outcomes": [
    {
@@ -14,5 +14,5 @@
   "beats_baselines": true
  },
  "rationale": "The model's ultra-processed effect is 150-510 kcal/day at full share and it has no water or glycogen term, so a one-week difference of 1.1 kg should lie above the twins' band (expected: outside). Both baselines predict no difference (CRPS = 1.1 kg), so the twin, predicting a positive difference, should beat both.",
- "note": "DRAFT: approved_by is empty, so study_sim refuses to run this study. The owner approves by filling approved_by, and the file must then be committed unchanged."
+ "note": "Approved by the owner before any run; committed unchanged before running."
 }
