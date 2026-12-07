@@ -60,9 +60,10 @@ EFFECTS = {
     "fibre_kcal_per_g": dict(range=(1.8, 3.6, 5.4), grade="one controlled-feeding trial",
                              source="Corbin 2023 Nat Commun: +116 kcal/day stool energy, high- vs low-fibre diet",
                              note="scaled linearly per g of fibre above 15 g/day (assumption)"),
-    "sleep_intake_kcal_per_h": dict(range=(100.0, 130.0, 165.0), grade="RCT + meta-analysis", mode="free",
-                                    source="Tasali 2022 JAMA IM (-162 kcal/day per extra hour); partial sleep "
-                                           "deprivation meta-analysis +385 kcal/day",
+    "sleep_intake_kcal_per_h": dict(range=(120.0, 190.0, 250.0), grade="RCT + meta-analysis", mode="free",
+                                    source="Tasali 2022 JAMA IM: -270 kcal/day for +1.2 h measured sleep (~225 per h; "
+                                           "-162 per h by association); partial sleep deprivation meta-analysis +385 "
+                                           "kcal/day. Round 2 (2026-12-07): mid raised from 130 to these sources",
                                     note="per hour below 7 h"),
     "upf_intake_kcal": dict(range=(150.0, 350.0, 510.0), grade="inpatient RCT + replications", mode="free",
                             source="Hall 2019 Cell Metab (+508 kcal/day); eating-rate trial 2025 (369); UPDATE 327",
@@ -79,6 +80,11 @@ EFFECTS = {
                                              "2007) lean tissue is lost; plateau ~1.6 g/kg (Morton 2018)",
                                       note="in a surplus the Forbes lean share scales with protein: unchanged at >= 1.6 g/kg, "
                                            "cut by this much at 0.66 g/kg, negative below (added 2026-12-07 after Bray 2012)"),
+    "surplus_lean_fraction": dict(range=(0.30, 0.40, 0.50), grade="calibrated on development studies",
+                                  source="overfeeding with adequate protein: Bouchard 1990 (lean 33 % of +8.1 kg) and Bray "
+                                         "2012 (47-49 % at 15-25 % protein); round 2, 2026-12-07",
+                                  note="lean share of weight gained in a surplus (replaces Forbes for gains: Forbes gave "
+                                       "~60 % in lean men, twice Bouchard's); scaled by the protein term"),
     "protein_spares_lean_deficit": dict(range=(0.1, 0.25, 0.4), grade="meta-regression",
                                         source="Krieger 2006 Am J Clin Nutr: higher protein during energy restriction "
                                                "retained more fat-free mass",
@@ -240,9 +246,10 @@ def simulate(plan: dict, rng=None, effects: dict | None = None) -> dict:
             weekly_sets[g].append(d["sets"][g])
         stim = float(np.mean([min(1.0, sum(weekly_sets[g][-7:]) / 10.0) for g in MUSCLE_GROUPS]))  # ~10 sets/wk saturates
         fat_share = 1 - p
-        if bal >= 0:                       # surplus: protein below the plateau moves the gain from lean to fat
+        if bal >= 0:                       # surplus: a lean share of the weight gained, cut when protein is low
             gp = min(1.0, max(-0.6, (prot - PROTEIN_EAR) / (PROTEIN_HI - PROTEIN_EAR)))
-            fat_share = 1 - p * (1 - e["protein_partition_surplus"] * (1 - gp))
+            fl = e["surplus_lean_fraction"] * (1 - e["protein_partition_surplus"] * (1 - gp))   # lean mass fraction
+            fat_share = 1 - fl * RHO_L / (fl * RHO_L + (1 - fl) * RHO_F)                  # as an energy fraction
         else:
             fat_share *= max(0.0, 1 - e["sleep_fat_share_per_h"] * short)
             fat_share = 1 - (1 - fat_share) * (1 - e["training_spares_lean"] * stim)   # training spares lean tissue

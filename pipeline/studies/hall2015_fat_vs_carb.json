@@ -1,0 +1,79 @@
+{
+ "id": "hall2015_fat_vs_carb",
+ "role": "holdout",
+ "title": "Cutting 30 % of energy from carbohydrate vs from fat for 6 days, metabolic ward",
+ "citation": "Hall KD et al. Cell Metab 2015;22:427-436",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/26278052/",
+ "numbers_source": "body fat loss rates from the abstract (carbohydrate restriction 53 +- 6 g/day, fat restriction 89 +- 6 g/day), x 6 days",
+ "used_to_build_model": false,
+ "design": "crossover",
+ "duration_days": 6,
+ "population": {
+  "n": 19,
+  "female_share": 0.47,
+  "age": [
+   35,
+   7
+  ],
+  "height_cm": [
+   170,
+   9
+  ],
+  "bmi": [
+   36,
+   4
+  ],
+  "pal": 1.6
+ },
+ "arms": [
+  {
+   "name": "carbohydrate cut",
+   "mode": "fixed",
+   "intake": {
+    "fraction_of_maintenance": 0.7
+   },
+   "carb_pct_energy": 28.6,
+   "protein_pct_energy": 21.4,
+   "fibre_g": 20
+  },
+  {
+   "name": "fat cut",
+   "mode": "fixed",
+   "intake": {
+    "fraction_of_maintenance": 0.7
+   },
+   "carb_pct_energy": 71.4,
+   "protein_pct_energy": 21.4,
+   "fibre_g": 20
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "fat_kg",
+   "arm": "carbohydrate cut",
+   "mean": -0.318,
+   "se": 0.036
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "fat cut",
+   "mean": -0.534,
+   "se": 0.036
+  },
+  {
+   "measure": "fat_kg",
+   "difference": [
+    "fat cut",
+    "carbohydrate cut"
+   ],
+   "mean": -0.216,
+   "se": 0.051
+  }
+ ],
+ "assumptions": [
+  "baseline diet 50 % carbohydrate, 15 % protein; each arm removes 30 % of energy from one nutrient only, so carbohydrate is 28.6 % vs 71.4 % and protein 21.4 % of the reduced intake",
+  "daily exercise on the ward modelled as PAL 1.6",
+  "population: obesity, BMI 36 +- 4, age 35 +- 7, 10 men and 9 women (approximate)",
+  "fat loss totals = abstract daily rates x 6 days; SE of the difference = sqrt(2) x 36 g; body fat by balance (chamber), not DXA"
+ ]
+}

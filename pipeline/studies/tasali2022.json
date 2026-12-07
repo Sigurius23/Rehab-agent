@@ -81,7 +81,7 @@
   }
  ],
  "assumptions": [
-  "habitual sleep 6.2 h, extended to 7.4 h (about +1.2 h; from memory of the paper, check)",
+  "sleep 6.2 h habitual vs 7.4 h extended: the measured between-group difference was +1.2 h (95 % CI 1.0-1.4, actigraphy; abstract)",
   "eating freely = maintenance plus the simulator's sleep -> intake effect",
   "age 30 +- 6, BMI 28 +- 1.4"
  ]

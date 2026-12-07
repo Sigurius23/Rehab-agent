@@ -1,0 +1,25 @@
+{
+ "study_id": "hall2015_fat_vs_carb",
+ "spec_sha256": "b09504120c157f50ebb5aa5bcc80260e97ab73376699d2f175518fc48eb7ecf6",
+ "date": "2026-12-07",
+ "drafted_by": "Claude",
+ "approved_by": "self (owner waived approval in chat on 2026-12-07: 'I would like you to do this fully autonomously without my approval'); written and committed by Claude before the run",
+ "expected": {
+  "outcomes": [
+   {
+    "index": 0,
+    "inside_band": false
+   },
+   {
+    "index": 1,
+    "inside_band": false
+   },
+   {
+    "index": 2,
+    "inside_band": false
+   }
+  ],
+  "beats_baselines": true
+ },
+ "rationale": "The model has no nutrient-specific fat oxidation; only glycogen separates the arms (carbohydrate cut empties glycogen, which pays part of the deficit, so less fat is lost). Expected direction right but difference too small (about -0.1 vs -0.22 kg) and narrow bands: all three outside. The 7,700 rule gives the same fat loss in both arms and no difference, so the twin should beat both baselines."
+}

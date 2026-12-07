@@ -1,0 +1,17 @@
+{
+ "study_id": "levine1999_overfeeding",
+ "spec_sha256": "01ea9e06353da90745e5666be11947cd8e0c113fc4b7f40032af42ebcfbae952",
+ "date": "2026-12-07",
+ "drafted_by": "Claude",
+ "approved_by": "self (owner waived approval in chat on 2026-12-07: 'I would like you to do this fully autonomously without my approval'); written and committed by Claude before the run",
+ "expected": {
+  "outcomes": [
+   {
+    "index": 0,
+    "inside_band": false
+   }
+  ],
+  "beats_baselines": true
+ },
+ "rationale": "With the round-2 surplus lean fraction (40 %) and Hall's expenditure response, the twins should gain about 6 kg; the study's 4.5 kg mean reflects a rise in non-exercise activity the model lacks. Expected: outside the band (too high); still closer than the 7,700 rule (~7.3 kg) and no change, so the twin beats both."
+}

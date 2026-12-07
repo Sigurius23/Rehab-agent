@@ -1,0 +1,53 @@
+{
+ "id": "levine1999_overfeeding",
+ "role": "holdout",
+ "title": "Overfeeding 1000 kcal/day for 8 weeks in non-obese adults",
+ "citation": "Levine JA et al. Science 1999;283:212-214",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/9880251/",
+ "numbers_source": "mean weight gain about 10 lb (4.5 kg) from the Mayo Clinic press summary; no spread used",
+ "used_to_build_model": false,
+ "design": "parallel",
+ "duration_days": 56,
+ "population": {
+  "n": 16,
+  "female_share": 0.25,
+  "age": [
+   30,
+   4
+  ],
+  "height_cm": [
+   175,
+   8
+  ],
+  "bmi": [
+   23,
+   2.5
+  ],
+  "pal": 1.5
+ },
+ "arms": [
+  {
+   "name": "overfed",
+   "mode": "fixed",
+   "intake": {
+    "delta_kcal": 1000
+   },
+   "protein_pct_energy": 15,
+   "carb_pct_energy": 50,
+   "fibre_g": 20
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "weight_kg",
+   "arm": "overfed",
+   "mean": 4.5
+  }
+ ],
+ "assumptions": [
+  "+1000 kcal/day above weight maintenance for 56 days (abstract)",
+  "sedentary, PAL 1.5; diet 15 % protein, 50 % carbohydrate (not in the abstract)",
+  "12 men and 4 women, age 30 +- 4, BMI 23 +- 2.5 (approximate)",
+  "weight from a press summary (10 lb), not the paper's table"
+ ]
+}

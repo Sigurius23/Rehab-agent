@@ -20,7 +20,8 @@ outside the 10-90 % band is reported but is not the score.
 
 Evidence rule, enforced: a study used to build the model, or seen in an exploratory run, is never evidence. A fresh
 study runs only with a committed, approved pre-registration (studies/prereg/<id>.json: spec_sha256, expected
-results, approved_by) whose spec hash matches; otherwise `run` refuses, unless --exploratory, which spends the study.
+results, approved_by) whose spec hash matches (since 2026-12-07 the owner waived approval for this loop: approved_by
+"self (...)" is accepted and labelled as weaker evidence); otherwise `run` refuses, unless --exploratory, which spends the study.
 Every run is appended to a hash-chained log (validation/results/study_sim/runs.jsonl). `suite` plants known defects
 in the model (reversed protein effect, no sleep effects, biased maintenance, inverted partition, reversed
 ultra-processed effect) and reports whether the scoring notices each one.
@@ -98,7 +99,8 @@ def arm_plan(arm: dict, person: dict, days: int) -> dict:
         kcal = float(it.get("fraction_of_maintenance", 1.0)) * (maint + (train_kcal if it.get("include_training") else 0.0))
     protein_g = (float(arm["protein_pct_energy"]) / 100 * kcal / 4.0 if "protein_pct_energy" in arm
                  else float(arm.get("protein_g_per_kg", 1.0)) * person["weight_kg"])
-    food = dict(name=arm["name"], kcal=kcal, protein_g=protein_g,
+    carb = {"carb_g": float(arm["carb_pct_energy"]) / 100 * kcal / 4.0} if "carb_pct_energy" in arm else {}
+    food = dict(name=arm["name"], kcal=kcal, protein_g=protein_g, **carb,
                 fibre_g=float(arm.get("fibre_g", 20.0)), upf=False)
     foods = [food]
     upf = float(arm.get("upf_share", 0.0))
@@ -300,8 +302,11 @@ def evidence_status(spec: dict, spec_path=None, log=()) -> dict:
             if not (_git_clean(pre) and _git_clean(spec_path)):
                 problems.append("pre-registration or spec not committed unchanged")
             if not problems:
-                return {"status": "preregistered", "evidence": True, "prereg": pr,
-                        "label": f'fresh and pre-registered ({pr.get("date")}, approved by {pr["approved_by"]}): evidence'}
+                self_ = str(pr["approved_by"]).startswith("self")
+                return {"status": "preregistered", "evidence": True, "prereg": pr, "self_approved": self_,
+                        "label": (f'fresh and pre-registered ({pr.get("date")}), self-approved under the owner\'s '
+                                  f'waiver: evidence, weaker than owner-approved' if self_ else
+                                  f'fresh and pre-registered ({pr.get("date")}, approved by {pr["approved_by"]}): evidence')}
             return {"status": "fresh", "evidence": False, "problems": problems,
                     "label": "fresh, pre-registration invalid: " + "; ".join(problems)}
     return {"status": "fresh", "evidence": False, "label": "fresh but not pre-registered"}
@@ -399,6 +404,7 @@ TERMS = {          # term -> patches that switch it off (EFFECTS ranges or modul
     "ultra-processed -> intake (free eating)": [("EFFECTS", "upf_intake_kcal", (0.0, 0.0, 0.0))],
     "sleep -> fat share of a loss": [("EFFECTS", "sleep_fat_share_per_h", (0.0, 0.0, 0.0))],
     "protein -> lean share of a surplus": [("EFFECTS", "protein_partition_surplus", (0.0, 0.0, 0.0))],
+    "lean fraction of a surplus": [("EFFECTS", "surplus_lean_fraction", (0.0, 0.0, 0.0))],
     "protein spares lean in a deficit": [("EFFECTS", "protein_spares_lean_deficit", (0.0, 0.0, 0.0))],
     "training spares lean in a deficit": [("EFFECTS", "training_spares_lean", (0.0, 0.0, 0.0))],
     "training builds lean": [("EFFECTS", "train_ffm_kg_per_12wk", (0.0, 0.0, 0.0))],
