@@ -1,0 +1,71 @@
+{
+ "id": "protein_men_2013",
+ "role": "holdout",
+ "title": "Normal vs higher protein (0.8 vs 1.4 g/kg) in a 750 kcal/day deficit, men, 12 weeks",
+ "citation": "Obesity (Silver Spring) 2013, PMID 23592676",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/23592676/",
+ "numbers_source": "abstract (Europe PMC record, evidence sheet): lean body mass change -3.0 +- 0.4 vs -1.9 +- 0.3 kg (mean +- SE), n 21 vs 22",
+ "used_to_build_model": false,
+ "design": "parallel",
+ "duration_days": 84,
+ "population": {
+  "n": 43,
+  "female_share": 0.0,
+  "age": [
+   50,
+   12
+  ],
+  "height_cm": [
+   178,
+   7
+  ],
+  "bmi": [
+   31,
+   4
+  ],
+  "pal": 1.5
+ },
+ "arms": [
+  {
+   "name": "normal protein 0.8 g/kg",
+   "mode": "fixed",
+   "intake": {
+    "delta_kcal": -750
+   },
+   "protein_g_per_kg": 0.8,
+   "carb_pct_energy": 60,
+   "fibre_g": 20
+  },
+  {
+   "name": "higher protein 1.4 g/kg",
+   "mode": "fixed",
+   "intake": {
+    "delta_kcal": -750
+   },
+   "protein_g_per_kg": 1.4,
+   "carb_pct_energy": 50,
+   "fibre_g": 20
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "ffm_kg",
+   "arm": "normal protein 0.8 g/kg",
+   "mean": -3.0,
+   "se": 0.4,
+   "method": "lean body mass (method not in abstract; DXA assumed)"
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "higher protein 1.4 g/kg",
+   "mean": -1.9,
+   "se": 0.3,
+   "method": "lean body mass (method not in abstract; DXA assumed)"
+  }
+ ],
+ "assumptions": [
+  "age 50 +- 12, BMI 31 +- 4, height 178 +- 7 cm: not in the abstract (overweight and obese men)",
+  "protein per kg of body weight as printed (0.8 vs 1.4 g/kg/day); carbohydrate 60 vs 50 % of energy (printed)",
+  "750 kcal/day below each twin's maintenance (printed); no training"
+ ]
+}

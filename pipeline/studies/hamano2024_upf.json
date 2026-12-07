@@ -57,7 +57,8 @@
    "ci95": [
     0.2,
     2.0
-   ]
+   ],
+   "method": "scale weight"
   }
  ],
  "assumptions": [

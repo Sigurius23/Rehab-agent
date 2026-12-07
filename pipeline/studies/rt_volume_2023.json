@@ -1,0 +1,199 @@
+{
+ "id": "rt_volume_2023",
+ "role": "holdout",
+ "title": "High vs moderate resistance-training volume during a 6-week energy restriction, trained men",
+ "citation": "Sci Rep / journal 2023, PMID 36114738",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/36114738/",
+ "numbers_source": "abstract: body mass -1.69 +- 1.12 vs -1.76 +- 1.76 kg, lean mass -0.51 +- 2.30 vs -0.92 +- 1.59 kg (mean +- SD), 38 men",
+ "used_to_build_model": false,
+ "design": "parallel",
+ "duration_days": 42,
+ "population": {
+  "n": 38,
+  "female_share": 0.0,
+  "age": [
+   25,
+   4
+  ],
+  "height_cm": [
+   180,
+   7
+  ],
+  "weight_kg": [
+   85,
+   10
+  ],
+  "pal": 1.9,
+  "trained": true
+ },
+ "arms": [
+  {
+   "name": "high volume (5 sets)",
+   "mode": "fixed",
+   "intake": {
+    "kcal_per_kg": 30
+   },
+   "protein_g_per_kg": 2.3,
+   "fibre_g": 25,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "back",
+       "chest",
+       "shoulders",
+       "arms"
+      ],
+      "sets": 30,
+      "rpe": 8,
+      "minutes": 70
+     }
+    ],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "core"
+      ],
+      "sets": 30,
+      "rpe": 8,
+      "minutes": 70
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "back",
+       "chest",
+       "shoulders",
+       "arms"
+      ],
+      "sets": 30,
+      "rpe": 8,
+      "minutes": 70
+     }
+    ],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "core"
+      ],
+      "sets": 30,
+      "rpe": 8,
+      "minutes": 70
+     }
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "name": "moderate volume (3 sets)",
+   "mode": "fixed",
+   "intake": {
+    "kcal_per_kg": 30
+   },
+   "protein_g_per_kg": 2.3,
+   "fibre_g": 25,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "back",
+       "chest",
+       "shoulders",
+       "arms"
+      ],
+      "sets": 18,
+      "rpe": 8,
+      "minutes": 70
+     }
+    ],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "core"
+      ],
+      "sets": 18,
+      "rpe": 8,
+      "minutes": 70
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "back",
+       "chest",
+       "shoulders",
+       "arms"
+      ],
+      "sets": 18,
+      "rpe": 8,
+      "minutes": 70
+     }
+    ],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "core"
+      ],
+      "sets": 18,
+      "rpe": 8,
+      "minutes": 70
+     }
+    ],
+    [],
+    []
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "weight_kg",
+   "arm": "high volume (5 sets)",
+   "mean": -1.69,
+   "sd": 1.12,
+   "n": 19,
+   "method": "scale weight"
+  },
+  {
+   "measure": "weight_kg",
+   "arm": "moderate volume (3 sets)",
+   "mean": -1.76,
+   "sd": 1.76,
+   "n": 19,
+   "method": "scale weight"
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "high volume (5 sets)",
+   "mean": -0.51,
+   "sd": 2.3,
+   "n": 19,
+   "method": "lean mass (method not in abstract)"
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "moderate volume (3 sets)",
+   "mean": -0.92,
+   "sd": 1.59,
+   "n": 19,
+   "method": "lean mass (method not in abstract)"
+  }
+ ],
+ "assumptions": [
+  "intake 30 kcal/kg body mass (printed); maintenance stated as 45 kcal/kg, modelled as PAL 1.9 plus training energy",
+  "protein 2.8 g/kg fat-free mass (printed) = about 2.3 g/kg body mass",
+  "4 sessions a week, upper/lower split, 6 exercises x 5 or 3 sets (structure assumed)",
+  "19 per group (38 randomised); age 25 +- 4, weight 85 +- 10 kg assumed; outcomes over the 6-week restriction"
+ ]
+}

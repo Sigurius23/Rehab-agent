@@ -50,22 +50,26 @@
   {
    "measure": "fat_kg",
    "arm": "8.5 h sleep",
-   "mean": -1.4
+   "mean": -1.4,
+   "method": "DXA fat"
   },
   {
    "measure": "fat_kg",
    "arm": "5.5 h sleep",
-   "mean": -0.6
+   "mean": -0.6,
+   "method": "DXA fat"
   },
   {
    "measure": "ffm_kg",
    "arm": "8.5 h sleep",
-   "mean": -1.5
+   "mean": -1.5,
+   "method": "DXA lean (includes glycogen water)"
   },
   {
    "measure": "ffm_kg",
    "arm": "5.5 h sleep",
-   "mean": -2.4
+   "mean": -2.4,
+   "method": "DXA lean (includes glycogen water)"
   }
  ],
  "assumptions": [

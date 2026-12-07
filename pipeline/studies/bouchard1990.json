@@ -48,17 +48,20 @@
    "arm": "overfed",
    "mean": 8.1,
    "sd": 2.4,
-   "n": 24
+   "n": 24,
+   "method": "scale weight"
   },
   {
    "measure": "fat_kg",
    "arm": "overfed",
-   "mean": 5.4
+   "mean": 5.4,
+   "method": "DXA fat"
   },
   {
    "measure": "ffm_kg",
    "arm": "overfed",
-   "mean": 2.7
+   "mean": 2.7,
+   "method": "DXA lean (includes glycogen water)"
   }
  ],
  "assumptions": [

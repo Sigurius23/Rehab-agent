@@ -16,7 +16,8 @@ def _plan(kcal_delta=0.0, n=84, sleep=7.5, protein_g=100.0, fibre_g=15.0, traini
 
 
 def test_maintenance_is_stable():
-    r = ls.simulate(_plan(n=365))
+    """Eating maintenance energy in the baseline mix (15 % protein) keeps weight constant."""
+    r = ls.simulate(_plan(n=365, protein_g=0.15 * _maint() / 4))
     assert abs(r["weight_kg"][-1] - 85) < 0.05
 
 

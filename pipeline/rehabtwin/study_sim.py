@@ -91,6 +91,8 @@ def arm_plan(arm: dict, person: dict, days: int) -> dict:
     it = arm.get("intake", {"fraction_of_maintenance": 1.0})
     if "kcal" in it:
         kcal = float(it["kcal"])
+    elif "kcal_per_kg" in it:                                  # e.g. 30 kcal per kg body mass
+        kcal = float(it["kcal_per_kg"]) * person["weight_kg"]
     elif "delta_kcal" in it:                                   # a fixed amount above or below maintenance
         kcal = maint + float(it["delta_kcal"])
     elif "fraction_of_rmr" in it:
@@ -130,13 +132,22 @@ def simulate_arm_people(arm, people, days, effects, rng):
     return out
 
 
+def outcome_mean(o: dict) -> float:
+    """The reported change: given directly, or derived from printed before/after values or a daily rate."""
+    if "before" in o and "after" in o:
+        return float(o["after"]) - float(o["before"])
+    if "per_day_g" in o and "days" in o:
+        return float(o["per_day_g"]) * float(o["days"]) / 1000.0
+    return float(o["mean"])
+
+
 def reported_ci(o: dict):
     if "ci95" in o:
         return [float(o["ci95"][0]), float(o["ci95"][1])]
     se = float(o["se"]) if "se" in o else (float(o["sd"]) / math.sqrt(float(o["n"])) if "sd" in o and "n" in o else None)
     if se is None:
         return None
-    return [o["mean"] - 1.96 * se, o["mean"] + 1.96 * se]
+    return [outcome_mean(o) - 1.96 * se, outcome_mean(o) + 1.96 * se]
 
 
 def crps(samples, y: float) -> float:
@@ -204,7 +215,7 @@ def run_study(spec: dict, worlds: int = WORLDS, seed: int = 0) -> dict:
         else:
             vals, rvals = np.array(means[o["arm"]][k]), np.array(rule[o["arm"]][k])
             label = o["arm"]
-        y = float(o["mean"])
+        y = outcome_mean(o)
         band = [float(np.percentile(vals, 10)), float(np.percentile(vals, 90))]
         comps.append(dict(measure=k, what=label, reported_mean=y, reported_ci95=reported_ci(o),
                           predicted_p50=float(np.percentile(vals, 50)), predicted_p10_p90=band,
@@ -285,11 +296,12 @@ def evidence_status(spec: dict, spec_path=None, log=()) -> dict:
     if spec.get("used_to_build_model"):
         return {"status": "built", "evidence": False,
                 "label": "used to build the model: reproduces its own source, not evidence"}
-    seen = spec.get("seen_before_prereg") or [e for e in log if e.get("study") == spec.get("id")
-                                               and e.get("status") in ("exploratory", "seen")]
+    seen = spec.get("seen_before_prereg") or spec.get("spent_on") or [
+        e for e in log if e.get("study") == spec.get("id") and e.get("status") in ("exploratory", "seen")]
     if seen:
         return {"status": "seen", "evidence": False,
-                "label": "seen before pre-registration (an exploratory run): not evidence"}
+                "label": ("holdout already run (spent): not evidence for later model versions" if spec.get("spent_on")
+                          else "seen before pre-registration (an exploratory run): not evidence")}
     if spec_path:
         pre = os.path.join(os.path.dirname(os.path.abspath(spec_path)), "prereg", f'{spec["id"]}.json')
         if os.path.exists(pre):
@@ -328,6 +340,21 @@ def check_prereg(result: dict, prereg: dict) -> dict:
         beats = {"expected": exp["beats_baselines"], "got": got, "met": exp["beats_baselines"] == got}
     met = all(r["met"] for r in rows) and (beats is None or beats["met"])
     return {"outcomes": rows, "beats_baselines": beats, "expected_result_met": met}
+
+
+def source_trace(spec: dict):
+    """How much of the spec its source supports (study_intake evidence sheet), with the trace's measured false rate.
+    None when no sheet exists. Untraced outcome numbers weaken any comparison built on them."""
+    from . import study_intake as si
+    try:
+        items, h = si.load_sheet(spec["id"])
+    except FileNotFoundError:
+        return None
+    t = si.trace(spec, items)
+    ft = si.planted_false_trace_rate(spec, items)
+    return {"traced": t["traced"], "fields": t["fields"], "false_trace_rate": ft["rate"],
+            "outcomes_untraced": [f for f in t["spec_diff"] if f.startswith("outcomes")],
+            "spec_diff": t["spec_diff"], "evidence_sha256": h}
 
 
 def append_log(log_path, entry: dict) -> dict:
@@ -412,6 +439,7 @@ TERMS = {          # term -> patches that switch it off (EFFECTS ranges or modul
     "sleep -> muscle building": [("EFFECTS", "sleep_mps_cut", (0.0, 0.0, 0.0))],
     "adaptive thermogenesis": [("CONST", "BETA_AT", 0.0)],
 }
+COVERAGE_TARGET = (2, 1)  # a term counts as tested with >= 2 development studies and >= 1 holdout exercising it
 ENGAGED_KG = 0.10          # a term is exercised if switching it off moves any predicted outcome by >= 0.1 kg
 
 
@@ -459,6 +487,7 @@ def coverage(spec: dict, worlds: int = 4, seed: int = 0) -> dict:
 
 
 CAUGHT_IF_WORSE = 0.10          # a planted defect is caught if the suite's mean CRPS rises by 10 % or more
+CAUGHT_IF_STUDY_WORSE = 0.25    # ... or any single study's mean CRPS rises by 25 % (declared 2026-12-07 before use)
 
 
 def run_suite(specs: list, worlds: int = 15, seed: int = 0) -> dict:
@@ -474,13 +503,17 @@ def run_suite(specs: list, worlds: int = 15, seed: int = 0) -> dict:
         with mutant(name):
             res = [run_study(s, worlds, seed) for s in specs]
         m_crps, m_in, _ = total(res)
+        per = {r["study"]["id"]: r["summary"]["mean_crps_twin_kg"] for r in res}
+        base_per = {r["study"]["id"]: r["summary"]["mean_crps_twin_kg"] for r in base}
+        worst = max(per[k] / base_per[k] - 1 for k in per)
         rows.append({"variant": name, "mean_crps_kg": m_crps, "inside_band": m_in, "outcomes": n,
-                     "crps_change": m_crps / b_crps - 1, "caught": m_crps / b_crps - 1 >= CAUGHT_IF_WORSE,
-                     "per_study_crps": {r["study"]["id"]: r["summary"]["mean_crps_twin_kg"] for r in res}})
+                     "crps_change": m_crps / b_crps - 1, "worst_study_change": worst,
+                     "caught": m_crps / b_crps - 1 >= CAUGHT_IF_WORSE or worst >= CAUGHT_IF_STUDY_WORSE,
+                     "per_study_crps": per})
     rows[0]["per_study_crps"] = {r["study"]["id"]: r["summary"]["mean_crps_twin_kg"] for r in base}
     caught = sum(r["caught"] for r in rows[1:])
-    return {"studies": [s["id"] for s in specs], "worlds": worlds, "seed": seed, "rule": f"caught if mean CRPS "
-            f"rises >= {int(CAUGHT_IF_WORSE * 100)} %", "variants": rows, "caught": caught, "planted": len(rows) - 1}
+    return {"studies": [s["id"] for s in specs], "worlds": worlds, "seed": seed, "rule": f"caught if pooled mean CRPS "
+            f"rises >= {int(CAUGHT_IF_WORSE * 100)} % or any study's >= {int(CAUGHT_IF_STUDY_WORSE * 100)} %", "variants": rows, "caught": caught, "planted": len(rows) - 1}
 
 
 def apply_to_person(spec: dict, person: dict, worlds: int = WORLDS, seed: int = 0) -> dict:
@@ -542,6 +575,12 @@ def main(argv=None):
     su.add_argument("--worlds", type=int, default=15)
     su.add_argument("--log", default=default_log)
     sub.add_parser("verify-log", help="check the run log's hash chain").add_argument("--log", default=default_log)
+    rg = sub.add_parser("regress", help="rerun every non-fresh study on the current model; compare with the last run")
+    rg.add_argument("specs", nargs="+")
+    rg.add_argument("--out", required=True, help="this regression's JSON")
+    rg.add_argument("--previous", help="an earlier regression JSON to compare with")
+    rg.add_argument("--worlds", type=int, default=20)
+    rg.add_argument("--log", default=default_log)
     cv = sub.add_parser("coverage", help="which model terms each study exercises (predictions only; fresh studies "
                                         "are not spent)")
     cv.add_argument("specs", nargs="+")
@@ -551,6 +590,33 @@ def main(argv=None):
         ok = verify_log(args.log)
         print("run log intact" if ok else "RUN LOG TAMPERED: hash chain broken")
         raise SystemExit(0 if ok else 1)
+    if args.cmd == "regress":
+        log = read_log(args.log)
+        prev = json.load(open(args.previous))["studies"] if args.previous else {}
+        out = {"model_sha256": model_sha256(), "worlds": args.worlds, "studies": {}}
+        for p in args.specs:
+            sp = json.load(open(p))
+            if evidence_status(sp, p, log)["status"] == "fresh":
+                print(f"{sp['id']:<26} left out: fresh")
+                continue
+            r = run_study(sp, args.worlds, 0)
+            sm = r["summary"]
+            out["studies"][sp["id"]] = {"mean_crps_twin_kg": sm["mean_crps_twin_kg"],
+                                        "mean_crps_rule_kg": sm["mean_crps_7700 kcal/kg rule_kg"],
+                                        "inside_band": sm["inside_band"], "outcomes": sm["outcomes"],
+                                        "role": sp.get("role"), "comparisons": r["comparisons"]}
+            old_ = prev.get(sp["id"], {}).get("mean_crps_twin_kg")
+            flag = "" if old_ is None else (f"  {sm['mean_crps_twin_kg'] / old_ - 1:+.0%}" +
+                                            ("  WORSE" if sm["mean_crps_twin_kg"] > old_ * 1.10 else ""))
+            print(f"{sp['id']:<26} twin {sm['mean_crps_twin_kg']:.2f}  rule {sm['mean_crps_7700 kcal/kg rule_kg']:.2f}  "
+                  f"in band {sm['inside_band']}/{sm['outcomes']}{flag}")
+        cs = [c for v in out["studies"].values() for c in v["comparisons"]]
+        out["pooled_crps_twin_kg"] = float(np.mean([c["crps_twin"] for c in cs]))
+        out["pooled_crps_rule_kg"] = float(np.mean([c["crps_baselines"]["7700 kcal/kg rule"] for c in cs]))
+        print(f"pooled CRPS twin {out['pooled_crps_twin_kg']:.2f} kg, 7700 rule {out['pooled_crps_rule_kg']:.2f} kg, "
+              f"{len(cs)} outcomes")
+        json.dump(out, open(args.out, "w"), indent=1)
+        return
     if args.cmd == "coverage":
         rows = {}
         for p in args.specs:
@@ -562,7 +628,17 @@ def main(argv=None):
         for t in terms:
             print(f"{t[:36]:<36}" + "  ".join(f'{rows[r]["coverage_kg"][t]:>10.2f}' for r in rows) +
                   ("   <- not exercised" if all(rows[r]["coverage_kg"][t] < ENGAGED_KG for r in rows) else ""))
-        json.dump({"engaged_if_kg": ENGAGED_KG, "terms": terms, "studies": rows}, open(args.out, "w"), indent=1)
+        target = {}
+        for t in terms:
+            dev = [r for r in rows if rows[r]["coverage_kg"][t] >= ENGAGED_KG and rows[r]["role"] != "holdout"]
+            hold = [r for r in rows if rows[r]["coverage_kg"][t] >= ENGAGED_KG and rows[r]["role"] == "holdout"]
+            target[t] = {"development": len(dev), "holdout": len(hold),
+                         "met": len(dev) >= COVERAGE_TARGET[0] and len(hold) >= COVERAGE_TARGET[1]}
+        print(f"\ncoverage target (>= {COVERAGE_TARGET[0]} development and {COVERAGE_TARGET[1]} holdout studies per term):")
+        for t, v in target.items():
+            print(f"  {'met ' if v['met'] else 'OPEN'} {t:<40} dev {v['development']}  holdout {v['holdout']}")
+        json.dump({"engaged_if_kg": ENGAGED_KG, "terms": terms, "studies": rows, "target": target},
+                  open(args.out, "w"), indent=1)
         return
     if args.cmd == "suite":
         specs = []
@@ -596,6 +672,7 @@ def main(argv=None):
         st = {"status": "exploratory", "evidence": False,
               "label": "exploratory run of a fresh study: not evidence, and the study is now seen"}
     res = run_study(spec, args.worlds, args.seed)
+    res["source_trace"] = source_trace(spec)
     res["evidence"] = st["label"]
     res["evidence_status"] = st["status"]
     if st["status"] == "preregistered":

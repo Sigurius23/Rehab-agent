@@ -1,0 +1,160 @@
+{
+ "study_id": "protein_men_2013",
+ "fields": 22,
+ "traced": 9,
+ "spec_diff": [
+  "population.n",
+  "population.female_share",
+  "population.age[0]",
+  "population.age[1]",
+  "population.height_cm[0]",
+  "population.height_cm[1]",
+  "population.bmi[0]",
+  "population.bmi[1]",
+  "population.pal",
+  "arms[normal protein 0.8 g/kg].intake.delta_kcal",
+  "arms[normal protein 0.8 g/kg].fibre_g",
+  "arms[higher protein 1.4 g/kg].intake.delta_kcal",
+  "arms[higher protein 1.4 g/kg].fibre_g"
+ ],
+ "rows": [
+  {
+   "field": "duration_days",
+   "value": 84.0,
+   "status": "traced",
+   "evidence": "E0002"
+  },
+  {
+   "field": "population.n",
+   "value": 43.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.female_share",
+   "value": 0.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[0]",
+   "value": 50.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[1]",
+   "value": 12.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[0]",
+   "value": 178.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[1]",
+   "value": 7.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[0]",
+   "value": 31.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[1]",
+   "value": 4.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.pal",
+   "value": 1.5,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[normal protein 0.8 g/kg].intake.delta_kcal",
+   "value": -750.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[normal protein 0.8 g/kg].protein_g_per_kg",
+   "value": 0.8,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "arms[normal protein 0.8 g/kg].carb_pct_energy",
+   "value": 60.0,
+   "status": "traced",
+   "evidence": "E0003"
+  },
+  {
+   "field": "arms[normal protein 0.8 g/kg].fibre_g",
+   "value": 20.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[higher protein 1.4 g/kg].intake.delta_kcal",
+   "value": -750.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[higher protein 1.4 g/kg].protein_g_per_kg",
+   "value": 1.4,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "arms[higher protein 1.4 g/kg].carb_pct_energy",
+   "value": 50.0,
+   "status": "traced",
+   "evidence": "E0003"
+  },
+  {
+   "field": "arms[higher protein 1.4 g/kg].fibre_g",
+   "value": 20.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[0].mean",
+   "value": -3.0,
+   "status": "traced",
+   "evidence": "E0004"
+  },
+  {
+   "field": "outcomes[0].se",
+   "value": 0.4,
+   "status": "traced",
+   "evidence": "E0004"
+  },
+  {
+   "field": "outcomes[1].mean",
+   "value": -1.9,
+   "status": "traced",
+   "evidence": "E0004"
+  },
+  {
+   "field": "outcomes[1].se",
+   "value": 0.3,
+   "status": "traced",
+   "evidence": "E0004"
+  }
+ ],
+ "evidence_sha256": "bb69f6db9746b6947efbedf165504f0d255f4ab555e0a8dafd910e6cd4980da2",
+ "false_trace_check": {
+  "planted": 105,
+  "falsely_traced": 3,
+  "rate": 0.02857142857142857
+ }
+}

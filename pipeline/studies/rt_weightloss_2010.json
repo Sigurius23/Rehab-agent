@@ -1,0 +1,138 @@
+{
+ "id": "rt_weightloss_2010",
+ "role": "holdout",
+ "title": "DASH weight-loss diet with or without moderate resistance training, older adults, 10 weeks",
+ "citation": "2010, PMID 20169360",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/20169360/",
+ "numbers_source": "abstract: lean +0.8 +- 0.4 vs -1.4 +- 0.4 kg, fat -4.1 +- 0.9 vs -0.2 +- 1.0 kg (mean +- SE), n 15 vs 12; age 67 +- 4, BMI 31.7 +- 3.6",
+ "used_to_build_model": false,
+ "design": "parallel",
+ "duration_days": 70,
+ "population": {
+  "n": 27,
+  "female_share": 0.6,
+  "age": [
+   67,
+   4
+  ],
+  "height_cm": [
+   166,
+   9
+  ],
+  "bmi": [
+   31.7,
+   3.6
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  {
+   "name": "DASH + resistance training",
+   "mode": "fixed",
+   "intake": {
+    "delta_kcal": -500
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 30,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 18,
+      "rpe": 7,
+      "minutes": 50
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 18,
+      "rpe": 7,
+      "minutes": 50
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 18,
+      "rpe": 7,
+      "minutes": 50
+     }
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "name": "DASH only",
+   "mode": "fixed",
+   "intake": {
+    "delta_kcal": -500
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 30
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "ffm_kg",
+   "arm": "DASH + resistance training",
+   "mean": 0.8,
+   "se": 0.4,
+   "method": "DXA lean (assumed)"
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "DASH only",
+   "mean": -1.4,
+   "se": 0.4,
+   "method": "DXA lean (assumed)"
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "DASH + resistance training",
+   "mean": -4.1,
+   "se": 0.9,
+   "method": "DXA fat (assumed)"
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "DASH only",
+   "mean": -0.2,
+   "se": 1.0,
+   "method": "DXA fat (assumed)"
+  }
+ ],
+ "assumptions": [
+  "energy deficit not in the abstract: 500 kcal/day assumed for a DASH weight-loss diet",
+  "60 % women assumed; height 166 +- 9 cm",
+  "moderate resistance training assumed 3 sessions a week, 18 sets, effort 7/10",
+  "protein 1.0 g/kg, fibre 30 g/day (DASH) assumed"
+ ]
+}

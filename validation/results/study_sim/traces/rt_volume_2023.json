@@ -1,0 +1,200 @@
+{
+ "study_id": "rt_volume_2023",
+ "fields": 28,
+ "traced": 11,
+ "spec_diff": [
+  "population.n",
+  "population.female_share",
+  "population.age[0]",
+  "population.age[1]",
+  "population.height_cm[0]",
+  "population.height_cm[1]",
+  "population.weight_kg[0]",
+  "population.weight_kg[1]",
+  "population.pal",
+  "arms[high volume (5 sets)].protein_g_per_kg",
+  "arms[high volume (5 sets)].fibre_g",
+  "arms[moderate volume (3 sets)].protein_g_per_kg",
+  "arms[moderate volume (3 sets)].fibre_g",
+  "outcomes[0].n",
+  "outcomes[1].n",
+  "outcomes[2].n",
+  "outcomes[3].n"
+ ],
+ "rows": [
+  {
+   "field": "duration_days",
+   "value": 42.0,
+   "status": "traced",
+   "evidence": "E0002"
+  },
+  {
+   "field": "population.n",
+   "value": 38.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.female_share",
+   "value": 0.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[0]",
+   "value": 25.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[1]",
+   "value": 4.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[0]",
+   "value": 180.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[1]",
+   "value": 7.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.weight_kg[0]",
+   "value": 85.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.weight_kg[1]",
+   "value": 10.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.pal",
+   "value": 1.9,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[high volume (5 sets)].intake.kcal_per_kg",
+   "value": 30.0,
+   "status": "traced",
+   "evidence": "E0002"
+  },
+  {
+   "field": "arms[high volume (5 sets)].protein_g_per_kg",
+   "value": 2.3,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[high volume (5 sets)].fibre_g",
+   "value": 25.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[moderate volume (3 sets)].intake.kcal_per_kg",
+   "value": 30.0,
+   "status": "traced",
+   "evidence": "E0002"
+  },
+  {
+   "field": "arms[moderate volume (3 sets)].protein_g_per_kg",
+   "value": 2.3,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[moderate volume (3 sets)].fibre_g",
+   "value": 25.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[0].mean",
+   "value": -1.69,
+   "status": "traced",
+   "evidence": "E0004"
+  },
+  {
+   "field": "outcomes[0].sd",
+   "value": 1.12,
+   "status": "traced",
+   "evidence": "E0004"
+  },
+  {
+   "field": "outcomes[0].n",
+   "value": 19.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[1].mean",
+   "value": -1.76,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[1].sd",
+   "value": 1.76,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[1].n",
+   "value": 19.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[2].mean",
+   "value": -0.51,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[2].sd",
+   "value": 2.3,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[2].n",
+   "value": 19.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[3].mean",
+   "value": -0.92,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[3].sd",
+   "value": 1.59,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[3].n",
+   "value": 19.0,
+   "status": "not in source",
+   "evidence": null
+  }
+ ],
+ "evidence_sha256": "a5ac9e12b4f6c73b3f01cc7950b15eb2744695c6ec16f389526a5a146d04dcb0",
+ "false_trace_check": {
+  "planted": 135,
+  "falsely_traced": 5,
+  "rate": 0.037037037037037035
+ }
+}

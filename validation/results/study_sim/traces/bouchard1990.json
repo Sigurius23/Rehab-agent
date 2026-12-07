@@ -1,0 +1,149 @@
+{
+ "study_id": "bouchard1990",
+ "fields": 21,
+ "traced": 13,
+ "spec_diff": [
+  "population.age[0]",
+  "population.age[1]",
+  "population.height_cm[0]",
+  "population.height_cm[1]",
+  "population.pal",
+  "arms[overfed].intake.delta_kcal",
+  "arms[overfed].fibre_g",
+  "arms[overfed].carb_pct_energy"
+ ],
+ "rows": [
+  {
+   "field": "duration_days",
+   "value": 84.0,
+   "status": "traced",
+   "evidence": "E0003"
+  },
+  {
+   "field": "population.n",
+   "value": 24.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "population.female_share",
+   "value": 0.0,
+   "status": "traced",
+   "evidence": "E0041"
+  },
+  {
+   "field": "population.age[0]",
+   "value": 21.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[1]",
+   "value": 2.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[0]",
+   "value": 176.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[1]",
+   "value": 6.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.pal",
+   "value": 1.3,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.fat_pct[0]",
+   "value": 11.3,
+   "status": "traced",
+   "evidence": "E0043"
+  },
+  {
+   "field": "population.fat_pct[1]",
+   "value": 5.0,
+   "status": "traced",
+   "evidence": "E0043"
+  },
+  {
+   "field": "population.weight_kg[0]",
+   "value": 60.3,
+   "status": "traced",
+   "evidence": "E0043"
+  },
+  {
+   "field": "population.weight_kg[1]",
+   "value": 8.0,
+   "status": "traced",
+   "evidence": "E0043"
+  },
+  {
+   "field": "arms[overfed].intake.delta_kcal",
+   "value": 857.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[overfed].protein_pct_energy",
+   "value": 15.0,
+   "status": "traced",
+   "evidence": "E0036"
+  },
+  {
+   "field": "arms[overfed].fibre_g",
+   "value": 20.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[overfed].carb_pct_energy",
+   "value": 50.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[0].mean",
+   "value": 8.1,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[0].sd",
+   "value": 2.4,
+   "status": "traced",
+   "evidence": "E0054"
+  },
+  {
+   "field": "outcomes[0].n",
+   "value": 24.0,
+   "status": "traced",
+   "evidence": "E0022"
+  },
+  {
+   "field": "outcomes[1].mean",
+   "value": 5.4,
+   "status": "traced",
+   "evidence": "E0093"
+  },
+  {
+   "field": "outcomes[2].mean",
+   "value": 2.7,
+   "status": "traced",
+   "evidence": "E0093"
+  }
+ ],
+ "evidence_sha256": "49be0ee0422ca143eacccb339cab8f3e3f0d777086f48c5e2b3b5dbaa909f129",
+ "false_trace_check": {
+  "planted": 100,
+  "falsely_traced": 13,
+  "rate": 0.13
+ }
+}

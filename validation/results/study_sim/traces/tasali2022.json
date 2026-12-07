@@ -1,0 +1,180 @@
+{
+ "study_id": "tasali2022",
+ "fields": 26,
+ "traced": 17,
+ "spec_diff": [
+  "population.age[1]",
+  "population.height_cm[0]",
+  "population.height_cm[1]",
+  "population.bmi[1]",
+  "population.pal",
+  "arms[sleep extension].protein_g_per_kg",
+  "arms[sleep extension].fibre_g",
+  "arms[habitual sleep].protein_g_per_kg",
+  "arms[habitual sleep].fibre_g"
+ ],
+ "rows": [
+  {
+   "field": "duration_days",
+   "value": 14.0,
+   "status": "traced",
+   "evidence": "E0039"
+  },
+  {
+   "field": "population.n",
+   "value": 80.0,
+   "status": "traced",
+   "evidence": "E0039"
+  },
+  {
+   "field": "population.female_share",
+   "value": 0.5,
+   "status": "traced",
+   "evidence": "E0003"
+  },
+  {
+   "field": "population.age[0]",
+   "value": 30.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "population.age[1]",
+   "value": 6.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[0]",
+   "value": 170.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[1]",
+   "value": 9.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[0]",
+   "value": 28.0,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "population.bmi[1]",
+   "value": 1.4,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.pal",
+   "value": 1.5,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[sleep extension].intake.fraction_of_maintenance",
+   "value": 1.0,
+   "status": "traced",
+   "evidence": "E0050"
+  },
+  {
+   "field": "arms[sleep extension].protein_g_per_kg",
+   "value": 1.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[sleep extension].fibre_g",
+   "value": 18.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[sleep extension].sleep_h",
+   "value": 7.4,
+   "status": "traced",
+   "evidence": "E0019"
+  },
+  {
+   "field": "arms[habitual sleep].intake.fraction_of_maintenance",
+   "value": 1.0,
+   "status": "traced",
+   "evidence": "E0050"
+  },
+  {
+   "field": "arms[habitual sleep].protein_g_per_kg",
+   "value": 1.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[habitual sleep].fibre_g",
+   "value": 18.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[habitual sleep].sleep_h",
+   "value": 6.2,
+   "status": "traced",
+   "evidence": "E0020"
+  },
+  {
+   "field": "outcomes[0].mean",
+   "value": -0.48,
+   "status": "traced",
+   "evidence": "E0128"
+  },
+  {
+   "field": "outcomes[0].ci95[0]",
+   "value": -0.85,
+   "status": "traced",
+   "evidence": "E0128"
+  },
+  {
+   "field": "outcomes[0].ci95[1]",
+   "value": -0.11,
+   "status": "traced",
+   "evidence": "E0128"
+  },
+  {
+   "field": "outcomes[1].mean",
+   "value": 0.39,
+   "status": "traced",
+   "evidence": "E0128"
+  },
+  {
+   "field": "outcomes[1].ci95[0]",
+   "value": 0.02,
+   "status": "traced",
+   "evidence": "E0128"
+  },
+  {
+   "field": "outcomes[1].ci95[1]",
+   "value": 0.76,
+   "status": "traced",
+   "evidence": "E0128"
+  },
+  {
+   "field": "outcomes[2].ci95[0]",
+   "value": -1.39,
+   "status": "traced",
+   "evidence": "E0127"
+  },
+  {
+   "field": "outcomes[2].ci95[1]",
+   "value": -0.35,
+   "status": "traced",
+   "evidence": "E0127"
+  }
+ ],
+ "evidence_sha256": "422961a850a79504f04e0fe1b4b41a962c8c7e275103d37ad18dfe2e90e59226",
+ "false_trace_check": {
+  "planted": 130,
+  "falsely_traced": 26,
+  "rate": 0.2
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "study_id": "hall2015_fat_vs_carb",
+ "fields": 23,
+ "traced": 6,
+ "spec_diff": [
+  "population.female_share",
+  "population.age[0]",
+  "population.age[1]",
+  "population.height_cm[0]",
+  "population.height_cm[1]",
+  "population.bmi[0]",
+  "population.bmi[1]",
+  "population.pal",
+  "arms[carbohydrate cut].intake.fraction_of_maintenance",
+  "arms[carbohydrate cut].carb_pct_energy",
+  "arms[carbohydrate cut].protein_pct_energy",
+  "arms[carbohydrate cut].fibre_g",
+  "arms[fat cut].intake.fraction_of_maintenance",
+  "arms[fat cut].carb_pct_energy",
+  "arms[fat cut].protein_pct_energy",
+  "arms[fat cut].fibre_g",
+  "outcomes[2].se"
+ ],
+ "rows": [
+  {
+   "field": "duration_days",
+   "value": 6.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "population.n",
+   "value": 19.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "population.female_share",
+   "value": 0.47,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[0]",
+   "value": 35.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[1]",
+   "value": 7.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[0]",
+   "value": 170.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[1]",
+   "value": 9.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[0]",
+   "value": 36.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[1]",
+   "value": 4.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.pal",
+   "value": 1.6,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[carbohydrate cut].intake.fraction_of_maintenance",
+   "value": 0.7,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[carbohydrate cut].carb_pct_energy",
+   "value": 28.6,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[carbohydrate cut].protein_pct_energy",
+   "value": 21.4,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[carbohydrate cut].fibre_g",
+   "value": 20.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[fat cut].intake.fraction_of_maintenance",
+   "value": 0.7,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[fat cut].carb_pct_energy",
+   "value": 71.4,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[fat cut].protein_pct_energy",
+   "value": 21.4,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[fat cut].fibre_g",
+   "value": 20.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[0].per_day_g",
+   "value": -53.0,
+   "status": "traced",
+   "evidence": "E0002"
+  },
+  {
+   "field": "outcomes[0].per_day_se_g",
+   "value": 6.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "outcomes[1].per_day_g",
+   "value": -89.0,
+   "status": "traced",
+   "evidence": "E0002"
+  },
+  {
+   "field": "outcomes[1].per_day_se_g",
+   "value": 6.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "outcomes[2].se",
+   "value": 0.051,
+   "status": "not in source",
+   "evidence": null
+  }
+ ],
+ "evidence_sha256": "aefd183e99d216f252a4d64f24bafb3876deb8896ccc465764f858bd42759df8",
+ "false_trace_check": {
+  "planted": 115,
+  "falsely_traced": 0,
+  "rate": 0.0
+ }
+}

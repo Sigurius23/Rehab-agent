@@ -51,14 +51,20 @@
   {
    "measure": "fat_kg",
    "arm": "carbohydrate cut",
-   "mean": -0.318,
-   "se": 0.036
+   "per_day_g": -53,
+   "per_day_se_g": 6,
+   "days": 6,
+   "se": 0.036,
+   "method": "fat by energy balance (metabolic chamber)"
   },
   {
    "measure": "fat_kg",
    "arm": "fat cut",
-   "mean": -0.534,
-   "se": 0.036
+   "per_day_g": -89,
+   "per_day_se_g": 6,
+   "days": 6,
+   "se": 0.036,
+   "method": "fat by energy balance (metabolic chamber)"
   },
   {
    "measure": "fat_kg",
@@ -67,7 +73,8 @@
     "carbohydrate cut"
    ],
    "mean": -0.216,
-   "se": 0.051
+   "se": 0.051,
+   "method": "fat by energy balance (metabolic chamber)"
   }
  ],
  "assumptions": [
@@ -75,5 +82,6 @@
   "daily exercise on the ward modelled as PAL 1.6",
   "population: obesity, BMI 36 +- 4, age 35 +- 7, 10 men and 9 women (approximate)",
   "fat loss totals = abstract daily rates x 6 days; SE of the difference = sqrt(2) x 36 g; body fat by balance (chamber), not DXA"
- ]
+ ],
+ "spent_on": "2026-12-07 (round 2 holdout; expected result met)"
 }

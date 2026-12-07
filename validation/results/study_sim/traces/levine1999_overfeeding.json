@@ -1,0 +1,117 @@
+{
+ "study_id": "levine1999_overfeeding",
+ "fields": 15,
+ "traced": 3,
+ "spec_diff": [
+  "population.female_share",
+  "population.age[0]",
+  "population.age[1]",
+  "population.height_cm[0]",
+  "population.height_cm[1]",
+  "population.bmi[0]",
+  "population.bmi[1]",
+  "population.pal",
+  "arms[overfed].protein_pct_energy",
+  "arms[overfed].carb_pct_energy",
+  "arms[overfed].fibre_g",
+  "outcomes[0].mean"
+ ],
+ "rows": [
+  {
+   "field": "duration_days",
+   "value": 56.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "population.n",
+   "value": 16.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "population.female_share",
+   "value": 0.25,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[0]",
+   "value": 30.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[1]",
+   "value": 4.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[0]",
+   "value": 175.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[1]",
+   "value": 8.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[0]",
+   "value": 23.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[1]",
+   "value": 2.5,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.pal",
+   "value": 1.5,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[overfed].intake.delta_kcal",
+   "value": 1000.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "arms[overfed].protein_pct_energy",
+   "value": 15.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[overfed].carb_pct_energy",
+   "value": 50.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[overfed].fibre_g",
+   "value": 20.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[0].mean",
+   "value": 4.5,
+   "status": "not in source",
+   "evidence": null
+  }
+ ],
+ "evidence_sha256": "8d67c5f641feb8743588f76633f0ce9e284beebee0ddfa7d94bacd8e6bd3813b",
+ "false_trace_check": {
+  "planted": 75,
+  "falsely_traced": 0,
+  "rate": 0.0
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "study_id": "longland2016",
+ "fields": 22,
+ "traced": 4,
+ "spec_diff": [
+  "duration_days",
+  "population.female_share",
+  "population.age[0]",
+  "population.age[1]",
+  "population.height_cm[0]",
+  "population.height_cm[1]",
+  "population.bmi[0]",
+  "population.bmi[1]",
+  "population.pal",
+  "arms[2.4 g/kg protein].intake.fraction_of_maintenance",
+  "arms[2.4 g/kg protein].fibre_g",
+  "arms[2.4 g/kg protein].sleep_h",
+  "arms[1.2 g/kg protein].intake.fraction_of_maintenance",
+  "arms[1.2 g/kg protein].fibre_g",
+  "arms[1.2 g/kg protein].sleep_h",
+  "outcomes[1].mean",
+  "outcomes[2].mean",
+  "outcomes[3].mean"
+ ],
+ "rows": [
+  {
+   "field": "duration_days",
+   "value": 28.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.n",
+   "value": 40.0,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "population.female_share",
+   "value": 0.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[0]",
+   "value": 23.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[1]",
+   "value": 2.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[0]",
+   "value": 180.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[1]",
+   "value": 7.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[0]",
+   "value": 29.6,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[1]",
+   "value": 3.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.pal",
+   "value": 1.5,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[2.4 g/kg protein].intake.fraction_of_maintenance",
+   "value": 0.6,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[2.4 g/kg protein].protein_g_per_kg",
+   "value": 2.4,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "arms[2.4 g/kg protein].fibre_g",
+   "value": 25.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[2.4 g/kg protein].sleep_h",
+   "value": 7.5,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[1.2 g/kg protein].intake.fraction_of_maintenance",
+   "value": 0.6,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[1.2 g/kg protein].protein_g_per_kg",
+   "value": 1.2,
+   "status": "traced",
+   "evidence": "E0001"
+  },
+  {
+   "field": "arms[1.2 g/kg protein].fibre_g",
+   "value": 25.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[1.2 g/kg protein].sleep_h",
+   "value": 7.5,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[0].mean",
+   "value": 1.2,
+   "status": "traced",
+   "evidence": "E0004"
+  },
+  {
+   "field": "outcomes[1].mean",
+   "value": 0.1,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[2].mean",
+   "value": -4.8,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[3].mean",
+   "value": -3.5,
+   "status": "not in source",
+   "evidence": null
+  }
+ ],
+ "evidence_sha256": "a94ff125e584f3a81510e24c820956b4069baac6d3c3ed4c03e6df25f593ef04",
+ "false_trace_check": {
+  "planted": 105,
+  "falsely_traced": 3,
+  "rate": 0.02857142857142857
+ }
+}

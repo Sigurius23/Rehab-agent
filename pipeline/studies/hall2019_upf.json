@@ -51,13 +51,15 @@
    "measure": "weight_kg",
    "arm": "ultra-processed",
    "mean": 0.9,
-   "se": 0.3
+   "se": 0.3,
+   "method": "scale weight"
   },
   {
    "measure": "weight_kg",
    "arm": "unprocessed",
    "mean": -0.9,
-   "se": 0.3
+   "se": 0.3,
+   "method": "scale weight"
   }
  ],
  "assumptions": [

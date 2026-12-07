@@ -1,0 +1,19 @@
+{
+ "note": "Holdout pool: fresh studies chosen by coverage need from recorded Europe PMC searches (pool_searches.jsonl). Chosen studies get a spec and a committed pre-registration before they run; once run they are spent.",
+ "chosen_round3": [
+  "protein_men_2013 (PMID 23592676): protein spares lean in a deficit, men",
+  "rt_volume_2023 (PMID 36114738): training spares lean, trained men, two volumes",
+  "rt_weightloss_2010 (PMID 20169360): training in a deficit, older adults"
+ ],
+ "considered_not_used": [
+  "PMID 17299116 (higher protein, women): Europe PMC abstract record has no outcome numbers",
+  "PMID 29438540 (sleep restriction during CR, Wang 2018): already a model source",
+  "PMID 25762810 (I'M FIT, RT +- CR, older): abstract has no outcome numbers"
+ ],
+ "still_needed": [
+  "protein x training at maintenance with whole-body lean",
+  "sleep -> fat share (fresh)",
+  "sleep -> muscle building",
+  "long-term adaptive thermogenesis (fresh)"
+ ]
+}

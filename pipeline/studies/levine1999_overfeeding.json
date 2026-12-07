@@ -41,7 +41,9 @@
   {
    "measure": "weight_kg",
    "arm": "overfed",
-   "mean": 4.5
+   "mean": 4.5,
+   "note": "press summary (about 10 lb); not in the abstract",
+   "method": "scale weight"
   }
  ],
  "assumptions": [
@@ -49,5 +51,6 @@
   "sedentary, PAL 1.5; diet 15 % protein, 50 % carbohydrate (not in the abstract)",
   "12 men and 4 women, age 30 +- 4, BMI 23 +- 2.5 (approximate)",
   "weight from a press summary (10 lb), not the paper's table"
- ]
+ ],
+ "spent_on": "2026-12-07 (round 2 holdout; expected result met)"
 }

@@ -1,0 +1,29 @@
+{
+ "study_id": "rt_weightloss_2010",
+ "spec_sha256": "e26cc993fbfbd1e38b595517afed801ee2e545013e7d7e0f51c7eb9537efc142",
+ "date": "2026-12-07",
+ "drafted_by": "Claude",
+ "approved_by": "self (owner waived approval in chat on 2026-12-07: 'I would like you to do this fully autonomously without my approval'); written and committed by Claude before the run",
+ "expected": {
+  "outcomes": [
+   {
+    "index": 0,
+    "inside_band": false
+   },
+   {
+    "index": 1,
+    "inside_band": true
+   },
+   {
+    "index": 2,
+    "inside_band": false
+   },
+   {
+    "index": 3,
+    "inside_band": false
+   }
+  ],
+  "beats_baselines": true
+ },
+ "rationale": "With an assumed 500 kcal/day deficit: diet only loses ~1.3 kg lean (inside for -1.4) and ~2.7 kg fat (outside: reported -0.2); with training the deficit blocks lean gain, so lean ~ -0.8 vs +0.8 (outside) and fat ~ -3.0 vs -4.1 (outside). Pooled the twin should be slightly closer than the 7,700 rule and no change, so it is expected to beat both (narrowly)."
+}

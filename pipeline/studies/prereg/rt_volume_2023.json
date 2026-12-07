@@ -1,0 +1,29 @@
+{
+ "study_id": "rt_volume_2023",
+ "spec_sha256": "a426d2259c7398c89a9e9c357b0b5446f4b3d0b5d4c28d1c52d04993cc9ac70e",
+ "date": "2026-12-07",
+ "drafted_by": "Claude",
+ "approved_by": "self (owner waived approval in chat on 2026-12-07: 'I would like you to do this fully autonomously without my approval'); written and committed by Claude before the run",
+ "expected": {
+  "outcomes": [
+   {
+    "index": 0,
+    "inside_band": false
+   },
+   {
+    "index": 1,
+    "inside_band": false
+   },
+   {
+    "index": 2,
+    "inside_band": true
+   },
+   {
+    "index": 3,
+    "inside_band": false
+   }
+  ],
+  "beats_baselines": false
+ },
+ "rationale": "30 vs 45 kcal/kg is a ~33 % deficit; the model loses ~5 kg in 6 weeks against the reported -1.7 (the printed maintenance is likely an overestimate, or adherence differed), so both weights outside. Training spares lean strongly at saturated volume in both arms, so lean ~ -0.6 in both: inside for -0.51, outside for -0.92. The weight errors make the twin worse than no change, so it is not expected to beat both baselines."
+}

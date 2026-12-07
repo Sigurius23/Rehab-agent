@@ -1,0 +1,21 @@
+{
+ "study_id": "protein_men_2013",
+ "spec_sha256": "d75f04083c00aa0190b74c6f28a68adc6c2b8c4fefa2732312a77b6032478b42",
+ "date": "2026-12-07",
+ "drafted_by": "Claude",
+ "approved_by": "self (owner waived approval in chat on 2026-12-07: 'I would like you to do this fully autonomously without my approval'); written and committed by Claude before the run",
+ "expected": {
+  "outcomes": [
+   {
+    "index": 0,
+    "inside_band": false
+   },
+   {
+    "index": 1,
+    "inside_band": false
+   }
+  ],
+  "beats_baselines": false
+ },
+ "rationale": "Model: Forbes lean share ~26 % of a loss at ~30 kg fat, protein sparing ~19 % at 1.4 g/kg, glycogen water adds ~0.4 kg. Expected lean about -1.9 (0.8 g/kg) and -1.6 (1.4 g/kg): the 0.8 g/kg arm far less than -3.0, the 1.4 g/kg arm near but outside a narrow band. The 7,700 rule (lean = a quarter of -8.2 kg) gives about -2.0 in both arms, very close to -1.9, so the twin is not expected to beat both baselines."
+}

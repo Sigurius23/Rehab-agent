@@ -1,0 +1,160 @@
+{
+ "study_id": "calerie2",
+ "fields": 22,
+ "traced": 9,
+ "spec_diff": [
+  "duration_days",
+  "population.female_share",
+  "population.age[0]",
+  "population.age[1]",
+  "population.height_cm[0]",
+  "population.height_cm[1]",
+  "population.bmi[0]",
+  "population.bmi[1]",
+  "population.pal",
+  "arms[calorie restriction].protein_g_per_kg",
+  "arms[calorie restriction].fibre_g",
+  "arms[usual diet].protein_g_per_kg",
+  "arms[usual diet].fibre_g"
+ ],
+ "rows": [
+  {
+   "field": "duration_days",
+   "value": 730.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.n",
+   "value": 218.0,
+   "status": "traced",
+   "evidence": "E0004"
+  },
+  {
+   "field": "population.female_share",
+   "value": 0.7,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[0]",
+   "value": 38.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[1]",
+   "value": 7.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[0]",
+   "value": 169.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[1]",
+   "value": 9.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[0]",
+   "value": 25.1,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.bmi[1]",
+   "value": 1.7,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.pal",
+   "value": 1.6,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[calorie restriction].intake.fraction_of_maintenance",
+   "value": 0.883,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "arms[calorie restriction].protein_g_per_kg",
+   "value": 1.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[calorie restriction].fibre_g",
+   "value": 22.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[usual diet].intake.fraction_of_maintenance",
+   "value": 1.0,
+   "status": "traced",
+   "evidence": "E0002"
+  },
+  {
+   "field": "arms[usual diet].protein_g_per_kg",
+   "value": 1.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[usual diet].fibre_g",
+   "value": 18.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[0].mean",
+   "value": -7.5,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[0].se",
+   "value": 0.4,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[1].mean",
+   "value": -5.3,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[1].se",
+   "value": 0.3,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[2].mean",
+   "value": 0.1,
+   "status": "traced",
+   "evidence": "E0005"
+  },
+  {
+   "field": "outcomes[2].se",
+   "value": 0.5,
+   "status": "traced",
+   "evidence": "E0005"
+  }
+ ],
+ "evidence_sha256": "ef2f1b24f205e12bbe2105e61ad6123c750e5263e9ba30189995e76f92ba9706",
+ "false_trace_check": {
+  "planted": 110,
+  "falsely_traced": 5,
+  "rate": 0.045454545454545456
+ }
+}

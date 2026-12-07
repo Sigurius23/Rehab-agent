@@ -176,12 +176,16 @@
   {
    "measure": "ffm_kg",
    "arm": "diet + resistance",
-   "mean": -1.0
+   "before": 58.1,
+   "after": 57.1,
+   "method": "DXA lean (includes glycogen water)"
   },
   {
    "measure": "ffm_kg",
    "arm": "diet + combined",
-   "mean": -1.7
+   "before": 56.5,
+   "after": 54.8,
+   "method": "DXA lean (includes glycogen water)"
   }
  ],
  "assumptions": [
