@@ -1,0 +1,155 @@
+{
+ "study": {
+  "id": "hamano2024_upf",
+  "title": "Ultra-processed vs non-ultra-processed meals for one week each, eaten freely",
+  "citation": "Hamano S et al. Diabetes Obes Metab 2024 (PMID 39267249)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/39267249/",
+  "numbers_source": "weight difference and 95 % CI from the PubMed abstract",
+  "design": "crossover",
+  "duration_days": 7,
+  "used_to_build_model": false,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "population age, height and BMI not in the abstract: assumed 40 +- 10 years, 171 +- 6 cm, BMI 27 +- 3 (overweight or obese men)",
+  "ultra-processed share of energy 80 % vs 0 %; fibre 12 vs 25 g/day (offered meals matched for energy and macronutrients)",
+  "eating freely modelled as maintenance plus the simulator's ultra-processed intake effect",
+  "2-week washout treated as full return to baseline"
+ ],
+ "population": {
+  "n": 9,
+  "female_share": 0.0,
+  "age": [
+   40,
+   10
+  ],
+  "height_cm": [
+   171,
+   6
+  ],
+  "bmi": [
+   27,
+   3
+  ],
+  "pal": 1.5
+ },
+ "arms": [
+  "ultra-processed",
+  "non-ultra-processed"
+ ],
+ "virtual_people_per_arm": 9,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "ultra-processed": {
+   "weight_kg": {
+    "p10": 0.15006690603816142,
+    "p50": 0.24032196798101582,
+    "p90": 0.3295751228324651,
+    "sd_between_people": 0.12138726530006341,
+    "rule_p50": 0.0
+   },
+   "fat_kg": {
+    "p10": 0.10194156788758044,
+    "p50": 0.1582837824221831,
+    "p90": 0.21625640650863368,
+    "sd_between_people": 0.08042530914831576,
+    "rule_p50": 0.0
+   },
+   "ffm_kg": {
+    "p10": 0.04812533815057962,
+    "p50": 0.07984217173237104,
+    "p90": 0.1168910404833351,
+    "sd_between_people": 0.04562065566473298,
+    "rule_p50": 0.0
+   }
+  },
+  "non-ultra-processed": {
+   "weight_kg": {
+    "p10": -0.1050305559347862,
+    "p50": -0.04049438454830442,
+    "p90": 0.040992124856840444,
+    "sd_between_people": 0.1183220530072709,
+    "rule_p50": 0.0
+   },
+   "fat_kg": {
+    "p10": -0.06556024842273922,
+    "p50": -0.026752580616088158,
+    "p90": 0.028369420220449883,
+    "sd_between_people": 0.07785039990365944,
+    "rule_p50": 0.0
+   },
+   "ffm_kg": {
+    "p10": -0.039470307512048206,
+    "p50": -0.013741803932216752,
+    "p90": 0.012134712293908166,
+    "sd_between_people": 0.041368349876868674,
+    "rule_p50": 0.0
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "ultra-processed minus non-ultra-processed",
+   "reported_mean": 1.1,
+   "reported_ci95": [
+    0.2,
+    2.0
+   ],
+   "predicted_p50": 0.2621689958744804,
+   "predicted_p10_p90": [
+    0.16959604767411396,
+    0.40334128954379395
+   ],
+   "error": -0.8378310041255197,
+   "inside_band": false,
+   "crps_twin": 0.7726082300498365,
+   "crps_baselines": {
+    "no change": 1.1,
+    "7700 kcal/kg rule": 1.1
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 0.0
+   },
+   "note": null
+  }
+ ],
+ "summary": {
+  "outcomes": 1,
+  "inside_band": 0,
+  "mean_crps_twin_kg": 0.7726082300498365,
+  "mean_crps_no change_kg": 1.1,
+  "skill_vs_no change": 0.29762888177287594,
+  "outcomes_twin_beats_no change": 1,
+  "mean_crps_7700 kcal/kg rule_kg": 1.1,
+  "skill_vs_7700 kcal/kg rule": 0.29762888177287594,
+  "outcomes_twin_beats_7700 kcal/kg rule": 1
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "evidence": "fresh and pre-registered (2026-12-07, approved by owner, in chat on 2026-12-07 (\"Approve both\")): evidence",
+ "evidence_status": "preregistered",
+ "prereg_check": {
+  "outcomes": [
+   {
+    "index": 0,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   }
+  ],
+  "beats_baselines": {
+   "expected": true,
+   "got": true,
+   "met": true
+  },
+  "expected_result_met": true
+ },
+ "log_hash": "b6e4c16226209b945f6f438a611b9b4304c1cc59920ff3dc62e2f0db2c6224ea"
+}

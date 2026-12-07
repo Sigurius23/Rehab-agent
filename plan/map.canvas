@@ -1852,7 +1852,8 @@
    "x": 4160,
    "y": 660,
    "width": 280,
-   "height": 120
+   "height": 120,
+   "color": "3"
   },
   {
    "id": "t-suit-ble",

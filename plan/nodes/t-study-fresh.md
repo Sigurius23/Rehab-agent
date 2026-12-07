@@ -1,7 +1,11 @@
 ---
 type: "test"
 title: "Fresh studies reproduced by the twin cohorts"
-status: "planned"
+status: "mixed"
+expected: "Per study, in pipeline/studies/prereg/ (approved by the owner 2026-12-07 before the run). Hamano 2024: the 1-week weight difference outside the twins' band; twin beats both baselines. Bray 2012: weight inside the band for 15 % and 25 % protein, outside for 5 %; all three lean changes outside; twin does not beat both baselines"
+result: "Mixed (2026-12-07). Hamano 2024 met: twin +0.26 kg [0.17, 0.40] vs reported +1.1 [0.2, 2.0], CRPS 0.77 vs 1.10 for both baselines. Bray 2012 not met (4 of 6 outcome expectations right): twin weight gain about +5.3 kg in every arm [4.9, 5.9], below 15 % (+6.05) and 25 % (+6.51), so those two fell outside instead of inside; the twin beat the 7,700 kcal rule narrowly (CRPS 1.41 vs 1.47) instead of not. The model gains the same in every arm, including +1.9 kg lean on 5 % protein where people lost 0.7 kg: it has no protein effect without training"
+fresh: "yes"
+record: "validation/results/study_sim/ (study_hamano2024_upf.json, study_bray2012_protein.json, runs.jsonl)"
 area: "nutrition"
 parent: "[[study-testing-ground-published-studies-simulated-on]]"
 source: "owner 2026-12-07"
@@ -28,4 +32,11 @@ pre-registrations in `pipeline/studies/prereg/` with `approved_by` empty (the ru
   reports leg lean mass, which the simulator does not output; it needs a regional lean output first.
 Two studies are not enough to tell model versions apart (the owner's power tables: dozens of discordant outcomes);
 this is a first fresh check, not a validation.
+
+**Run (2026-12-07), after the owner's approval was committed (8fbf338).** Hamano met; Bray not met. What the misses
+say about the model, not fixed: (1) no protein effect outside training: a low-protein surplus should store more as
+fat and lose lean tissue, and protein raised resting expenditure in Bray (more weight on higher protein despite
+that); (2) the twins underpredict weight gain in a surplus by ~1 kg over 8 weeks; (3) no water and glycogen, which
+dominate one-week changes (Hamano). Two fresh studies spent; any model change made because of them makes them
+not fresh for the changed model.
 
