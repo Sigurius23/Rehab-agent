@@ -2,7 +2,7 @@
 
 # Plan map
 
-190 notes: 17 goals, 48 steps, 43 tests, 52 ideas, 30 decisions.
+200 notes: 17 goals, 48 steps, 43 tests, 62 ideas, 30 decisions.
 
 ## The engine
 
@@ -11,11 +11,11 @@ flowchart TB
   r(["A full-body digital twin that<br/>personalises to each person and adapts<br/>as they change"]):::goal_open
   p0(["Sense: measure the person's<br/>movement, forces and body<br/><i>3 done · 7 open · 1 blocked · 10 ideas · 4 decisions</i>"]):::goal_open
   r --> p0
-  p1(["Personalise: the person's own<br/>bones, shape, mass and muscles<br/><i>6 done · 5 open · 1 blocked · 10 ideas · 1 decision</i>"]):::goal_open
+  p1(["Personalise: the person's own<br/>bones, shape, mass and muscles<br/><i>6 done · 5 open · 1 blocked · 15 ideas · 1 decision</i>"]):::goal_open
   r --> p1
   p2(["Simulate: joint loads, muscle<br/>forces and contact for this<br/>body<br/><i>4 done · 7 open · 24 ideas · 1 decision</i>"]):::goal_open
   r --> p2
-  p3(["Adapt: the twin follows the<br/>person over time<br/><i>2 done · 2 open · 1 idea</i>"]):::goal_open
+  p3(["Adapt: the twin follows the<br/>person over time<br/><i>2 done · 2 open · 6 ideas</i>"]):::goal_open
   r --> p3
   p4(["Act: feedback and assistance<br/>from the twin<br/><i>1 done · 3 open · 2 blocked · 4 ideas · 4 decisions</i>"]):::goal_open
   r --> p4
@@ -142,55 +142,65 @@ flowchart LR
   n2(["A Tier-A personal twin from<br/>imaging"]):::goal_open
   n3(["Twin layers from everyday<br/>measurements (Tier C and B)"]):::goal_open
   n4>"Fascia and nerves at several<br/>levels of fidelity"]:::idea_new
-  n5>"Integrate the MRI and CT bone<br/>segmentation pipeline"]:::idea_new
-  n6>"Whole-body fascia, starting with<br/>the Davis IT-band model"]:::idea_new
-  n7>"Fat distribution from photos and<br/>the body surface, wired into the<br/>twin"]:::idea_new
-  n8>"Photo-based against depth-assisted<br/>foot capture, compared<br/>experimentally"]:::idea_new
-  n9>"A foot visualisation pipeline: a<br/>cleaned skin mesh animated by the<br/>functional model"]:::idea_new
-  n10>"Personal muscle architecture:<br/>cross-section, fibre length,<br/>tendon slack, pennation"]:::idea_new
-  n11>"A parameter registry: provenance<br/>labels, uncertainty and permitted<br/>uses"]:::idea_new
-  n12>"A smart scale for muscle and fat<br/>distribution"]:::idea_new
-  n13>"Thoracolumbar full-body model, for<br/>a later spine-load study"]:::idea_new
-  n14["The person's own knee, leg and<br/>shoulder alignment, with clinician<br/>safety flags"]:::step_done
-  n15["Bones from body shape (SKEL joint<br/>centres to the OpenSim scale set)"]:::step_done
-  n16["Muscle capacity from body size,<br/>age and sex, DXA or imaging, and<br/>strength from dynamometry"]:::step_done
-  n17["One body across sessions: the<br/>person folder"]:::step_done
-  n18["Body surface from depth, and mass<br/>distribution from DXA"]:::step_done
-  n19(["Personalise: the person's own<br/>bones, shape, mass and muscles"]):::goal_open
-  n20["Tissue animation from training<br/>video (HIT fat and lean on the<br/>SKEL skeleton)<br/>tests ✗2 ○1"]:::step_open
-  n21["Recorded anatomy changes the<br/>model's geometry: alignment,<br/>anteversion, torsion, leg length<br/>tests ○1"]:::step_open
-  n22["Test the central bet: does a<br/>personalised model make one camera<br/>good enough?<br/>tests ✗1"]:::step_done
-  n23["Torsion, anteversion and<br/>personalised bone geometry as<br/>inferred values with provenance<br/>and uncertainty<br/>tests ○1"]:::step_open
-  n24["A personalised multi-segment foot,<br/>fitted separately for each foot<br/>tests ○1"]:::step_open
-  n25["First Tier-A subject: a<br/>personalised model from MRI or CT"]:::step_blocked
-  n26["Predict muscle and fat change from<br/>what and when the person eats<br/>tests ○1<br/><i>(Adapt)</i>"]:::external
-  n0 -. blocks .-> n25
-  n24 --> n1
-  n19 --> n2
-  n19 --> n3
+  n5>"Body outline from tape<br/>measurements"]:::idea_new
+  n6>"Integrate the MRI and CT bone<br/>segmentation pipeline"]:::idea_new
+  n7>"Catch HSMR pose errors in seated<br/>phases"]:::idea_new
+  n8>"Whole-body fascia, starting with<br/>the Davis IT-band model"]:::idea_new
+  n9>"Faster person detection for long<br/>videos"]:::idea_new
+  n10>"Fat distribution from photos and<br/>the body surface, wired into the<br/>twin"]:::idea_new
+  n11>"Photo-based against depth-assisted<br/>foot capture, compared<br/>experimentally"]:::idea_new
+  n12>"A foot visualisation pipeline: a<br/>cleaned skin mesh animated by the<br/>functional model"]:::idea_new
+  n13>"Interactive 3D viewer for the<br/>tissue animation"]:::idea_new
+  n14>"Personal muscle architecture:<br/>cross-section, fibre length,<br/>tendon slack, pennation"]:::idea_new
+  n15>"A parameter registry: provenance<br/>labels, uncertainty and permitted<br/>uses"]:::idea_new
+  n16>"A smart scale for muscle and fat<br/>distribution"]:::idea_new
+  n17>"Thoracolumbar full-body model, for<br/>a later spine-load study"]:::idea_new
+  n18>"Video jump and box heights:<br/>estimate the floor plane"]:::idea_new
+  n19["The person's own knee, leg and<br/>shoulder alignment, with clinician<br/>safety flags"]:::step_done
+  n20["Bones from body shape (SKEL joint<br/>centres to the OpenSim scale set)"]:::step_done
+  n21["Muscle capacity from body size,<br/>age and sex, DXA or imaging, and<br/>strength from dynamometry"]:::step_done
+  n22["One body across sessions: the<br/>person folder"]:::step_done
+  n23["Body surface from depth, and mass<br/>distribution from DXA"]:::step_done
+  n24(["Personalise: the person's own<br/>bones, shape, mass and muscles"]):::goal_open
+  n25["Tissue animation from training<br/>video (HIT fat and lean on the<br/>SKEL skeleton)<br/>tests ✗2 ○1"]:::step_open
+  n26["Recorded anatomy changes the<br/>model's geometry: alignment,<br/>anteversion, torsion, leg length<br/>tests ○1"]:::step_open
+  n27["Test the central bet: does a<br/>personalised model make one camera<br/>good enough?<br/>tests ✗1"]:::step_done
+  n28["Torsion, anteversion and<br/>personalised bone geometry as<br/>inferred values with provenance<br/>and uncertainty<br/>tests ○1"]:::step_open
+  n29["A personalised multi-segment foot,<br/>fitted separately for each foot<br/>tests ○1"]:::step_open
+  n30["First Tier-A subject: a<br/>personalised model from MRI or CT"]:::step_blocked
+  n31["Predict muscle and fat change from<br/>what and when the person eats<br/>tests ○1<br/><i>(Adapt)</i>"]:::external
+  n0 -. blocks .-> n30
+  n29 --> n1
+  n24 --> n2
+  n24 --> n3
   n4 -.-o n3
-  n5 -.-o n2
-  n6 -.-o n3
-  n7 -.-o n3
-  n8 -.-o n24
-  n9 -.-o n24
+  n5 -.-o n25
+  n6 -.-o n2
+  n7 -.-o n25
+  n8 -.-o n3
+  n9 -.-o n25
   n10 -.-o n3
-  n11 -.-o n3
-  n12 -.-o n3
-  n13 -.-o n3
-  n3 --> n14
-  n3 --> n15
-  n3 --> n16
-  n3 --> n17
-  n3 --> n18
+  n11 -.-o n29
+  n12 -.-o n29
+  n13 -.-o n25
+  n14 -.-o n3
+  n15 -.-o n3
+  n16 -.-o n3
+  n17 -.-o n3
+  n18 -.-o n25
+  n3 --> n19
   n3 --> n20
   n3 --> n21
   n3 --> n22
   n3 --> n23
-  n3 --> n24
-  n2 --> n25
-  n16 -. needed by .-> n26
-  n18 -. needed by .-> n26
+  n3 --> n25
+  n3 --> n26
+  n3 --> n27
+  n3 --> n28
+  n3 --> n29
+  n2 --> n30
+  n21 -. needed by .-> n31
+  n23 -. needed by .-> n31
   classDef goal_open fill:#e1d5f5,stroke:#555,color:#111
   classDef goal_done fill:#c8e6c9,stroke:#555,color:#111
   classDef step_open fill:#ffffff,stroke:#555,color:#111
@@ -334,16 +344,26 @@ flowchart LR
   n2["The smallest detectable change,<br/>measured from repeat sessions<br/>tests ○1"]:::step_open
   n3["Strength calibrated from<br/>dynamometry"]:::step_done
   n4>"Re-personalise automatically from<br/>each session's measurements"]:::idea_new
-  n5(["Adapt: the twin follows the person<br/>over time"]):::goal_open
-  n6["Muscle capacity from body size,<br/>age and sex, DXA or imaging, and<br/>strength from dynamometry<br/><i>(Personalise)</i>"]:::external
-  n7["Body surface from depth, and mass<br/>distribution from DXA<br/><i>(Personalise)</i>"]:::external
-  n5 --> n0
-  n6 -. needed by .-> n0
-  n7 -. needed by .-> n0
-  n5 --> n1
-  n5 --> n2
-  n5 --> n3
-  n4 -.-o n5
+  n5>"Calibrate the lifestyle simulation<br/>from the person's weight log"]:::idea_new
+  n6>"Genetic predisposition as a<br/>simulation input"]:::idea_new
+  n7>"Gut microbiome inputs to the<br/>lifestyle simulation"]:::idea_new
+  n8>"Validate the recovery state<br/>against measured readiness"]:::idea_new
+  n9>"Where fat leaves the body: a<br/>regional fat-change model"]:::idea_new
+  n10(["Adapt: the twin follows the person<br/>over time"]):::goal_open
+  n11["Muscle capacity from body size,<br/>age and sex, DXA or imaging, and<br/>strength from dynamometry<br/><i>(Personalise)</i>"]:::external
+  n12["Body surface from depth, and mass<br/>distribution from DXA<br/><i>(Personalise)</i>"]:::external
+  n10 --> n0
+  n11 -. needed by .-> n0
+  n12 -. needed by .-> n0
+  n10 --> n1
+  n10 --> n2
+  n10 --> n3
+  n4 -.-o n10
+  n5 -.-o n0
+  n6 -.-o n0
+  n7 -.-o n0
+  n8 -.-o n0
+  n9 -.-o n0
   classDef goal_open fill:#e1d5f5,stroke:#555,color:#111
   classDef goal_done fill:#c8e6c9,stroke:#555,color:#111
   classDef step_open fill:#ffffff,stroke:#555,color:#111
@@ -630,25 +650,32 @@ Open steps whose dependencies are done and that no open decision blocks.
 | [[idea-assurance-case]] | new | The validation evidence as an assurance case |
 | [[idea-auto-repersonalise]] | new | Re-personalise automatically from each session's measurements |
 | [[idea-balance-board]] | new | A consumer balance board for our own quiet-standing measurements |
+| [[idea-body-outline-from-tape-measurements]] | new | Body outline from tape measurements |
 | [[idea-bone-segmentation]] | new | Integrate the MRI and CT bone segmentation pipeline |
 | [[idea-brain-activity]] | new | Brain regions lighting up with the person's movement (a TRIBE v2-style model) |
 | [[idea-breathing]] | new | Breathing: rate and chest expansion |
+| [[idea-calibrate-the-lifestyle-simulation-from-the-person]] | new | Calibrate the lifestyle simulation from the person's weight log |
+| [[idea-catch-hsmr-pose-errors-in-seated-phases]] | new | Catch HSMR pose errors in seated phases |
 | [[idea-cumulative-load]] | new | Cumulative load per distance (a per-mile view) |
 | [[idea-emg-reflex]] | new | EMG-informed muscle forces, reflexes and spasticity |
 | [[idea-eu-compliance]] | new | EU compliance before any device leaves the lab |
 | [[idea-exercise-recommendation]] | new | Exercise recommendations from the person's twin |
 | [[idea-external-load]] | new | External load scenarios: how much, and where it is carried |
 | [[idea-fascia-it-band]] | new | Whole-body fascia, starting with the Davis IT-band model |
+| [[idea-faster-person-detection-for-long-videos]] | new | Faster person detection for long videos |
 | [[idea-fat-from-surface]] | new | Fat distribution from photos and the body surface, wired into the twin |
 | [[idea-foot-capture-comparison]] | new | Photo-based against depth-assisted foot capture, compared experimentally |
 | [[idea-foot-visual-pipeline]] | new | A foot visualisation pipeline: a cleaned skin mesh animated by the functional model |
 | [[idea-fppa-deep-flexion]] | new | The knee's projection angle only where it is well conditioned |
 | [[idea-gait-balance]] | new | Gait and balance metrics: walking and sway |
 | [[idea-gait120-emg]] | new | Validate muscle activations against EMG (Gait120) |
+| [[idea-genetic-predisposition-as-a-simulation-input]] | new | Genetic predisposition as a simulation input |
+| [[idea-gut-microbiome-inputs-to-the-lifestyle-simulation]] | new | Gut microbiome inputs to the lifestyle simulation |
 | [[idea-head-neck-scapula]] | new | Head, neck (CVA) and scapula posture metrics |
 | [[idea-implants-bone-density]] | new | Implants and bone density change the simulation, not only the records |
 | [[idea-insole-datasets]] | new | Open insole datasets for checking the sole's readings |
 | [[idea-insole-split-knee-load]] | new | Insole left/right load split against force plates, and its effect on knee load |
+| [[idea-interactive-3d-viewer-for-the-tissue-animation]] | new | Interactive 3D viewer for the tissue animation |
 | [[idea-knee-detail]] | new | Knee detail: medial-lateral contact split, Q-angle and patella height, tibial rotation |
 | [[idea-knee-inputs]] | new | Knee-bending inputs still fixed or generic |
 | [[idea-lab-reference-protocol]] | new | A reference protocol co-designed with a biomechanics lab |
@@ -677,6 +704,9 @@ Open steps whose dependencies are done and that no open decision blocks.
 | [[idea-t1-candidate]] | new | Higher-resolution T1 sole candidate |
 | [[idea-thoracolumbar-model]] | new | Thoracolumbar full-body model, for a later spine-load study |
 | [[idea-uncertainty-runs]] | new | Many-run uncertainty analysis on the GPU |
+| [[idea-validate-the-recovery-state-against-measured-readiness]] | new | Validate the recovery state against measured readiness |
+| [[idea-video-jump-and-box-heights-estimate-the]] | new | Video jump and box heights: estimate the floor plane |
+| [[idea-where-fat-leaves-the-body-a-regional]] | new | Where fat leaves the body: a regional fat-change model |
 
 ## Check
 
