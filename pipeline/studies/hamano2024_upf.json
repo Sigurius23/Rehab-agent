@@ -1,0 +1,70 @@
+{
+ "id": "hamano2024_upf",
+ "title": "Ultra-processed vs non-ultra-processed meals for one week each, eaten freely",
+ "citation": "Hamano S et al. Diabetes Obes Metab 2024 (PMID 39267249)",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/39267249/",
+ "numbers_source": "weight difference and 95 % CI from the PubMed abstract",
+ "used_to_build_model": false,
+ "design": "crossover",
+ "duration_days": 7,
+ "population": {
+  "n": 9,
+  "female_share": 0.0,
+  "age": [
+   40,
+   10
+  ],
+  "height_cm": [
+   171,
+   6
+  ],
+  "bmi": [
+   27,
+   3
+  ],
+  "pal": 1.5
+ },
+ "arms": [
+  {
+   "name": "ultra-processed",
+   "mode": "free",
+   "intake": {
+    "fraction_of_maintenance": 1.0
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 12,
+   "upf_share": 0.8
+  },
+  {
+   "name": "non-ultra-processed",
+   "mode": "free",
+   "intake": {
+    "fraction_of_maintenance": 1.0
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 25,
+   "upf_share": 0.0
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "weight_kg",
+   "difference": [
+    "ultra-processed",
+    "non-ultra-processed"
+   ],
+   "mean": 1.1,
+   "ci95": [
+    0.2,
+    2.0
+   ]
+  }
+ ],
+ "assumptions": [
+  "population age, height and BMI not in the abstract: assumed 40 +- 10 years, 171 +- 6 cm, BMI 27 +- 3 (overweight or obese men)",
+  "ultra-processed share of energy 80 % vs 0 %; fibre 12 vs 25 g/day (offered meals matched for energy and macronutrients)",
+  "eating freely modelled as maintenance plus the simulator's ultra-processed intake effect",
+  "2-week washout treated as full return to baseline"
+ ],
+ "notes": "Fresh: not among the sources of the ultra-processed effect (Hall 2019, eating-rate trial 2025, UPDATE). Exercises the ultra-processed term the planted-defect suite could not see in pooled scores."
+}

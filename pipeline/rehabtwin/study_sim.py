@@ -33,7 +33,7 @@ Spec:
      "arms": [{"name", "mode": "fixed|free",
                "intake": {"fraction_of_maintenance": 0.6, "include_training": true}
                          | {"fraction_of_rmr": 0.9} | {"kcal": 1800},
-               "protein_g_per_kg": 2.4, "fibre_g": 25, "upf_share": 0.0, "sleep_h": 7.5,
+               "protein_g_per_kg": 2.4 | "protein_pct_energy": 15, "fibre_g": 25, "upf_share": 0.0, "sleep_h": 7.5,
                "caffeine": [...], "alcohol_g": 0,
                "training_week": [[{"groups": [...], "sets": 20, "rpe": 8, "minutes": 60}], [], ...]}],
      "outcomes": [{"measure": "weight_kg|fat_kg|ffm_kg", "arm": "name", "mean": -1.4, "sd"|"se"|"ci95": ...,
@@ -94,7 +94,9 @@ def arm_plan(arm: dict, person: dict, days: int) -> dict:
         kcal = float(it["fraction_of_rmr"]) * rmr
     else:
         kcal = float(it.get("fraction_of_maintenance", 1.0)) * (maint + (train_kcal if it.get("include_training") else 0.0))
-    food = dict(name=arm["name"], kcal=kcal, protein_g=float(arm.get("protein_g_per_kg", 1.0)) * person["weight_kg"],
+    protein_g = (float(arm["protein_pct_energy"]) / 100 * kcal / 4.0 if "protein_pct_energy" in arm
+                 else float(arm.get("protein_g_per_kg", 1.0)) * person["weight_kg"])
+    food = dict(name=arm["name"], kcal=kcal, protein_g=protein_g,
                 fibre_g=float(arm.get("fibre_g", 20.0)), upf=False)
     foods = [food]
     upf = float(arm.get("upf_share", 0.0))

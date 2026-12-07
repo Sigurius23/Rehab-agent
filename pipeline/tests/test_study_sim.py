@@ -25,6 +25,8 @@ def _spec(**over):
 def test_every_seed_study_runs_and_scores_every_outcome():
     for f in sorted(STUDIES.glob("*.json")):
         spec = json.loads(f.read_text())
+        if not spec.get("used_to_build_model") and not spec.get("seen_before_prereg"):
+            continue                       # fresh studies are never simulated outside a pre-registered run
         spec["duration_days"] = min(spec["duration_days"], 28)       # keep the suite fast
         res = ss.run_study(spec, worlds=3)
         assert len(res["comparisons"]) == len(spec["outcomes"]), f.name
