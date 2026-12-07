@@ -1,0 +1,63 @@
+{
+ "id": "hall2019_upf",
+ "title": "Ultra-processed vs unprocessed diet, eaten freely, inpatient",
+ "citation": "Hall KD et al. Cell Metab 2019;30:67-77",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7946062",
+ "numbers_source": "weight change mean +- SE from the paper (PMC)",
+ "used_to_build_model": true,
+ "design": "crossover",
+ "duration_days": 14,
+ "population": {
+  "n": 20,
+  "female_share": 0.5,
+  "age": [
+   31,
+   7
+  ],
+  "height_cm": [
+   170,
+   9
+  ],
+  "bmi": [
+   27,
+   1.5
+  ],
+  "pal": 1.5
+ },
+ "arms": [
+  {
+   "name": "ultra-processed",
+   "mode": "free",
+   "intake": {
+    "fraction_of_maintenance": 1.0
+   },
+   "protein_g_per_kg": 1.2,
+   "fibre_g": 15,
+   "upf_share": 0.83
+  },
+  {
+   "name": "unprocessed",
+   "mode": "free",
+   "intake": {
+    "fraction_of_maintenance": 1.0
+   },
+   "protein_g_per_kg": 1.2,
+   "fibre_g": 40,
+   "upf_share": 0.0
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "weight_kg",
+   "arm": "ultra-processed",
+   "mean": 0.9,
+   "se": 0.3
+  },
+  {
+   "measure": "weight_kg",
+   "arm": "unprocessed",
+   "mean": -0.9,
+   "se": 0.3
+  }
+ ]
+}

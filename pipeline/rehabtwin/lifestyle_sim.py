@@ -145,8 +145,9 @@ def _draw(rng, name):
     return mid if rng is None else float(rng.triangular(lo, mid, hi)) if hi > lo else mid
 
 
-def simulate(plan: dict, rng=None) -> dict:
-    """One run. rng None = every effect at its middle value."""
+def simulate(plan: dict, rng=None, effects: dict | None = None) -> dict:
+    """One run. rng None = every effect at its middle value. `effects` fixes the population-wide effect values (one
+    'world' of a virtual cohort); the person's own maintenance error is still drawn from rng."""
     pe = plan["person"]
     sex, age, h_cm, w0 = pe["sex"], float(pe["age"]), float(pe["height_cm"]), float(pe["weight_kg"])
     pal = float(pe.get("pal", 1.5))
@@ -155,7 +156,9 @@ def simulate(plan: dict, rng=None) -> dict:
         w0 * cun_bae_fat_pct(age, sex, w0 / (h_cm / 100) ** 2) / 100.0
     l0 = w0 - f0
     rmr0 = mifflin_rmr(sex, age, h_cm, w0)
-    e = {k: _draw(rng, k) for k in EFFECTS}
+    e = dict(effects) if effects is not None else {k: _draw(rng, k) for k in EFFECTS}
+    if effects is not None:
+        e["maintenance_error"] = _draw(rng, "maintenance_error")
     ei0 = pal * rmr0 * (1 + e["maintenance_error"])          # the person's true maintenance (unknown: sampled)
     delta = ((1 - BETA_TEF) * pal - 1) * rmr0 / w0
     K = ei0 - GAMMA_F * f0 - GAMMA_L * l0 - delta * w0

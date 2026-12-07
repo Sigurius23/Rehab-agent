@@ -1,0 +1,71 @@
+{
+ "id": "nedeltcheva2010",
+ "title": "Sleep 8.5 vs 5.5 h during 14 days of moderate calorie restriction",
+ "citation": "Nedeltcheva AV et al. Ann Intern Med 2010;153:435-441",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/20921542/",
+ "numbers_source": "means from the university press release and abstract summaries; intake approximated as 90 % of resting energy",
+ "used_to_build_model": true,
+ "design": "crossover",
+ "duration_days": 14,
+ "population": {
+  "n": 10,
+  "female_share": 0.3,
+  "age": [
+   41,
+   5
+  ],
+  "height_cm": [
+   172,
+   8
+  ],
+  "bmi": [
+   27.4,
+   2
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  {
+   "name": "8.5 h sleep",
+   "mode": "fixed",
+   "intake": {
+    "fraction_of_rmr": 0.9
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 20,
+   "sleep_h": 8.5
+  },
+  {
+   "name": "5.5 h sleep",
+   "mode": "fixed",
+   "intake": {
+    "fraction_of_rmr": 0.9
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 20,
+   "sleep_h": 5.5
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "fat_kg",
+   "arm": "8.5 h sleep",
+   "mean": -1.4
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "5.5 h sleep",
+   "mean": -0.6
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "8.5 h sleep",
+   "mean": -1.5
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "5.5 h sleep",
+   "mean": -2.4
+  }
+ ]
+}

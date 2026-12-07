@@ -1,0 +1,121 @@
+{
+ "study": {
+  "id": "hall2019_upf",
+  "title": "Ultra-processed vs unprocessed diet, eaten freely, inpatient",
+  "citation": "Hall KD et al. Cell Metab 2019;30:67-77",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7946062",
+  "numbers_source": "weight change mean +- SE from the paper (PMC)",
+  "design": "crossover",
+  "duration_days": 14,
+  "used_to_build_model": true
+ },
+ "population": {
+  "n": 20,
+  "female_share": 0.5,
+  "age": [
+   31,
+   7
+  ],
+  "height_cm": [
+   170,
+   9
+  ],
+  "bmi": [
+   27,
+   1.5
+  ],
+  "pal": 1.5
+ },
+ "arms": [
+  "ultra-processed",
+  "unprocessed"
+ ],
+ "virtual_people_per_arm": 20,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "ultra-processed": {
+   "weight_kg": {
+    "p10": 0.2699489822342811,
+    "p50": 0.43585379815468595,
+    "p90": 0.5732266792372921,
+    "sd_between_people": 0.22202894162237502
+   },
+   "fat_kg": {
+    "p10": 0.19245569307625102,
+    "p50": 0.3022899781203589,
+    "p90": 0.39672079281939127,
+    "sd_between_people": 0.15359672911125058
+   },
+   "ffm_kg": {
+    "p10": 0.08201824591580344,
+    "p50": 0.13072806080373328,
+    "p90": 0.17591301002613063,
+    "sd_between_people": 0.0752982016771517
+   }
+  },
+  "unprocessed": {
+   "weight_kg": {
+    "p10": -0.2167920935347567,
+    "p50": -0.14496218632234825,
+    "p90": -0.09408921041485904,
+    "sd_between_people": 0.22713380929921406
+   },
+   "fat_kg": {
+    "p10": -0.14901431798441825,
+    "p50": -0.09921675787747333,
+    "p90": -0.06651809197813503,
+    "sd_between_people": 0.15641903560230347
+   },
+   "ffm_kg": {
+    "p10": -0.06655213111859465,
+    "p50": -0.04439337683096341,
+    "p90": -0.029610860798066196,
+    "sd_between_people": 0.07269830640183891
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "ultra-processed",
+   "reported_mean": 0.9,
+   "reported_ci95": [
+    0.31200000000000006,
+    1.488
+   ],
+   "predicted_p50": 0.43585379815468595,
+   "predicted_p10_p90": [
+    0.2699489822342811,
+    0.5732266792372921
+   ],
+   "error": -0.4641462018453141,
+   "verdict": "consistent",
+   "note": null
+  },
+  {
+   "measure": "weight_kg",
+   "what": "unprocessed",
+   "reported_mean": -0.9,
+   "reported_ci95": [
+    -1.488,
+    -0.31200000000000006
+   ],
+   "predicted_p50": -0.14496218632234825,
+   "predicted_p10_p90": [
+    -0.2167920935347567,
+    -0.09408921041485904
+   ],
+   "error": 0.7550378136776518,
+   "verdict": "not consistent",
+   "note": null
+  }
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ]
+}

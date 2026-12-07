@@ -1,0 +1,143 @@
+{
+ "study": {
+  "id": "nedeltcheva2010",
+  "title": "Sleep 8.5 vs 5.5 h during 14 days of moderate calorie restriction",
+  "citation": "Nedeltcheva AV et al. Ann Intern Med 2010;153:435-441",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20921542/",
+  "numbers_source": "means from the university press release and abstract summaries; intake approximated as 90 % of resting energy",
+  "design": "crossover",
+  "duration_days": 14,
+  "used_to_build_model": true
+ },
+ "population": {
+  "n": 10,
+  "female_share": 0.3,
+  "age": [
+   41,
+   5
+  ],
+  "height_cm": [
+   172,
+   8
+  ],
+  "bmi": [
+   27.4,
+   2
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  "8.5 h sleep",
+  "5.5 h sleep"
+ ],
+ "virtual_people_per_arm": 10,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "8.5 h sleep": {
+   "weight_kg": {
+    "p10": -1.4551417203056385,
+    "p50": -1.3573526564310123,
+    "p90": -1.2654905241058498,
+    "sd_between_people": 0.24915608136579886
+   },
+   "fat_kg": {
+    "p10": -1.0047208598547954,
+    "p50": -0.9410884823032577,
+    "p90": -0.8552211131358263,
+    "sd_between_people": 0.1720774756886073
+   },
+   "ffm_kg": {
+    "p10": -0.47599146791532904,
+    "p50": -0.4313121224207361,
+    "p90": -0.3592714126857868,
+    "sd_between_people": 0.11252652686022421
+   }
+  },
+  "5.5 h sleep": {
+   "weight_kg": {
+    "p10": -2.268283643978481,
+    "p50": -1.9472190809209011,
+    "p90": -1.6904322452986738,
+    "sd_between_people": 0.3376119802166434
+   },
+   "fat_kg": {
+    "p10": -0.8561980203447039,
+    "p50": -0.7773583554066406,
+    "p90": -0.673963179702052,
+    "sd_between_people": 0.13476936395504038
+   },
+   "ffm_kg": {
+    "p10": -1.4909820031167245,
+    "p50": -1.203145563533913,
+    "p90": -0.8311334535402471,
+    "sd_between_people": 0.21416743157652082
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "fat_kg",
+   "what": "8.5 h sleep",
+   "reported_mean": -1.4,
+   "reported_ci95": null,
+   "predicted_p50": -0.9410884823032577,
+   "predicted_p10_p90": [
+    -1.0047208598547954,
+    -0.8552211131358263
+   ],
+   "error": 0.4589115176967422,
+   "verdict": "outside predicted band",
+   "note": null
+  },
+  {
+   "measure": "fat_kg",
+   "what": "5.5 h sleep",
+   "reported_mean": -0.6,
+   "reported_ci95": null,
+   "predicted_p50": -0.7773583554066406,
+   "predicted_p10_p90": [
+    -0.8561980203447039,
+    -0.673963179702052
+   ],
+   "error": -0.17735835540664058,
+   "verdict": "outside predicted band",
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "8.5 h sleep",
+   "reported_mean": -1.5,
+   "reported_ci95": null,
+   "predicted_p50": -0.4313121224207361,
+   "predicted_p10_p90": [
+    -0.47599146791532904,
+    -0.3592714126857868
+   ],
+   "error": 1.0686878775792639,
+   "verdict": "outside predicted band",
+   "note": null
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "5.5 h sleep",
+   "reported_mean": -2.4,
+   "reported_ci95": null,
+   "predicted_p50": -1.203145563533913,
+   "predicted_p10_p90": [
+    -1.4909820031167245,
+    -0.8311334535402471
+   ],
+   "error": 1.196854436466087,
+   "verdict": "outside predicted band",
+   "note": null
+  }
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ]
+}

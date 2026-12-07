@@ -1,0 +1,138 @@
+{
+ "study": {
+  "id": "calerie2",
+  "title": "Two years of calorie restriction in non-obese adults (CALERIE 2)",
+  "citation": "Ravussin E et al. J Gerontol 2015; Kraus WE et al. Lancet Diabetes Endocrinol 2019",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5366052",
+  "numbers_source": "2-year changes mean +- SE (Kraus 2019); achieved restriction 11.7 % (2015)",
+  "design": "parallel",
+  "duration_days": 730,
+  "used_to_build_model": true
+ },
+ "population": {
+  "n": 218,
+  "female_share": 0.7,
+  "age": [
+   38,
+   7
+  ],
+  "height_cm": [
+   169,
+   9
+  ],
+  "bmi": [
+   25.1,
+   1.7
+  ],
+  "pal": 1.6
+ },
+ "arms": [
+  "calorie restriction",
+  "usual diet"
+ ],
+ "virtual_people_per_arm": 60,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "calorie restriction": {
+   "weight_kg": {
+    "p10": -11.557531513853643,
+    "p50": -10.321439974421434,
+    "p90": -9.605810911418262,
+    "sd_between_people": 5.089940247718545
+   },
+   "fat_kg": {
+    "p10": -7.387240779143925,
+    "p50": -6.556451500561378,
+    "p90": -6.023108342973647,
+    "sd_between_people": 3.219246548707413
+   },
+   "ffm_kg": {
+    "p10": -4.351269031343488,
+    "p50": -3.851251158377137,
+    "p90": -3.5462964919629676,
+    "sd_between_people": 2.1346007248405714
+   }
+  },
+  "usual diet": {
+   "weight_kg": {
+    "p10": -1.0321831428105765,
+    "p50": 0.05694851591864941,
+    "p90": 0.7214030397433023,
+    "sd_between_people": 4.961378482741848
+   },
+   "fat_kg": {
+    "p10": -0.6127117478693631,
+    "p50": 0.12137153013237043,
+    "p90": 0.558686116117085,
+    "sd_between_people": 3.395124890137975
+   },
+   "ffm_kg": {
+    "p10": -0.42873783384584524,
+    "p50": -0.04540120182217932,
+    "p90": 0.14732103939364896,
+    "sd_between_people": 1.6091118406946818
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "calorie restriction",
+   "reported_mean": -7.5,
+   "reported_ci95": [
+    -8.284,
+    -6.716
+   ],
+   "predicted_p50": -10.321439974421434,
+   "predicted_p10_p90": [
+    -11.557531513853643,
+    -9.605810911418262
+   ],
+   "error": -2.821439974421434,
+   "verdict": "not consistent",
+   "note": null
+  },
+  {
+   "measure": "fat_kg",
+   "what": "calorie restriction",
+   "reported_mean": -5.3,
+   "reported_ci95": [
+    -5.888,
+    -4.712
+   ],
+   "predicted_p50": -6.556451500561378,
+   "predicted_p10_p90": [
+    -7.387240779143925,
+    -6.023108342973647
+   ],
+   "error": -1.2564515005613783,
+   "verdict": "not consistent",
+   "note": null
+  },
+  {
+   "measure": "weight_kg",
+   "what": "usual diet",
+   "reported_mean": 0.1,
+   "reported_ci95": [
+    -0.88,
+    1.08
+   ],
+   "predicted_p50": 0.05694851591864941,
+   "predicted_p10_p90": [
+    -1.0321831428105765,
+    0.7214030397433023
+   ],
+   "error": -0.043051484081350594,
+   "verdict": "consistent",
+   "note": null
+  }
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ]
+}

@@ -2,7 +2,7 @@
 
 # Plan map
 
-200 notes: 17 goals, 48 steps, 43 tests, 62 ideas, 30 decisions.
+202 notes: 17 goals, 49 steps, 44 tests, 62 ideas, 30 decisions.
 
 ## The engine
 
@@ -15,7 +15,7 @@ flowchart TB
   r --> p1
   p2(["Simulate: joint loads, muscle<br/>forces and contact for this<br/>body<br/><i>4 done · 7 open · 24 ideas · 1 decision</i>"]):::goal_open
   r --> p2
-  p3(["Adapt: the twin follows the<br/>person over time<br/><i>2 done · 2 open · 6 ideas</i>"]):::goal_open
+  p3(["Adapt: the twin follows the<br/>person over time<br/><i>2 done · 3 open · 6 ideas</i>"]):::goal_open
   r --> p3
   p4(["Act: feedback and assistance<br/>from the twin<br/><i>1 done · 3 open · 2 blocked · 4 ideas · 4 decisions</i>"]):::goal_open
   r --> p4
@@ -350,11 +350,12 @@ flowchart LR
   n8>"Validate the recovery state<br/>against measured readiness"]:::idea_new
   n9>"Where fat leaves the body: a<br/>regional fat-change model"]:::idea_new
   n10(["Adapt: the twin follows the person<br/>over time"]):::goal_open
-  n11["Muscle capacity from body size,<br/>age and sex, DXA or imaging, and<br/>strength from dynamometry<br/><i>(Personalise)</i>"]:::external
-  n12["Body surface from depth, and mass<br/>distribution from DXA<br/><i>(Personalise)</i>"]:::external
+  n11["Study testing ground: published<br/>studies simulated on twin cohorts<br/>tests ○1"]:::step_open
+  n12["Muscle capacity from body size,<br/>age and sex, DXA or imaging, and<br/>strength from dynamometry<br/><i>(Personalise)</i>"]:::external
+  n13["Body surface from depth, and mass<br/>distribution from DXA<br/><i>(Personalise)</i>"]:::external
   n10 --> n0
-  n11 -. needed by .-> n0
   n12 -. needed by .-> n0
+  n13 -. needed by .-> n0
   n10 --> n1
   n10 --> n2
   n10 --> n3
@@ -364,6 +365,8 @@ flowchart LR
   n7 -.-o n0
   n8 -.-o n0
   n9 -.-o n0
+  n10 --> n11
+  n0 -. needed by .-> n11
   classDef goal_open fill:#e1d5f5,stroke:#555,color:#111
   classDef goal_done fill:#c8e6c9,stroke:#555,color:#111
   classDef step_open fill:#ffffff,stroke:#555,color:#111
@@ -530,6 +533,7 @@ flowchart LR
 - t-regional: no expected result: write it before the test runs
 - t-slimevr: no expected result: write it before the test runs
 - t-smallest-detectable-change: no expected result: write it before the test runs
+- t-study-fresh: no expected result: write it before the test runs
 - t-suit-ble: no expected result: write it before the test runs
 
 ## Ready to work on now
@@ -595,6 +599,7 @@ Open steps whose dependencies are done and that no open decision blocks.
 | [[t-smallest-detectable-change]] | planned |  |  |  |
 | [[t-spacing-convergence]] | failed | n/a | The largest change between the two finest spacings is at most 1.0 point for every share and paired difference, shrinking each step | Not converged: 1.67 points from 3.75 to 2.5 mm. Shrinking: yes. Paired differences within 0.89 |
 | [[t-spacing-finer]] | planned |  | The same criterion as the first convergence test, met at the next finer pair of spacings |  |
+| [[t-study-fresh]] | planned |  |  |  |
 | [[t-suit-ble]] | planned |  |  |  |
 | [[t-tissue-display-pattern]] | planned |  | Proposal (to be detailed before approval): once each region's fat is scaled to the subject's MRI amount, HIT's local fat-thickness map follows the subject's own map better than the cohort-average map does |  |
 | [[t-tissue-hit-mri]] | failed | no | Proposal: with the person's own body shape HIT's subcutaneous-fat fraction tracks MRI (r >= 0.80 per sex, MAE <= 5 points); from sex, height and mass alone r >= 0.60 and MAE <= 6, better than the sex average; the trunk-vs-legs split follows MRI with the own shape (r >= 0.5) but not from height and mass alone (r < 0.5); on LabValidation the same person's videos agree within 1 point (ICC >= 0.9) | Not met (2026-12-05): checks 1-3 fail (own shape r 0.64 men / 0.85 women, MAE 6.8 / 5.6; height and mass alone r 0.62 / 0.87; trunk share 0.37 / 0.79 own shape and 0.38 / 0.65 from height and mass); 4-5 pass. HIT's estimates barely vary between people (SD 1.1 / 2.3 points vs MRI 7.4) and follow height and mass (own shape vs height + mass r 0.98) |

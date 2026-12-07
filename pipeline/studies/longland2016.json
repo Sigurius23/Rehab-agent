@@ -1,0 +1,225 @@
+{
+ "id": "longland2016",
+ "title": "Higher vs lower protein in a 40 % energy deficit with intense training",
+ "citation": "Longland TM et al. Am J Clin Nutr 2016;103:738-746",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/26817506/",
+ "numbers_source": "group means from secondary write-ups (check against the paper's table); no SDs found",
+ "used_to_build_model": false,
+ "design": "parallel",
+ "duration_days": 28,
+ "population": {
+  "n": 40,
+  "female_share": 0.0,
+  "age": [
+   23,
+   2
+  ],
+  "height_cm": [
+   180,
+   7
+  ],
+  "bmi": [
+   29.6,
+   3
+  ],
+  "pal": 1.5,
+  "trained": false
+ },
+ "arms": [
+  {
+   "name": "2.4 g/kg protein",
+   "mode": "fixed",
+   "intake": {
+    "fraction_of_maintenance": 0.6,
+    "include_training": true
+   },
+   "protein_g_per_kg": 2.4,
+   "fibre_g": 25,
+   "sleep_h": 7.5,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 21,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [
+     {
+      "groups": [],
+      "sets": 0,
+      "minutes": 30,
+      "met": 8.0
+     }
+    ],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 21,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [
+     {
+      "groups": [],
+      "sets": 0,
+      "minutes": 30,
+      "met": 8.0
+     }
+    ],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 21,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [
+     {
+      "groups": [],
+      "sets": 0,
+      "minutes": 30,
+      "met": 8.0
+     }
+    ],
+    []
+   ]
+  },
+  {
+   "name": "1.2 g/kg protein",
+   "mode": "fixed",
+   "intake": {
+    "fraction_of_maintenance": 0.6,
+    "include_training": true
+   },
+   "protein_g_per_kg": 1.2,
+   "fibre_g": 25,
+   "sleep_h": 7.5,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 21,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [
+     {
+      "groups": [],
+      "sets": 0,
+      "minutes": 30,
+      "met": 8.0
+     }
+    ],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 21,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [
+     {
+      "groups": [],
+      "sets": 0,
+      "minutes": 30,
+      "met": 8.0
+     }
+    ],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 21,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [
+     {
+      "groups": [],
+      "sets": 0,
+      "minutes": 30,
+      "met": 8.0
+     }
+    ],
+    []
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "ffm_kg",
+   "arm": "2.4 g/kg protein",
+   "mean": 1.2
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "1.2 g/kg protein",
+   "mean": 0.1
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "2.4 g/kg protein",
+   "mean": -4.8
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "1.2 g/kg protein",
+   "mean": -3.5
+  }
+ ],
+ "notes": "Training approximated as 3 full-body resistance days and 3 interval days a week; body composition by 4-compartment model (lean = fat-free mass)."
+}
