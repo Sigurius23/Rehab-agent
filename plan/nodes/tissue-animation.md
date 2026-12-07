@@ -151,3 +151,13 @@ the first batch showed, and the changes:
 - The fat panel faces the person and the skeleton panel is 45 degrees to their right, whatever the camera's
   position (Cam1 sees subject 3 23 degrees off; a side-on phone clip would otherwise show the fat map side-on).
 
+**Simulated plans on the animation (2026-12-07, prototype).** `pipeline/rehabtwin/lifestyle_sim.py` simulates a plan of
+food, drink, sleep and training day by day (Hall 2011 energy model plus sourced modifiers, Monte Carlo band; evidence
+in docs/research-diet-simulation.md). `animate/run_sim_week.sh OUT_DIR SIM_JSON DAY VIDEO SEQ` shows day N on the same
+video: the body is refitted to the simulated mass (fat + fat-free, Monte Carlo median), HIT's fat layer for that body
+is scaled so the fat volume (thickness x area over the body) changes by the simulated fat ratio from the start body,
+and the lean tissue is coloured by that day's recovery per muscle group (red recovered, blue fatigued; SMPL parts ->
+groups, trunk split front/back). Demo: an illustrative 12-week plan for the subject 3 Cam1 clip (63.5 -> 57.8 kg,
+fat 18.9 -> 14.4 kg; layer scale 0.90 on top of HIT's own change). Tier C: a scenario, not a prediction; where fat
+leaves the body follows HIT's layout for the new size, not a regional model.
+

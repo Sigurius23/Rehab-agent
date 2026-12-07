@@ -15,6 +15,8 @@ which runs in the HSMR environment (it needs SKEL). Model files, data and output
 | `animate/run_labval.sh` | all three steps for one LabValidation trial (Cam2, round-2 HSMR route; height, mass, sex from the session metadata; box for DJ, seat for STS trials) |
 | `animate/run_video.sh` | any video -> animation in one command (HSMR, adapter, shape, frames, render); for the owner's own clips |
 | `animate/hsmr_dump.py` | HSMR's demo without the overlay video (identical dump, 4.5 min faster per 710 frames) |
+| `animate/run_sim_week.sh` | day N of a simulated plan (lifestyle_sim) on the same video: refitted body, scaled fat, recovery colours |
+| `animate/plot_lifestyle.py` | chart of a lifestyle_sim result |
 | `animate/tape_tissue.py` | step 1b (plain numpy): leg and trunk fat/lean from tape (NHANES model) or from a DXA record, as factors against the size-only prediction → `tape_tissue.json` |
 
 ```

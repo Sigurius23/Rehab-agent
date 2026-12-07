@@ -122,6 +122,55 @@ def tissue_meshes(hit, betas):
     return meshes, cano
 
 
+def skin_fat_thickness(hit, betas):
+    """Fat thickness (mm) per SMPL skin vertex in the canonical pose: the distance to HIT's lean tissue or bone,
+    whichever is nearer, where HIT has a fat layer near that point (a fat-surface vertex within 25 mm; its vertices
+    are ~1 cm apart, so a tighter gate zeroed half the pelvis), else 0; smoothed. Returns (thick_mm, meshes without
+    bone, cano, canonical skin mesh)."""
+    import trimesh
+    from scipy.spatial import cKDTree
+    meshes, cano = tissue_meshes(hit, betas)
+    faces = np.asarray(hit.hl.smpl.faces, dtype=np.int64)
+    cano_skin = trimesh.Trimesh(cano['verts'], faces, process=False)
+    d_lean = cKDTree(np.asarray(meshes['lean'].vertices)).query(cano['verts'])[0]
+    # over bone without muscle (shin, knee, ankle, iliac crest) the fat lies on the bone
+    d_lean = np.minimum(d_lean, cKDTree(np.asarray(meshes.pop('bone').vertices)).query(cano['verts'])[0])
+    d_fat = cKDTree(np.asarray(meshes['fat'].vertices)).query(cano['verts'])[0]
+    thick_mm = np.where(d_fat < FAT_GATE_M, 1000 * d_lean, 0.0)
+    return smooth_on_mesh(cano_skin, thick_mm, 3), meshes, cano, cano_skin
+
+
+def fat_volume_proxy(thick_mm, mesh, mask):
+    """Sum of thickness x vertex area over `mask` (litres-like units; only ratios are used)."""
+    va = np.bincount(np.asarray(mesh.faces).ravel(), np.repeat(mesh.area_faces / 3, 3), minlength=len(mesh.vertices))
+    return float((thick_mm * va)[mask].sum())
+
+
+# SMPL parts -> the simulator's muscle groups (trunk parts split front/back at the part's joint)
+GROUP_PARTS = {'legs': (1, 2, 4, 5, 7, 8, 10, 11), 'hips': (0,), 'shoulders': (13, 14), 'arms': (16, 17, 18, 19, 20, 21)}
+FATIGUED_RGB = (0.30, 0.42, 0.80)
+READINESS_FULL_COLOUR = 0.5      # readiness at or below this is drawn fully in the fatigued colour
+
+
+def lean_groups(lean_verts, cano):
+    """Muscle group name per canonical lean vertex (None: head, neck, hands, feet beyond the groups)."""
+    from scipy.spatial import cKDTree
+    part = cano['lbs_weights'].argmax(1)[cKDTree(cano['verts']).query(lean_verts)[1]]
+    J = cano['joints']
+    out = np.array([None] * len(lean_verts), dtype=object)
+    for g, ps in GROUP_PARTS.items():
+        out[np.isin(part, ps)] = g
+    near_shoulder = np.isin(part, (16, 17)) & (np.minimum(np.linalg.norm(lean_verts - J[16], axis=1),
+                                                         np.linalg.norm(lean_verts - J[17], axis=1)) < 0.10)
+    out[near_shoulder] = 'shoulders'
+    for p_ in (3, 6, 9):                                     # spine1-3: SMPL faces +z in its canonical pose
+        m = part == p_
+        front = lean_verts[:, 2] > J[p_, 2]
+        out[m & ~front] = 'back'
+        out[m & front] = 'chest' if p_ == 9 else 'core'
+    return out
+
+
 PLAIN_PARTS = [15, 7, 8, 10, 11, 20, 21, 22, 23]  # SMPL head, ankles/feet, hands: shown as plain skin in the fat map
 
 
@@ -314,6 +363,9 @@ def main():
     ap.add_argument('--focal-px', type=float, help='camera focal length in pixels (default: 0.71 x the long side, '
                     'a typical phone main camera); used for vertical moves only')
     ap.add_argument('--no-level', action='store_true', help='keep the camera tilt (do not align the floor to the heels)')
+    ap.add_argument('--sim', help='lifestyle_sim result JSON: fat amount and muscle recovery on --sim-day')
+    ap.add_argument('--sim-day', type=int, help='day of the simulated plan (default: the last)')
+    ap.add_argument('--sim-ref-person', help="person.json at the plan's start (its fat layer is the reference)")
     ap.add_argument('--tag', default='', help='short label drawn on the fat panel (e.g. which tape input)')
     a = ap.parse_args()
     os.environ.setdefault('PYOPENGL_PLATFORM', 'egl')
@@ -339,23 +391,12 @@ def main():
     print(f'camera tilt {tilt:.1f} deg removed, focal {focal} px', flush=True)
     lift = heights_from_track(a.seq, fr, skin, Rg, focal) if a.seq else np.zeros(n)
     hit = ht.Hit(person['gender'], compression=False)
-    meshes, cano = tissue_meshes(hit, person['betas'])
+    thick_mm, meshes, cano, cano_skin = skin_fat_thickness(hit, person['betas'])
     tape = json.load(open(a.tape)) if a.tape else None
     print(f'tissue surfaces {time.time() - t0:.0f}s', {k: len(m.vertices) for k, m in meshes.items()}, flush=True)
-    # fat map on the person's own skin (SMPL, so no holes or fragments): at each skin vertex, the distance to HIT's
-    # lean tissue or bone, whichever is nearer, where HIT has a fat layer near that point (a fat-surface vertex within 25 mm; its vertices are ~1 cm
-    # apart, so a tighter gate zeroed half the pelvis), else 0. Head, hands and feet
-    # are shown plain (HIT's layer there is thin and fragmentary).
+    # fat map on the person's own skin (SMPL, so no holes or fragments); head, hands and feet shown plain
     from matplotlib import colormaps
-    from scipy.spatial import cKDTree
     faces = np.asarray(hit.hl.smpl.faces, dtype=np.int64)
-    cano_skin = trimesh.Trimesh(cano['verts'], faces, process=False)
-    d_lean = cKDTree(np.asarray(meshes['lean'].vertices)).query(cano['verts'])[0]
-    # over bone without muscle (shin, knee, ankle, iliac crest) the fat lies on the bone
-    d_lean = np.minimum(d_lean, cKDTree(np.asarray(meshes.pop('bone').vertices)).query(cano['verts'])[0])
-    d_fat = cKDTree(np.asarray(meshes['fat'].vertices)).query(cano['verts'])[0]
-    thick_mm = np.where(d_fat < FAT_GATE_M, 1000 * d_lean, 0.0)
-    thick_mm = smooth_on_mesh(cano_skin, thick_mm, 3)
     part = cano['lbs_weights'].argmax(1)
     plain = np.isin(part, PLAIN_PARTS)
     prop = None
@@ -367,6 +408,30 @@ def main():
               f'top {prop[0].bounds[1][1]:.2f} m, shown {int((prop[1] > 0).sum())} frames', flush=True)
     cmap = colormaps['YlOrRd']
     tape_counts = None
+    sim, lean_rgba = None, None
+    if a.sim:                    # lifestyle_sim result: fat amount on day N, recovery colours
+        res = json.load(open(a.sim))
+        nd = len(res['band']['fat_kg']['p50'])
+        day = min(a.sim_day or nd, nd)
+        f0, fN = res['start']['fat_kg'], res['band']['fat_kg']['p50'][day - 1]
+        ref = json.load(open(a.sim_ref_person)) if a.sim_ref_person else person
+        thick_ref, _, _, skin_ref = skin_fat_thickness(hit, ref['betas']) if a.sim_ref_person else (thick_mm, 0, 0, cano_skin)
+        body = ~plain
+        # this body's HIT fat layer, scaled so its volume changes from the start by the simulated fat ratio
+        k = (fN / f0) * fat_volume_proxy(thick_ref, skin_ref, body) / fat_volume_proxy(thick_mm, cano_skin, body)
+        thick_mm = thick_mm * k
+        ready = {g: res['band']['readiness'][g]['p50'][day - 1] for g in res['band']['readiness']}
+        groups = lean_groups(np.asarray(meshes['lean'].vertices), cano)
+        r = np.array([ready.get(g, 1.0) if g is not None else 1.0 for g in groups])
+        t = np.clip((1 - r) / (1 - READINESS_FULL_COLOUR), 0, 1)[:, None]
+        lean_srgb = (1 - t) * np.array(COLOURS['lean'][:3]) + t * np.array(FATIGUED_RGB)
+        lean_rgba = linear(np.concatenate([lean_srgb, np.ones((len(r), 1))], 1).astype(np.float32))
+        b_ = res['band']
+        sim = dict(day=day, fat_kg=fN, fat_p10=b_['fat_kg']['p10'][day - 1], fat_p90=b_['fat_kg']['p90'][day - 1],
+                   ffm_kg=b_['ffm_kg']['p50'][day - 1], start_fat_kg=f0, start_ffm_kg=res['start']['ffm_kg'],
+                   thickness_scale=float(k), readiness=ready, mode=res.get('mode'))
+        print('simulation day', day, {kk: round(v, 3) if isinstance(v, float) else v for kk, v in sim.items()
+                                      if kk != 'readiness'}, flush=True)
     if tape:                     # the local thickness scaled region by region (display only; shape kept)
         fac, tape_counts = tape_fat_factor(cano_skin, cano, tape['fat_factor'], smooth_iters=10)
         thick_mm = thick_mm * fac
@@ -449,6 +514,14 @@ def main():
         if panel == 'muscle':                             # bones, and the lean tissue on the left half
             for k, mk in (('bone', 'bone'), ('lean_half', 'lean')):
                 v, fa = ms[k]
+                if k == 'lean_half' and lean_rgba is not None:       # coloured by recovery
+                    nrm = trimesh.Trimesh(v, fa, process=False).vertex_normals
+                    scene.add(pyrender.Mesh([pyrender.Primitive(
+                        positions=v.astype(np.float32), normals=nrm.astype(np.float32),
+                        indices=fa.astype(np.uint32), color_0=lean_rgba,
+                        material=pyrender.MetallicRoughnessMaterial(metallicFactor=0.0, roughnessFactor=0.8,
+                                                                    doubleSided=True))]))
+                    continue
                 scene.add(pyrender.Mesh.from_trimesh(trimesh.Trimesh(v, fa, process=False), material=mats[mk],
                                                      smooth=True))
         else:                                             # the skin, coloured by the fat thickness under it
@@ -501,6 +574,13 @@ def main():
             put(fatp, f'trunk fat {100 * (ff["trunk"] - 1):+.0f} %   leg fat {100 * (ff["legs"] - 1):+.0f} %', H - 76, 0.42)
             if tape.get('source', 'tape') == 'tape':
                 put(fatp, '(NHANES model; real differences are larger)', H - 56, 0.38)
+        if sim:
+            put(fatp, f'simulated plan, day {sim["day"]} ({sim["mode"]} intake)', 44, 0.42)
+            put(fatp, f'fat {sim["fat_kg"]:.1f} kg (10-90 %: {sim["fat_p10"]:.1f}-{sim["fat_p90"]:.1f}), '
+                      f'start {sim["start_fat_kg"]:.1f}', H - 76, 0.42)
+            put(fatp, f'fat-free {sim["ffm_kg"]:.1f} kg, start {sim["start_ffm_kg"]:.1f}', H - 56, 0.42)
+            put(mus, f'muscle colour: recovery on day {sim["day"]}', 98, 0.42)
+            put(mus, 'red = recovered, blue = fatigued (assumption)', 116, 0.42)
         if a.tag:
             put(fatp, a.tag, H - 34, 0.42)
         bar = (cmap(np.linspace(1, 0, 200))[:, :3] * 255).astype(np.uint8)      # sRGB, drawn directly
@@ -512,6 +592,8 @@ def main():
         frame = np.ascontiguousarray(np.concatenate([left, mus, fatp], 1))
         foot = ('Fat: HIT layout, leg/trunk amount ' + ('from DXA' if tape.get('source') == 'dxa' else
                 'from tape (NHANES model) - estimate, not a scan')) if tape else 'Estimate from body shape, height and mass (HIT model, Tier C) - not a measurement'
+        if sim:
+            foot = 'Simulation (prototype, Tier C): body mass and fat amount from the plan; layout from HIT - not a prediction for this person'
         cv2.putText(frame, foot,
                     (left.shape[1] + 10, H - 12), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (60, 60, 60), 1, cv2.LINE_AA)
         frame = frame[:, : frame.shape[1] // 8 * 8]
@@ -543,6 +625,7 @@ def main():
                                               'vertices_per_region': tape_counts, 'warnings': tape['warnings']},
                'prop': None if prop is None else {'kind': a.prop, 'top_m': float(prop[0].bounds[1][1]),
                                                   'frames_shown': int((prop[1] > 0).sum())},
+               'sim': sim,
                'camera_tilt_deg': tilt, 'person_facing_deg_from_camera': facing_deg, 'focal_px': focal,
                'lift_m_max': float(lift.max()), 'lifted_frames': int((lift > 0).sum()),
                'seconds': time.time() - t0}, open(os.path.splitext(a.out)[0] + '_info.json', 'w'), indent=1)
