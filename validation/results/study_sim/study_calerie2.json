@@ -7,8 +7,14 @@
   "numbers_source": "2-year changes mean +- SE (Kraus 2019); achieved restriction 11.7 % (2015)",
   "design": "parallel",
   "duration_days": 730,
-  "used_to_build_model": true
+  "used_to_build_model": true,
+  "seen_before_prereg": null
  },
+ "assumptions": [
+  "constant 11.7 % calorie restriction for two years (the study's average; deeper early, shallower later)",
+  "height 169 +- 9 cm assumed with BMI 25.1 +- 1.7; PAL 1.6",
+  "control arm eats exactly maintenance"
+ ],
  "population": {
   "n": 218,
   "female_share": 0.7,
@@ -39,19 +45,22 @@
     "p10": -11.557531513853643,
     "p50": -10.321439974421434,
     "p90": -9.605810911418262,
-    "sd_between_people": 5.089940247718545
+    "sd_between_people": 5.089940247718545,
+    "rule_p50": -26.199886765297503
    },
    "fat_kg": {
     "p10": -7.387240779143925,
     "p50": -6.556451500561378,
     "p90": -6.023108342973647,
-    "sd_between_people": 3.219246548707413
+    "sd_between_people": 3.219246548707413,
+    "rule_p50": -19.649915073973126
    },
    "ffm_kg": {
     "p10": -4.351269031343488,
     "p50": -3.851251158377137,
     "p90": -3.5462964919629676,
-    "sd_between_people": 2.1346007248405714
+    "sd_between_people": 2.1346007248405714,
+    "rule_p50": -6.549971691324376
    }
   },
   "usual diet": {
@@ -59,19 +68,22 @@
     "p10": -1.0321831428105765,
     "p50": 0.05694851591864941,
     "p90": 0.7214030397433023,
-    "sd_between_people": 4.961378482741848
+    "sd_between_people": 4.961378482741848,
+    "rule_p50": -2.1556205593968756e-15
    },
    "fat_kg": {
     "p10": -0.6127117478693631,
     "p50": 0.12137153013237043,
     "p90": 0.558686116117085,
-    "sd_between_people": 3.395124890137975
+    "sd_between_people": 3.395124890137975,
+    "rule_p50": -1.6167154195476567e-15
    },
    "ffm_kg": {
     "p10": -0.42873783384584524,
     "p50": -0.04540120182217932,
     "p90": 0.14732103939364896,
-    "sd_between_people": 1.6091118406946818
+    "sd_between_people": 1.6091118406946818,
+    "rule_p50": -5.389051398492189e-16
    }
   }
  },
@@ -90,7 +102,16 @@
     -9.605810911418262
    ],
    "error": -2.821439974421434,
-   "verdict": "not consistent",
+   "inside_band": false,
+   "crps_twin": 2.576942930195097,
+   "crps_baselines": {
+    "no change": 7.5,
+    "7700 kcal/kg rule": 18.47443823158771
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -26.199886765297503
+   },
    "note": null
   },
   {
@@ -107,7 +128,16 @@
     -6.023108342973647
    ],
    "error": -1.2564515005613783,
-   "verdict": "not consistent",
+   "inside_band": false,
+   "crps_twin": 1.0515178366222757,
+   "crps_baselines": {
+    "no change": 5.3,
+    "7700 kcal/kg rule": 14.180828673690778
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -19.649915073973126
+   },
    "note": null
   },
   {
@@ -124,15 +154,37 @@
     0.7214030397433023
    ],
    "error": -0.043051484081350594,
-   "verdict": "consistent",
+   "inside_band": true,
+   "crps_twin": 0.1757279530935405,
+   "crps_baselines": {
+    "no change": 0.1,
+    "7700 kcal/kg rule": 0.10000000000000035
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -2.1556205593968756e-15
+   },
    "note": null
   }
  ],
- "evidence": "used to build the model: reproduces its own source, not evidence",
+ "summary": {
+  "outcomes": 3,
+  "inside_band": 1,
+  "mean_crps_twin_kg": 1.268062906636971,
+  "mean_crps_no change_kg": 4.3,
+  "skill_vs_no change": 0.705101649619309,
+  "outcomes_twin_beats_no change": 2,
+  "mean_crps_7700 kcal/kg rule_kg": 10.918422301759497,
+  "skill_vs_7700 kcal/kg rule": 0.8838602435781748,
+  "outcomes_twin_beats_7700 kcal/kg rule": 2
+ },
  "engine": "lifestyle_sim (Tier C prototype)",
  "not_modelled": [
   "glycogen and water shifts (early scale-weight changes are larger than shown)",
   "measurement method differences (DXA, 4-compartment, BIA)",
   "adherence different from what the study reports"
- ]
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "evidence_status": "built",
+ "log_hash": "bda337af718e3fa0a00a0f1f0f8401cbc262ebb903b126dc1befe5367902c2c6"
 }

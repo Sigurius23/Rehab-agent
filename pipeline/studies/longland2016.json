@@ -221,5 +221,13 @@
    "mean": -3.5
   }
  ],
- "notes": "Training approximated as 3 full-body resistance days and 3 interval days a week; body composition by 4-compartment model (lean = fat-free mass)."
+ "notes": "Training approximated as 3 full-body resistance days and 3 interval days a week; body composition by 4-compartment model (lean = fat-free mass).",
+ "assumptions": [
+  "energy intake set to 60 % of each twin's maintenance plus training energy (the study's 40 % deficit)",
+  "training approximated as 3 full-body resistance days (21 hard sets) and 3 interval days (MET 8, 30 min) a week",
+  "participants treated as untrained, PAL 1.5, height 180 +- 7 cm",
+  "4-compartment lean body mass compared with the model's fat-free mass"
+ ],
+ "seen_before_prereg": true,
+ "seen_note": "run exploratory on 2026-12-07 before any expected result was written; not evidence"
 }

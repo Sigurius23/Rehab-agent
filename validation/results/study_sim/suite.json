@@ -1,0 +1,97 @@
+{
+ "studies": [
+  "nedeltcheva2010",
+  "hall2019_upf",
+  "calerie2",
+  "longland2016"
+ ],
+ "worlds": 15,
+ "seed": 0,
+ "rule": "caught if mean CRPS rises >= 10 %",
+ "variants": [
+  {
+   "variant": "model as built",
+   "mean_crps_kg": 0.901680168345792,
+   "inside_band": 1,
+   "outcomes": 13,
+   "per_study_crps": {
+    "nedeltcheva2010": 0.6572829305443852,
+    "hall2019_upf": 0.5543322880227706,
+    "calerie2": 1.1993548538270196,
+    "longland2016": 1.096495332197789
+   }
+  },
+  {
+   "variant": "protein effect reversed",
+   "mean_crps_kg": 0.9017012327373064,
+   "inside_band": 1,
+   "outcomes": 13,
+   "crps_change": 2.3361267391663887e-05,
+   "caught": false,
+   "per_study_crps": {
+    "nedeltcheva2010": 0.6572829305443852,
+    "hall2019_upf": 0.5543322880227706,
+    "calerie2": 1.1993548538270196,
+    "longland2016": 1.0965637914702098
+   }
+  },
+  {
+   "variant": "sleep effects removed",
+   "mean_crps_kg": 1.0053255708175008,
+   "inside_band": 1,
+   "outcomes": 13,
+   "crps_change": 0.11494696912526647,
+   "caught": true,
+   "per_study_crps": {
+    "nedeltcheva2010": 0.9282625577899335,
+    "hall2019_upf": 0.5417240287733043,
+    "calerie2": 1.3467479175389334,
+    "longland2016": 1.0581225948260922
+   }
+  },
+  {
+   "variant": "maintenance overestimated 20 %",
+   "mean_crps_kg": 3.963250844449779,
+   "inside_band": 2,
+   "outcomes": 13,
+   "crps_change": 3.395406468482827,
+   "caught": true,
+   "per_study_crps": {
+    "nedeltcheva2010": 0.4103569064839041,
+    "hall2019_upf": 0.5902960909860291,
+    "calerie2": 14.80443657100074,
+    "longland2016": 1.0717328642343071
+   }
+  },
+  {
+   "variant": "fat/lean partition inverted",
+   "mean_crps_kg": 1.4380723528814638,
+   "inside_band": 2,
+   "outcomes": 13,
+   "crps_change": 0.594880760790967,
+   "caught": true,
+   "per_study_crps": {
+    "nedeltcheva2010": 0.47922478516580314,
+    "hall2019_upf": 0.3126347753049386,
+    "calerie2": 1.4321859577007674,
+    "longland2016": 2.96405350577091
+   }
+  },
+  {
+   "variant": "ultra-processed effect reversed",
+   "mean_crps_kg": 0.9706995318954612,
+   "inside_band": 1,
+   "outcomes": 13,
+   "crps_change": 0.07654528287595697,
+   "caught": false,
+   "per_study_crps": {
+    "nedeltcheva2010": 0.6572829305443852,
+    "hall2019_upf": 1.0029581510956196,
+    "calerie2": 1.1993548538270196,
+    "longland2016": 1.096495332197789
+   }
+  }
+ ],
+ "caught": 3,
+ "planted": 5
+}

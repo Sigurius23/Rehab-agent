@@ -7,8 +7,14 @@
   "numbers_source": "weight change mean +- SE from the paper (PMC)",
   "design": "crossover",
   "duration_days": 14,
-  "used_to_build_model": true
+  "used_to_build_model": true,
+  "seen_before_prereg": null
  },
+ "assumptions": [
+  "eating freely modelled as maintenance intake plus the simulator's ultra-processed effect",
+  "ultra-processed share 83 % of energy vs 0 %; fibre 15 vs 40 g/day; protein 1.2 g/kg/day",
+  "the unprocessed arm has no intake-lowering effect in the model"
+ ],
  "population": {
   "n": 20,
   "female_share": 0.5,
@@ -39,19 +45,22 @@
     "p10": 0.2699489822342811,
     "p50": 0.43585379815468595,
     "p90": 0.5732266792372921,
-    "sd_between_people": 0.22202894162237502
+    "sd_between_people": 0.22202894162237502,
+    "rule_p50": -5.1675835328007286e-17
    },
    "fat_kg": {
     "p10": 0.19245569307625102,
     "p50": 0.3022899781203589,
     "p90": 0.39672079281939127,
-    "sd_between_people": 0.15359672911125058
+    "sd_between_people": 0.15359672911125058,
+    "rule_p50": -3.875687649600547e-17
    },
    "ffm_kg": {
     "p10": 0.08201824591580344,
     "p50": 0.13072806080373328,
     "p90": 0.17591301002613063,
-    "sd_between_people": 0.0752982016771517
+    "sd_between_people": 0.0752982016771517,
+    "rule_p50": -1.2918958832001822e-17
    }
   },
   "unprocessed": {
@@ -59,19 +68,22 @@
     "p10": -0.2167920935347567,
     "p50": -0.14496218632234825,
     "p90": -0.09408921041485904,
-    "sd_between_people": 0.22713380929921406
+    "sd_between_people": 0.22713380929921406,
+    "rule_p50": -4.134066826240583e-17
    },
    "fat_kg": {
     "p10": -0.14901431798441825,
     "p50": -0.09921675787747333,
     "p90": -0.06651809197813503,
-    "sd_between_people": 0.15641903560230347
+    "sd_between_people": 0.15641903560230347,
+    "rule_p50": -3.100550119680437e-17
    },
    "ffm_kg": {
     "p10": -0.06655213111859465,
     "p50": -0.04439337683096341,
     "p90": -0.029610860798066196,
-    "sd_between_people": 0.07269830640183891
+    "sd_between_people": 0.07269830640183891,
+    "rule_p50": -1.0335167065601458e-17
    }
   }
  },
@@ -90,7 +102,16 @@
     0.5732266792372921
    ],
    "error": -0.4641462018453141,
-   "verdict": "consistent",
+   "inside_band": false,
+   "crps_twin": 0.4110565223028048,
+   "crps_baselines": {
+    "no change": 0.9,
+    "7700 kcal/kg rule": 0.8999999999999999
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -5.1675835328007286e-17
+   },
    "note": null
   },
   {
@@ -107,15 +128,37 @@
     -0.09408921041485904
    ],
    "error": 0.7550378136776518,
-   "verdict": "not consistent",
+   "inside_band": false,
+   "crps_twin": 0.7225402445465736,
+   "crps_baselines": {
+    "no change": 0.9,
+    "7700 kcal/kg rule": 0.8999999999999999
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -4.134066826240583e-17
+   },
    "note": null
   }
  ],
- "evidence": "used to build the model: reproduces its own source, not evidence",
+ "summary": {
+  "outcomes": 2,
+  "inside_band": 0,
+  "mean_crps_twin_kg": 0.5667983834246892,
+  "mean_crps_no change_kg": 0.9,
+  "skill_vs_no change": 0.3702240184170119,
+  "outcomes_twin_beats_no change": 2,
+  "mean_crps_7700 kcal/kg rule_kg": 0.8999999999999999,
+  "skill_vs_7700 kcal/kg rule": 0.3702240184170119,
+  "outcomes_twin_beats_7700 kcal/kg rule": 2
+ },
  "engine": "lifestyle_sim (Tier C prototype)",
  "not_modelled": [
   "glycogen and water shifts (early scale-weight changes are larger than shown)",
   "measurement method differences (DXA, 4-compartment, BIA)",
   "adherence different from what the study reports"
- ]
+ ],
+ "evidence": "used to build the model: reproduces its own source, not evidence",
+ "evidence_status": "built",
+ "log_hash": "9060d355efe77e9fb6031100523626e2d3d2a9aff52c4c72836a9bbb2f3b0b77"
 }

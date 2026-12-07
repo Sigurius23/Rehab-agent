@@ -59,5 +59,10 @@
    "mean": -0.9,
    "se": 0.3
   }
+ ],
+ "assumptions": [
+  "eating freely modelled as maintenance intake plus the simulator's ultra-processed effect",
+  "ultra-processed share 83 % of energy vs 0 %; fibre 15 vs 40 g/day; protein 1.2 g/kg/day",
+  "the unprocessed arm has no intake-lowering effect in the model"
  ]
 }

@@ -67,5 +67,11 @@
    "arm": "5.5 h sleep",
    "mean": -2.4
   }
+ ],
+ "assumptions": [
+  "intake set to 90 % of each twin's resting energy (Mifflin), PAL 1.4 in the laboratory",
+  "protein 1.0 g/kg/day, fibre 20 g/day (not reported in the summaries used)",
+  "crossover treated as the same virtual people in both arms, no carry-over",
+  "DXA fat and fat-free mass compared with the model's (water and glycogen not modelled)"
  ]
 }

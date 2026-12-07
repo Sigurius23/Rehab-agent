@@ -13,9 +13,17 @@ effect is) are unknown; each world draws one value per effect from its range. *P
 virtual participant has their own body and their own error in maintenance energy. Predicted arm means come with a
 10-90 % band over worlds; the study's reported mean with its 95 % CI is then checked against that band.
 
-Honesty rule: a study whose numbers were used to build the model (`used_to_build_model: true`) cannot test it; the
-result says "reproduces its own source". Only studies marked fresh are evidence about the model, and their
-expected result belongs in the plan before the run, as for every other test.
+Scoring (2026-12-07, after review): each outcome is scored with the CRPS of the twins' forecast against the reported
+mean (a proper scoring rule: vagueness is charged, so a wider band cannot buy a better score), next to two baselines
+the twin must beat: "no change" and the 7,700 kcal/kg rule (a quarter of any change as fat-free mass). Inside or
+outside the 10-90 % band is reported but is not the score.
+
+Evidence rule, enforced: a study used to build the model, or seen in an exploratory run, is never evidence. A fresh
+study runs only with a committed, approved pre-registration (studies/prereg/<id>.json: spec_sha256, expected
+results, approved_by) whose spec hash matches; otherwise `run` refuses, unless --exploratory, which spends the study.
+Every run is appended to a hash-chained log (validation/results/study_sim/runs.jsonl). `suite` plants known defects
+in the model (reversed protein effect, no sleep effects, biased maintenance, inverted partition, reversed
+ultra-processed effect) and reports whether the scoring notices each one.
 
 Spec:
     {"id", "title", "citation", "url", "numbers_source", "used_to_build_model": bool, "design": "parallel|crossover",
@@ -125,26 +133,59 @@ def reported_ci(o: dict):
     return [o["mean"] - 1.96 * se, o["mean"] + 1.96 * se]
 
 
+def crps(samples, y: float) -> float:
+    """Continuous ranked probability score of a sample-based forecast for an observed value (kg; lower is better).
+    A proper scoring rule: it charges both for being off and for being vague, so widening the band cannot buy a
+    better score (the flaw of the earlier 'CI overlaps the band' verdict). A point forecast scores |x - y|."""
+    x = np.sort(np.asarray(samples, float))
+    n = len(x)
+    if n == 1:
+        return float(abs(x[0] - y))
+    spread = float(np.sum(x * (2 * np.arange(1, n + 1) - n - 1)) / n ** 2)      # = 0.5 E|X - X'|
+    return float(np.mean(np.abs(x - y)) - spread)
+
+
+def baseline_energy_rule(arm: dict, person: dict, days: int) -> dict:
+    """The naive arm the twin must beat: 7,700 kcal per kg, a quarter of any change as fat-free mass, intake as
+    prescribed and maintenance from Mifflin x PAL, no adaptation, no behaviour, no sleep or protein effects."""
+    plan = arm_plan(arm, person, days)
+    w = person["weight_kg"]
+    intake = np.mean([sum(f["kcal"] for f in d["foods"]) + 7.0 * d.get("alcohol_g", 0.0) for d in plan["days"]])
+    train = np.mean([sum(float(s.get("met", ls.RESISTANCE_MET)) * w * float(s.get("minutes", 0)) / 60
+                         for s in d["training"]) for d in plan["days"]])
+    maint = ls.mifflin_rmr(person["sex"], person["age"], person["height_cm"], w) * person.get("pal", 1.5)
+    dw = (intake - maint - train) * days / 7700.0
+    return {"weight_kg": dw, "fat_kg": 0.75 * dw, "ffm_kg": 0.25 * dw}
+
+
+BASELINES = ("no change", "7700 kcal/kg rule")
+
+
 def run_study(spec: dict, worlds: int = WORLDS, seed: int = 0) -> dict:
     rng = np.random.default_rng(seed)
     pop, days = spec["population"], int(spec["duration_days"])
     arms = spec["arms"]
+    keys = ("weight_kg", "fat_kg", "ffm_kg")
     n_arm = min(MAX_PEOPLE_PER_ARM, max(5, int(pop.get("n", 20)) // (1 if spec.get("design") == "crossover" else len(arms))))
-    means = {a["name"]: {k: [] for k in ("weight_kg", "fat_kg", "ffm_kg")} for a in arms}
-    person_sd = {a["name"]: {k: [] for k in ("weight_kg", "fat_kg", "ffm_kg")} for a in arms}
+    means = {a["name"]: {k: [] for k in keys} for a in arms}
+    rule = {a["name"]: {k: [] for k in keys} for a in arms}
+    person_sd = {a["name"]: {k: [] for k in keys} for a in arms}
     for _ in range(worlds):
         eff = _world_effects(rng)
         people = [virtual_person(pop, rng) for _ in range(n_arm)] if spec.get("design") == "crossover" else None
         for a in arms:
             ppl = people if spec.get("design") == "crossover" else [virtual_person(pop, rng) for _ in range(n_arm)]
             ch = simulate_arm_people(a, ppl, days, eff, rng)
+            rb = [baseline_energy_rule(a, p, days) for p in ppl]
             for k, v in ch.items():
                 means[a["name"]][k].append(float(np.mean(v)))
                 person_sd[a["name"]][k].append(float(np.std(v)))
+                rule[a["name"]][k].append(float(np.mean([r[k] for r in rb])))
     pred = {}
     for a, d in means.items():
         pred[a] = {k: {"p10": float(np.percentile(v, 10)), "p50": float(np.percentile(v, 50)),
-                       "p90": float(np.percentile(v, 90)), "sd_between_people": float(np.mean(person_sd[a][k]))}
+                       "p90": float(np.percentile(v, 90)), "sd_between_people": float(np.mean(person_sd[a][k])),
+                       "rule_p50": float(np.median(rule[a][k]))}
                    for k, v in d.items()}
     comps = []
     for o in spec.get("outcomes", []):
@@ -152,31 +193,220 @@ def run_study(spec: dict, worlds: int = WORLDS, seed: int = 0) -> dict:
         if "difference" in o:
             a, b = o["difference"]
             vals = np.array(means[a][k]) - np.array(means[b][k])
+            rvals = np.array(rule[a][k]) - np.array(rule[b][k])
             label = f"{a} minus {b}"
         else:
-            vals = np.array(means[o["arm"]][k])
+            vals, rvals = np.array(means[o["arm"]][k]), np.array(rule[o["arm"]][k])
             label = o["arm"]
+        y = float(o["mean"])
         band = [float(np.percentile(vals, 10)), float(np.percentile(vals, 90))]
-        mid = float(np.percentile(vals, 50))
-        ci = reported_ci(o)
-        if ci is None:                       # no spread reported: only whether the mean falls in the band
-            verdict = "inside predicted band" if band[0] <= float(o["mean"]) <= band[1] else "outside predicted band"
-        else:
-            verdict = "consistent" if (ci[0] <= band[1] and ci[1] >= band[0]) else "not consistent"
-        comps.append(dict(measure=k, what=label, reported_mean=float(o["mean"]), reported_ci95=ci,
-                          predicted_p50=mid, predicted_p10_p90=band, error=mid - float(o["mean"]), verdict=verdict,
+        comps.append(dict(measure=k, what=label, reported_mean=y, reported_ci95=reported_ci(o),
+                          predicted_p50=float(np.percentile(vals, 50)), predicted_p10_p90=band,
+                          error=float(np.percentile(vals, 50)) - y,
+                          inside_band=bool(band[0] <= y <= band[1]),
+                          crps_twin=crps(vals, y),
+                          crps_baselines={"no change": abs(y), "7700 kcal/kg rule": crps(rvals, y)},
+                          baseline_p50={"no change": 0.0, "7700 kcal/kg rule": float(np.median(rvals))},
                           note=o.get("note")))
-    fresh = not spec.get("used_to_build_model", False)
+    summ = summarise(comps)
     return {"study": {k: spec.get(k) for k in ("id", "title", "citation", "url", "numbers_source", "design",
-                                                "duration_days", "used_to_build_model")},
+                                                "duration_days", "used_to_build_model", "seen_before_prereg")},
+            "assumptions": spec.get("assumptions", []),
             "population": pop, "arms": [a["name"] for a in arms], "virtual_people_per_arm": n_arm, "worlds": worlds,
-            "seed": seed, "predicted_change": pred, "comparisons": comps,
-            "evidence": ("fresh: evidence about the model" if fresh else
-                         "used to build the model: reproduces its own source, not evidence"),
+            "seed": seed, "predicted_change": pred, "comparisons": comps, "summary": summ,
             "engine": "lifestyle_sim (Tier C prototype)",
             "not_modelled": ["glycogen and water shifts (early scale-weight changes are larger than shown)",
                              "measurement method differences (DXA, 4-compartment, BIA)",
                              "adherence different from what the study reports"]}
+
+
+def summarise(comps: list) -> dict:
+    if not comps:
+        return {}
+    tw = float(np.mean([c["crps_twin"] for c in comps]))
+    out = {"outcomes": len(comps), "inside_band": int(sum(c["inside_band"] for c in comps)),
+           "mean_crps_twin_kg": tw}
+    for b in BASELINES:
+        mb = float(np.mean([c["crps_baselines"][b] for c in comps]))
+        out[f"mean_crps_{b}_kg"] = mb
+        out[f"skill_vs_{b}"] = 1 - tw / mb if mb > 0 else None          # > 0: the twin beats the baseline
+        out[f"outcomes_twin_beats_{b}"] = int(sum(c["crps_twin"] < c["crps_baselines"][b] for c in comps))
+    return out
+
+
+# --- evidence status, sealed pre-registration, run log ---------------------------------------------------------
+
+def spec_sha256(spec: dict) -> str:
+    import hashlib
+    return hashlib.sha256(json.dumps(spec, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def model_sha256() -> str:
+    import hashlib
+    import pathlib
+    h = hashlib.sha256()
+    for m in (ls.__file__, __file__):
+        h.update(pathlib.Path(m).read_bytes())
+    return h.hexdigest()
+
+
+def _git_clean(path) -> bool:
+    """The file is tracked and its committed content equals the working copy."""
+    import subprocess
+    import os
+    d = os.path.dirname(os.path.abspath(path))
+    try:
+        tracked = subprocess.run(["git", "-C", d, "ls-files", "--error-unmatch", os.path.abspath(path)],
+                                 capture_output=True).returncode == 0
+        clean = subprocess.run(["git", "-C", d, "diff", "--quiet", "HEAD", "--", os.path.abspath(path)],
+                               capture_output=True).returncode == 0
+    except FileNotFoundError:
+        return False
+    return tracked and clean
+
+
+def read_log(log_path) -> list:
+    import os
+    if not log_path or not os.path.exists(log_path):
+        return []
+    return [json.loads(l) for l in open(log_path) if l.strip()]
+
+
+def evidence_status(spec: dict, spec_path=None, log=()) -> dict:
+    """What a run of this study can show. Order: built from it > seen before pre-registration > pre-registered >
+    fresh without pre-registration (only an exploratory run, which then marks it seen)."""
+    import os
+    if spec.get("used_to_build_model"):
+        return {"status": "built", "evidence": False,
+                "label": "used to build the model: reproduces its own source, not evidence"}
+    seen = spec.get("seen_before_prereg") or [e for e in log if e.get("study") == spec.get("id")
+                                               and e.get("status") in ("exploratory", "seen")]
+    if seen:
+        return {"status": "seen", "evidence": False,
+                "label": "seen before pre-registration (an exploratory run): not evidence"}
+    if spec_path:
+        pre = os.path.join(os.path.dirname(os.path.abspath(spec_path)), "prereg", f'{spec["id"]}.json')
+        if os.path.exists(pre):
+            pr = json.load(open(pre))
+            problems = []
+            if pr.get("spec_sha256") != spec_sha256(spec):
+                problems.append("the spec changed after pre-registration")
+            if not pr.get("approved_by"):
+                problems.append("no approval recorded")
+            if not (_git_clean(pre) and _git_clean(spec_path)):
+                problems.append("pre-registration or spec not committed unchanged")
+            if not problems:
+                return {"status": "preregistered", "evidence": True, "prereg": pr,
+                        "label": f'fresh and pre-registered ({pr.get("date")}, approved by {pr["approved_by"]}): evidence'}
+            return {"status": "fresh", "evidence": False, "problems": problems,
+                    "label": "fresh, pre-registration invalid: " + "; ".join(problems)}
+    return {"status": "fresh", "evidence": False, "label": "fresh but not pre-registered"}
+
+
+def check_prereg(result: dict, prereg: dict) -> dict:
+    """Pre-registered expectations against the run: per outcome inside/outside band, and whether the twin beats
+    the baselines."""
+    exp = prereg.get("expected", {})
+    rows = []
+    for e in exp.get("outcomes", []):
+        c = result["comparisons"][e["index"]]
+        rows.append({"index": e["index"], "expected_inside_band": e["inside_band"], "got": c["inside_band"],
+                     "met": e["inside_band"] == c["inside_band"]})
+    beats = None
+    if "beats_baselines" in exp:
+        s = result["summary"]
+        got = all((s.get(f"skill_vs_{b}") or 0) > 0 for b in BASELINES)
+        beats = {"expected": exp["beats_baselines"], "got": got, "met": exp["beats_baselines"] == got}
+    met = all(r["met"] for r in rows) and (beats is None or beats["met"])
+    return {"outcomes": rows, "beats_baselines": beats, "expected_result_met": met}
+
+
+def append_log(log_path, entry: dict) -> dict:
+    """Hash-chained, append-only: each line carries the previous line's hash, so edits and deletions show."""
+    import hashlib
+    import os
+    prev = read_log(log_path)
+    entry = dict(entry, prev=prev[-1]["hash"] if prev else None)
+    entry["hash"] = hashlib.sha256(json.dumps(entry, sort_keys=True).encode()).hexdigest()
+    os.makedirs(os.path.dirname(os.path.abspath(log_path)), exist_ok=True)
+    with open(log_path, "a") as f:
+        f.write(json.dumps(entry, sort_keys=True) + "\n")
+    return entry
+
+
+def verify_log(log_path) -> bool:
+    import hashlib
+    prev = None
+    for e in read_log(log_path):
+        h = e.pop("hash")
+        if e.get("prev") != prev or hashlib.sha256(json.dumps(e, sort_keys=True).encode()).hexdigest() != h:
+            return False
+        prev = h
+    return True
+
+
+# --- planted defects: does the referee notice a broken model? ----------------------------------------------------
+
+def _mutant_patches():
+    E = ls.EFFECTS
+    return {
+        "protein effect reversed": [("EFFECTS", "protein_bonus", (-0.45, -0.27, -0.1))],
+        "sleep effects removed": [("EFFECTS", "sleep_fat_share_per_h", (0.0, 0.0, 0.0)),
+                                  ("EFFECTS", "sleep_intake_kcal_per_h", (0.0, 0.0, 0.0)),
+                                  ("EFFECTS", "sleep_mps_cut", (0.0, 0.0, 0.0))],
+        "maintenance overestimated 20 %": [("EFFECTS", "maintenance_error", (0.15, 0.2, 0.25))],
+        "fat/lean partition inverted": [("CONST", "FORBES_C", ls.FORBES_C * 10)],
+        "ultra-processed effect reversed": [("EFFECTS", "upf_intake_kcal", (-510.0, -350.0, -150.0))],
+    }
+
+
+class mutant:
+    """Context manager that plants one defect in lifestyle_sim and restores it afterwards."""
+    def __init__(self, name):
+        self.patches = _mutant_patches()[name]
+
+    def __enter__(self):
+        self.saved = []
+        for kind, key, val in self.patches:
+            if kind == "EFFECTS":
+                self.saved.append((kind, key, ls.EFFECTS[key]["range"]))
+                ls.EFFECTS[key] = dict(ls.EFFECTS[key], range=val)
+            else:
+                self.saved.append((kind, key, getattr(ls, key)))
+                setattr(ls, key, val)
+        return self
+
+    def __exit__(self, *exc):
+        for kind, key, val in reversed(self.saved):
+            if kind == "EFFECTS":
+                ls.EFFECTS[key] = dict(ls.EFFECTS[key], range=val)
+            else:
+                setattr(ls, key, val)
+
+
+CAUGHT_IF_WORSE = 0.10          # a planted defect is caught if the suite's mean CRPS rises by 10 % or more
+
+
+def run_suite(specs: list, worlds: int = 15, seed: int = 0) -> dict:
+    """The model and every planted defect on the same studies (paired: same seeds). Fresh studies that are not
+    pre-registered are left out, so the suite never spends them."""
+    def total(results):
+        cs = [c for r in results for c in r["comparisons"]]
+        return float(np.mean([c["crps_twin"] for c in cs])), int(sum(c["inside_band"] for c in cs)), len(cs)
+    base = [run_study(s, worlds, seed) for s in specs]
+    b_crps, b_in, n = total(base)
+    rows = [{"variant": "model as built", "mean_crps_kg": b_crps, "inside_band": b_in, "outcomes": n}]
+    for name in _mutant_patches():
+        with mutant(name):
+            res = [run_study(s, worlds, seed) for s in specs]
+        m_crps, m_in, _ = total(res)
+        rows.append({"variant": name, "mean_crps_kg": m_crps, "inside_band": m_in, "outcomes": n,
+                     "crps_change": m_crps / b_crps - 1, "caught": m_crps / b_crps - 1 >= CAUGHT_IF_WORSE,
+                     "per_study_crps": {r["study"]["id"]: r["summary"]["mean_crps_twin_kg"] for r in res}})
+    rows[0]["per_study_crps"] = {r["study"]["id"]: r["summary"]["mean_crps_twin_kg"] for r in base}
+    caught = sum(r["caught"] for r in rows[1:])
+    return {"studies": [s["id"] for s in specs], "worlds": worlds, "seed": seed, "rule": f"caught if mean CRPS "
+            f"rises >= {int(CAUGHT_IF_WORSE * 100)} %", "variants": rows, "caught": caught, "planted": len(rows) - 1}
 
 
 def apply_to_person(spec: dict, person: dict, worlds: int = WORLDS, seed: int = 0) -> dict:
@@ -212,6 +442,10 @@ def apply_to_person(spec: dict, person: dict, worlds: int = WORLDS, seed: int = 
 
 
 def main(argv=None):
+    import datetime
+    import os
+    default_log = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                               "validation", "results", "study_sim", "runs.jsonl")
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="simulate the study's population and compare with its results")
@@ -219,25 +453,81 @@ def main(argv=None):
     r.add_argument("--out", required=True)
     r.add_argument("--worlds", type=int, default=WORLDS)
     r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--log", default=default_log, help="hash-chained run log")
+    r.add_argument("--exploratory", action="store_true",
+                   help="allow a fresh study without pre-registration; it is then marked seen and stops being fresh")
     a = sub.add_parser("apply", help="run the study's arms on one person")
     a.add_argument("spec")
     a.add_argument("--person", required=True, help="JSON: sex, age, height_cm, weight_kg, optional fat_kg, pal")
     a.add_argument("--out", required=True)
     a.add_argument("--worlds", type=int, default=WORLDS)
     a.add_argument("--seed", type=int, default=0)
+    su = sub.add_parser("suite", help="model vs planted defects on the non-fresh studies: does the referee notice?")
+    su.add_argument("specs", nargs="+")
+    su.add_argument("--out", required=True)
+    su.add_argument("--worlds", type=int, default=15)
+    su.add_argument("--log", default=default_log)
+    sub.add_parser("verify-log", help="check the run log's hash chain").add_argument("--log", default=default_log)
     args = ap.parse_args(argv)
+    if args.cmd == "verify-log":
+        ok = verify_log(args.log)
+        print("run log intact" if ok else "RUN LOG TAMPERED: hash chain broken")
+        raise SystemExit(0 if ok else 1)
+    if args.cmd == "suite":
+        specs = []
+        log = read_log(args.log)
+        for p in args.specs:
+            sp = json.load(open(p))
+            st = evidence_status(sp, p, log)
+            if st["status"] == "fresh":
+                print(f"left out {sp['id']}: fresh, would be spent")
+                continue
+            specs.append(sp)
+        res = run_suite(specs, args.worlds)
+        for v in res["variants"]:
+            print(f'{v["variant"]:<34} mean CRPS {v["mean_crps_kg"]:.2f} kg  inside band {v["inside_band"]}/{v["outcomes"]}'
+                  + ("" if "caught" not in v else f'  {v["crps_change"]:+.0%}  {"caught" if v["caught"] else "MISSED"}'))
+        json.dump(res, open(args.out, "w"), indent=1)
+        return
     spec = json.load(open(args.spec))
-    if args.cmd == "run":
-        res = run_study(spec, args.worlds, args.seed)
-        print(res["evidence"])
-        for c in res["comparisons"]:
-            print(f'{c["measure"]:>9} {c["what"]:<40} reported {c["reported_mean"]:+.2f} '
-                  f'{"" if not c["reported_ci95"] else "[%+.2f, %+.2f]" % tuple(c["reported_ci95"])}  '
-                  f'predicted {c["predicted_p50"]:+.2f} [{c["predicted_p10_p90"][0]:+.2f}, {c["predicted_p10_p90"][1]:+.2f}]'
-                  f'  {c["verdict"]}')
-    else:
+    if args.cmd == "apply":
         res = apply_to_person(spec, json.load(open(args.person)), args.worlds, args.seed)
         print(json.dumps(res, indent=1))
+        json.dump(res, open(args.out, "w"), indent=1)
+        return
+    log = read_log(args.log)
+    st = evidence_status(spec, args.spec, log)
+    if st["status"] == "fresh":
+        if not args.exploratory:
+            raise SystemExit(f"refused: {spec['id']} is fresh and {st['label'].split(', ', 1)[-1]}. Write and commit "
+                             f"studies/prereg/{spec['id']}.json (spec_sha256 {spec_sha256(spec)}, expected, "
+                             f"approved_by), or pass --exploratory to spend it.")
+        st = {"status": "exploratory", "evidence": False,
+              "label": "exploratory run of a fresh study: not evidence, and the study is now seen"}
+    res = run_study(spec, args.worlds, args.seed)
+    res["evidence"] = st["label"]
+    res["evidence_status"] = st["status"]
+    if st["status"] == "preregistered":
+        res["prereg_check"] = check_prereg(res, st["prereg"])
+    entry = append_log(args.log, {"time": datetime.datetime.now().isoformat(timespec="seconds"),
+                                  "study": spec["id"], "status": st["status"], "spec_sha256": spec_sha256(spec),
+                                  "model_sha256": model_sha256(), "worlds": args.worlds, "seed": args.seed,
+                                  "summary": res["summary"],
+                                  "expected_result_met": res.get("prereg_check", {}).get("expected_result_met")})
+    res["log_hash"] = entry["hash"]
+    print(res["evidence"])
+    s = res["summary"]
+    if s:
+        print(f'twin mean CRPS {s["mean_crps_twin_kg"]:.2f} kg; no change {s["mean_crps_no change_kg"]:.2f}; '
+              f'7700 rule {s["mean_crps_7700 kcal/kg rule_kg"]:.2f}; inside band {s["inside_band"]}/{s["outcomes"]}')
+    else:
+        print("no reported outcomes in the spec: nothing scored")
+    for c in res["comparisons"]:
+        print(f'{c["measure"]:>9} {c["what"]:<34} reported {c["reported_mean"]:+.2f}  twin {c["predicted_p50"]:+.2f} '
+              f'[{c["predicted_p10_p90"][0]:+.2f}, {c["predicted_p10_p90"][1]:+.2f}] CRPS {c["crps_twin"]:.2f}  '
+              f'rule {c["baseline_p50"]["7700 kcal/kg rule"]:+.2f} CRPS {c["crps_baselines"]["7700 kcal/kg rule"]:.2f}')
+    if "prereg_check" in res:
+        print("expected result", "MET" if res["prereg_check"]["expected_result_met"] else "NOT MET")
     json.dump(res, open(args.out, "w"), indent=1)
 
 
