@@ -1,0 +1,252 @@
+{
+ "id": "wycherley2010_hp_rt",
+ "role": "holdout",
+ "title": "Standard vs high protein, with or without resistance training, energy-restricted, type 2 diabetes, 16 weeks (2 x 2)",
+ "citation": "Wycherley TP et al. Diabetes Care 2010;33:969-976 (PMID 20150293, PMC2858200)",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/20150293/",
+ "numbers_source": "full text (Europe PMC open access, evidence sheet): completers per protocol, mean +- SD per group; n 16/12/17/14; intake by food records (Table 1)",
+ "used_to_build_model": false,
+ "design": "parallel",
+ "duration_days": 112,
+ "population": {
+  "n": 59,
+  "female_share": 0.5,
+  "age": [
+   51,
+   10
+  ],
+  "height_cm": [
+   168,
+   9
+  ],
+  "bmi": [
+   35.4,
+   4.6
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  {
+   "name": "CON",
+   "mode": "fixed",
+   "intake": {
+    "kcal": 1505
+   },
+   "protein_g_per_kg": 0.7,
+   "carb_pct_energy": 53.6,
+   "fibre_g": 31
+  },
+  {
+   "name": "HP",
+   "mode": "fixed",
+   "intake": {
+    "kcal": 1505
+   },
+   "protein_g_per_kg": 1.2,
+   "carb_pct_energy": 47.4,
+   "fibre_g": 25
+  },
+  {
+   "name": "CON+RT",
+   "mode": "fixed",
+   "intake": {
+    "kcal": 1505
+   },
+   "protein_g_per_kg": 0.7,
+   "carb_pct_energy": 53.6,
+   "fibre_g": 31,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 14,
+      "rpe": 9,
+      "minutes": 45
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 14,
+      "rpe": 9,
+      "minutes": 45
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 14,
+      "rpe": 9,
+      "minutes": 45
+     }
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "name": "HP+RT",
+   "mode": "fixed",
+   "intake": {
+    "kcal": 1505
+   },
+   "protein_g_per_kg": 1.2,
+   "carb_pct_energy": 45.5,
+   "fibre_g": 23,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 14,
+      "rpe": 9,
+      "minutes": 45
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 14,
+      "rpe": 9,
+      "minutes": 45
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 14,
+      "rpe": 9,
+      "minutes": 45
+     }
+    ],
+    [],
+    []
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "weight_kg",
+   "arm": "CON",
+   "mean": -8.6,
+   "se": 1.15,
+   "method": "scale weight",
+   "note": "SD 4.6, n 16 (completers)"
+  },
+  {
+   "measure": "weight_kg",
+   "arm": "HP",
+   "mean": -9.0,
+   "se": 1.386,
+   "method": "scale weight",
+   "note": "SD 4.8, n 12 (completers)"
+  },
+  {
+   "measure": "weight_kg",
+   "arm": "CON+RT",
+   "mean": -10.5,
+   "se": 1.237,
+   "method": "scale weight",
+   "note": "SD 5.1, n 17 (completers)"
+  },
+  {
+   "measure": "weight_kg",
+   "arm": "HP+RT",
+   "mean": -13.8,
+   "se": 1.604,
+   "method": "scale weight",
+   "note": "SD 6.0, n 14 (completers)"
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "CON",
+   "mean": -6.4,
+   "se": 0.85,
+   "method": "DXA fat mass",
+   "note": "SD 3.4, n 16 (completers)"
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "HP",
+   "mean": -6.7,
+   "se": 1.155,
+   "method": "DXA fat mass",
+   "note": "SD 4.0, n 12 (completers)"
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "CON+RT",
+   "mean": -7.9,
+   "se": 0.897,
+   "method": "DXA fat mass",
+   "note": "SD 3.7, n 17 (completers)"
+  },
+  {
+   "measure": "fat_kg",
+   "arm": "HP+RT",
+   "mean": -11.1,
+   "se": 0.989,
+   "method": "DXA fat mass",
+   "note": "SD 3.7, n 14 (completers)"
+  }
+ ],
+ "assumptions": [
+  "intake 1505 kcal/day in every arm: food-record mean 6.2-6.3 MJ/day (Table 1); prescribed 6 MJ women, 7 MJ men",
+  "protein 0.7 vs 1.2 g/kg/day as planned (printed); measured 68 vs 118 g/day",
+  "female share 0.5 and height 168 +- 9 cm: not in the evidence sheet; age 51 +- 10 = completers (printed 50.8 +- 10.4)",
+  "training: 3 x 45 min/week, 2 sets x ~7 exercises to volitional fatigue (rpe 9 assumed), 93 % of sessions done",
+  "sedentary (PAL 1.4); type 2 diabetes and medication not modelled",
+  "fat-free mass only reported overall (-2.0 +- 2.3 kg, no group effect): not scored"
+ ]
+}

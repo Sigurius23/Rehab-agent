@@ -126,10 +126,11 @@ def _world_effects(rng):
 
 
 def simulate_arm_people(arm, people, days, effects, rng):
-    out = {"weight_kg": [], "fat_kg": [], "ffm_kg": []}
+    out = {"weight_kg": [], "fat_kg": [], "ffm_kg": [], "intake_kcal_day": []}
     for p in people:
         r = ls.simulate(arm_plan(arm, p, days), rng, effects=effects)
         s = r["start"]
+        out["intake_kcal_day"].append(float(np.mean(r["intake_kcal"])))    # eaten per day over the study (absolute)
         out["weight_kg"].append(r["weight_kg"][-1] - s["weight_kg"])
         out["fat_kg"].append(r["fat_kg"][-1] - s["fat_kg"])
         out["ffm_kg"].append(r["ffm_kg"][-1] - s["ffm_kg"])
@@ -176,7 +177,7 @@ def baseline_energy_rule(arm: dict, person: dict, days: int) -> dict:
                          for s in d["training"]) for d in plan["days"]])
     maint = ls.mifflin_rmr(person["sex"], person["age"], person["height_cm"], w) * person.get("pal", 1.5)
     dw = (intake - maint - train) * days / 7700.0
-    return {"weight_kg": dw, "fat_kg": 0.75 * dw, "ffm_kg": 0.25 * dw}
+    return {"weight_kg": dw, "fat_kg": 0.75 * dw, "ffm_kg": 0.25 * dw, "intake_kcal_day": float(intake)}
 
 
 BASELINES = ("no change", "7700 kcal/kg rule")
@@ -186,7 +187,7 @@ def run_study(spec: dict, worlds: int = WORLDS, seed: int = 0) -> dict:
     rng = np.random.default_rng(seed)
     pop, days = spec["population"], int(spec["duration_days"])
     arms = spec["arms"]
-    keys = ("weight_kg", "fat_kg", "ffm_kg")
+    keys = ("weight_kg", "fat_kg", "ffm_kg", "intake_kcal_day")   # intake: use as a difference between arms only
     n_arm = min(MAX_PEOPLE_PER_ARM, max(5, int(pop.get("n", 20)) // (1 if spec.get("design") == "crossover" else len(arms))))
     means = {a["name"]: {k: [] for k in keys} for a in arms}
     rule = {a["name"]: {k: [] for k in keys} for a in arms}
@@ -242,8 +243,16 @@ def run_study(spec: dict, worlds: int = WORLDS, seed: int = 0) -> dict:
 
 
 def summarise(comps: list) -> dict:
+    """Pooled scores over body-mass outcomes (kg); intake outcomes (kcal/day) are summarised on their own."""
+    kcal = [c for c in comps if not c["measure"].endswith("_kg")]
+    comps = [c for c in comps if c["measure"].endswith("_kg")]
+    extra = {}
+    if kcal:
+        extra["kcal_outcomes"] = {"outcomes": len(kcal), "inside_band": int(sum(c["inside_band"] for c in kcal)),
+                                  "mean_crps_twin_kcal": float(np.mean([c["crps_twin"] for c in kcal])),
+                                  "mean_crps_no_change_kcal": float(np.mean([c["crps_baselines"]["no change"] for c in kcal]))}
     if not comps:
-        return {}
+        return extra
     tw = float(np.mean([c["crps_twin"] for c in comps]))
     out = {"outcomes": len(comps), "inside_band": int(sum(c["inside_band"] for c in comps)),
            "mean_crps_twin_kg": tw}
@@ -252,6 +261,7 @@ def summarise(comps: list) -> dict:
         out[f"mean_crps_{b}_kg"] = mb
         out[f"skill_vs_{b}"] = 1 - tw / mb if mb > 0 else None          # > 0: the twin beats the baseline
         out[f"outcomes_twin_beats_{b}"] = int(sum(c["crps_twin"] < c["crps_baselines"][b] for c in comps))
+    out.update(extra)
     return out
 
 
@@ -614,7 +624,7 @@ def main(argv=None):
                                             ("  WORSE" if sm["mean_crps_twin_kg"] > old_ * 1.10 else ""))
             print(f"{sp['id']:<26} twin {sm['mean_crps_twin_kg']:.2f}  rule {sm['mean_crps_7700 kcal/kg rule_kg']:.2f}  "
                   f"in band {sm['inside_band']}/{sm['outcomes']}{flag}")
-        cs = [c for v in out["studies"].values() for c in v["comparisons"]]
+        cs = [c for v in out["studies"].values() for c in v["comparisons"] if c["measure"].endswith("_kg")]
         out["pooled_crps_twin_kg"] = float(np.mean([c["crps_twin"] for c in cs]))
         out["pooled_crps_rule_kg"] = float(np.mean([c["crps_baselines"]["7700 kcal/kg rule"] for c in cs]))
         print(f"pooled CRPS twin {out['pooled_crps_twin_kg']:.2f} kg, 7700 rule {out['pooled_crps_rule_kg']:.2f} kg, "

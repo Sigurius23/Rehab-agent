@@ -8,12 +8,23 @@
  "considered_not_used": [
   "PMID 17299116 (higher protein, women): Europe PMC abstract record has no outcome numbers",
   "PMID 29438540 (sleep restriction during CR, Wang 2018): already a model source",
-  "PMID 25762810 (I'M FIT, RT +- CR, older): abstract has no outcome numbers"
+  "PMID 25762810 (I'M FIT, RT +- CR, older): abstract has no outcome numbers",
+  "PMID 17684208 (Hartman 2007, milk vs soy vs carbohydrate with RT): abstract has no lean-mass numbers; full text not open access",
+  "PMID 23114462 (Chale 2013, whey + RT, mobility-limited older adults): only % changes, no spread",
+  "PMC4594048 (Zdzieblik 2015, collagen + RT, older men): usable (FFM +4.2 vs +2.9 kg); kept for a development role (collagen quality not modelled)",
+  "PMC6463466 (ten Haaf 2019, protein in active older adults): usable (lean +0.54 vs +0.31 kg); protein without training, kept for later",
+  "PMC5622732 (Mobley 2017, whey/soy/leucine + RT): lean changes only in figures",
+  "PMID 40760353 (Dicken 2025, UPDATE): already a model source for ultra-processed intake"
  ],
  "still_needed": [
-  "protein x training at maintenance with whole-body lean",
-  "sleep -> fat share (fresh)",
-  "sleep -> muscle building",
+  "sleep -> muscle building: no trial with weeks of sleep change and lean mass found (searches 2026-12-08)",
+  "sleep -> fat share (fresh): none since Nedeltcheva 2010 / Wang 2018 (both sources)",
+  "ultra-processed -> intake (fresh): every controlled trial found is already a source",
+  "protein -> lean share of a surplus (fresh)",
   "long-term adaptive thermogenesis (fresh)"
- ]
+ ],
+ "chosen_round4": {
+  "wycherley2010_hp_rt": "protein x training (in a deficit), training spares lean in a deficit; fresh, open-access full text",
+  "nedeltcheva2009_snacks": "sleep -> intake (free eating); fresh; first intake outcome (kcal/day)"
+ }
 }

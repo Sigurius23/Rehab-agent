@@ -1,0 +1,69 @@
+{
+ "id": "nedeltcheva2009_snacks",
+ "role": "holdout",
+ "title": "Sleep curtailment (5.5 vs 8.5 h in bed), ad libitum palatable food, 14 days each, crossover",
+ "citation": "Nedeltcheva AV et al. Am J Clin Nutr 2009;89:126-133 (PMID 19056602)",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/19056602/",
+ "numbers_source": "abstract (Europe PMC record, evidence sheet): snacks 1087 +- 541 vs 866 +- 365 kcal/day, meals similar (P 0.51), sleep 122 +- 25 min shorter",
+ "used_to_build_model": false,
+ "design": "crossover",
+ "duration_days": 14,
+ "population": {
+  "n": 11,
+  "female_share": 0.45,
+  "age": [
+   39,
+   5
+  ],
+  "height_cm": [
+   172,
+   9
+  ],
+  "bmi": [
+   26.5,
+   1.5
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  {
+   "name": "5.5 h in bed",
+   "mode": "free",
+   "intake": {
+    "fraction_of_maintenance": 1.0
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 18,
+   "sleep_h": 5.5
+  },
+  {
+   "name": "8.5 h in bed",
+   "mode": "free",
+   "intake": {
+    "fraction_of_maintenance": 1.0
+   },
+   "protein_g_per_kg": 1.0,
+   "fibre_g": 18,
+   "sleep_h": 7.5
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "intake_kcal_day",
+   "difference": [
+    "5.5 h in bed",
+    "8.5 h in bed"
+   ],
+   "mean": 221,
+   "se": 144,
+   "method": "weighed ad libitum intake in a sleep laboratory",
+   "note": "snack difference 1087 - 866; meals similar, so taken as the total difference; SE from the snack SDs assuming within-person r 0.5"
+  }
+ ],
+ "assumptions": [
+  "total intake difference = snack difference (+221 kcal/day): meals 'remained similar' (P 0.51), not printed",
+  "SE 144 kcal/day: sqrt(541^2 + 365^2 - 2 x 0.5 x 541 x 365) / sqrt(11); correlation not printed",
+  "sleep 7.5 h with 8.5 h in bed (~88 % efficiency, not printed) and 5.5 h with 5.5 h in bed; printed: 122 +- 25 min less",
+  "height 172 +- 9 cm not printed; sedentary lab stay (PAL 1.4); same palatable buffet in both arms (cancels in the difference)"
+ ]
+}

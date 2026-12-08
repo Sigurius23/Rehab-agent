@@ -1,0 +1,17 @@
+{
+ "study_id": "nedeltcheva2009_snacks",
+ "spec_sha256": "e06f176e0bc44cdeb3ccc7a199fed4c6a01732fa8f0677e7abc21da3416710a8",
+ "date": "2026-12-08",
+ "drafted_by": "Claude",
+ "approved_by": "self (owner waived approval in chat on 2026-12-07: 'I would like you to do this fully autonomously without my approval'); written and committed by Claude before the run",
+ "expected": {
+  "outcomes": [
+   {
+    "index": 0,
+    "inside_band": false
+   }
+  ],
+  "beats_baselines": true
+ },
+ "rationale": "Model: extra intake only below 7 h of sleep, 120-250 (mode 190) kcal per hour short. 7.5 h vs 5.5 h -> 1.5 h short -> about +180 to +375 kcal/day, middle ~+285; the reported +221 sits near or below the lower edge of the band: expected outside (too high), close. Baselines (no change and the 7,700 rule) both predict 0 difference, |221| away; the twin's error ~60-80 kcal, so it is expected to beat both. Note: the 1 h of extra sleep above 7 h in the long arm is ignored by the model."
+}

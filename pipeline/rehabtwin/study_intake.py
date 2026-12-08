@@ -125,7 +125,7 @@ def fetch(ref: str, study_id: str) -> str:
     if not rec:
         raise SystemExit(f"no Europe PMC record for {ref}")
     r = rec[0]
-    text = re.sub(r"<[^>]+>", " ", r.get("abstractText", ""))
+    text = re.sub(r"</?[A-Za-z][^<>]*>", " ", r.get("abstractText", ""))  # real tags only: "P < 0.05 ... >" is text
     open(os.path.join(d, "abstract.txt"), "w").write(f'{r.get("title", "")}\n{r.get("journalTitle", "")} '
                                                      f'{r.get("pubYear", "")}\n{text}')
     items = sheet_from_text(text)
@@ -269,12 +269,12 @@ def planted_false_trace_rate(spec: dict, items: list, rng_seed: int = 0, reps: i
     return {"planted": total, "falsely_traced": false, "rate": false / total if total else None}
 
 
-def search(query: str, n: int = 15) -> list:
+def search(query: str, n: int = 15, sort: str | None = None) -> list:
     """Europe PMC search: candidate studies for the holdout pool (title, year, ids, open access). The query and its
     results are recorded, so the pool's selection is repeatable rather than from memory."""
     import urllib.parse
     url = ("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=lite&pageSize="
-           f"{n}&query=" + urllib.parse.quote(query))
+           f"{n}&query=" + urllib.parse.quote(query) + (f"&sort={urllib.parse.quote(sort)}" if sort else ""))
     rec = json.loads(_get(url))["resultList"]["result"]
     return [{"pmid": r.get("pmid"), "pmcid": r.get("pmcid"), "year": r.get("pubYear"), "journal": r.get("journalTitle"),
              "title": r.get("title"), "open_access": r.get("isOpenAccess") == "Y"} for r in rec]
@@ -292,6 +292,8 @@ def main(argv=None):
     q = sub.add_parser("search", help="Europe PMC search for candidate studies")
     q.add_argument("query")
     q.add_argument("--n", type=int, default=15)
+    q.add_argument("--sort", help="Europe PMC sort, e.g. 'CITED desc' (default: relevance as the service ranks it, "
+                   "which favours recent reviews)")
     q.add_argument("--out", help="append the query and results to this JSON lines file")
     t = sub.add_parser("trace", help="which spec numbers the evidence sheet supports")
     t.add_argument("spec")
@@ -299,12 +301,12 @@ def main(argv=None):
     t.add_argument("--show", action="store_true", help="print the supporting text (local use only)")
     a = ap.parse_args(argv)
     if a.cmd == "search":
-        res = search(a.query, a.n)
+        res = search(a.query, a.n, a.sort)
         for r in res:
             print(f'{r["year"]} PMID {r["pmid"]} {"OA " if r["open_access"] else "   "}{(r["title"] or "")[:100]}')
         if a.out:
             with open(a.out, "a") as f:
-                f.write(json.dumps({"query": a.query, "results": res}) + "\n")
+                f.write(json.dumps({"query": a.query, "sort": a.sort, "results": res}) + "\n")
         return
     if a.cmd == "fetch":
         print("evidence sheet sha256", fetch(a.pmcid, a.id))
