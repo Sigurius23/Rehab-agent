@@ -349,8 +349,13 @@ def check_prereg(result: dict, prereg: dict) -> dict:
                      "met": e["inside_band"] == c["inside_band"]})
     beats = None
     if "beats_baselines" in exp:
-        s = result["summary"]
-        got = all((s.get(f"skill_vs_{b}") or 0) > 0 for b in BASELINES)
+        # per unit (kg outcomes, kcal outcomes): the twin's mean CRPS below each baseline's. (Until 2026-12-08 this read
+        # the kg summary only, so an intake-only study always counted as not beating the baselines.)
+        groups = {}
+        for c in result["comparisons"]:
+            groups.setdefault(c["measure"].endswith("_kg"), []).append(c)
+        got = bool(groups) and all(np.mean([c["crps_twin"] for c in cs]) < np.mean([c["crps_baselines"][b] for c in cs])
+                                   for cs in groups.values() for b in BASELINES)
         beats = {"expected": exp["beats_baselines"], "got": got, "met": exp["beats_baselines"] == got}
     met = all(r["met"] for r in rows) and (beats is None or beats["met"])
     return {"outcomes": rows, "beats_baselines": beats, "expected_result_met": met}
@@ -615,6 +620,11 @@ def main(argv=None):
                 continue
             r = run_study(sp, args.worlds, 0)
             sm = r["summary"]
+            if "mean_crps_twin_kg" not in sm:                     # intake-only study: no kg score to regress
+                k = sm.get("kcal_outcomes", {})
+                print(f"{sp['id']:<26} intake only: twin {k.get('mean_crps_twin_kcal', float('nan')):.0f} kcal/day")
+                out.setdefault("intake_studies", {})[sp["id"]] = {"kcal": k, "comparisons": r["comparisons"]}
+                continue
             out["studies"][sp["id"]] = {"mean_crps_twin_kg": sm["mean_crps_twin_kg"],
                                         "mean_crps_rule_kg": sm["mean_crps_7700 kcal/kg rule_kg"],
                                         "inside_band": sm["inside_band"], "outcomes": sm["outcomes"],
@@ -699,10 +709,14 @@ def main(argv=None):
     res["log_hash"] = entry["hash"]
     print(res["evidence"])
     s = res["summary"]
-    if s:
+    if s.get("kcal_outcomes"):
+        k = s["kcal_outcomes"]
+        print(f'intake outcomes: twin mean CRPS {k["mean_crps_twin_kcal"]:.0f} kcal/day; no change '
+              f'{k["mean_crps_no_change_kcal"]:.0f}; inside band {k["inside_band"]}/{k["outcomes"]}')
+    if "mean_crps_twin_kg" in s:
         print(f'twin mean CRPS {s["mean_crps_twin_kg"]:.2f} kg; no change {s["mean_crps_no change_kg"]:.2f}; '
               f'7700 rule {s["mean_crps_7700 kcal/kg rule_kg"]:.2f}; inside band {s["inside_band"]}/{s["outcomes"]}')
-    else:
+    elif not s:
         print("no reported outcomes in the spec: nothing scored")
     for c in res["comparisons"]:
         print(f'{c["measure"]:>9} {c["what"]:<34} reported {c["reported_mean"]:+.2f}  twin {c["predicted_p50"]:+.2f} '

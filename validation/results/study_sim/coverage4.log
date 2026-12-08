@@ -1,0 +1,29 @@
+                                    bouchard19  bray2012_p    calerie2  hall2015_f  hall2019_u  hamano2024  levine1999  longland20  nedeltchev  nedeltchev  protein_me  rt_volume_  rt_weightl  tasali2022  villareal2  wycherley2
+glycogen and water                        0.32        0.33        0.12        0.08        0.12        0.08        0.29        0.34        0.00        0.36        0.27        0.30        0.27        0.05        0.30        0.39
+fibre absorption                          0.16        0.12        0.79        0.01        0.14        0.04        0.11        0.08        0.00        0.03        0.04        0.12        0.25        0.02        0.06        0.71
+sleep -> intake (free eating)             0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00      285.24        0.00        0.00        0.00        0.00        0.24        0.00        0.00
+ultra-processed -> intake (free eati      0.00        0.00        0.00        0.00        0.58        0.26        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00
+sleep -> fat share of a loss              0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.65        0.00        0.00        0.00        0.01        0.00        0.00
+protein -> lean share of a surplus        0.08        2.36        0.14        0.00        0.09        0.03        0.03        0.00        0.00        0.00        0.00        0.00        0.00        0.06        0.00        0.00
+lean fraction of a surplus                3.02        2.15        0.04        0.00        0.07        0.02        1.62        0.00        0.00        0.00        0.00        0.00        0.00        0.02        0.00        0.00
+protein spares lean in a deficit          0.00        0.00        0.26        0.00        0.00        0.00        0.00        0.15        0.00        0.05        0.25        0.26        0.06        0.00        0.17        0.15
+training spares lean in a deficit         0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.55        0.00        0.00        0.00        1.52        0.47        0.00        1.74        0.52
+training builds lean                      0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.07        0.00        0.00        0.00        0.00        0.23        0.00        1.09        0.26
+protein x training gain                   0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.01        0.00        0.00        0.00        0.00        0.02        0.00        0.08        0.03   <- not exercised
+sleep -> muscle building                  0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00        0.00   <- not exercised
+adaptive thermogenesis                    1.14        0.76        2.08        0.02        0.03        0.01        0.81        0.23        0.00        0.07        0.29        0.49        0.41        0.01        0.33        1.56
+
+coverage target (>= 2 development and 1 holdout studies per term):
+  met  glycogen and water                       dev 7  holdout 5
+  met  fibre absorption                         dev 4  holdout 4
+  OPEN sleep -> intake (free eating)            dev 1  holdout 1
+  OPEN ultra-processed -> intake (free eating)  dev 2  holdout 0
+  OPEN sleep -> fat share of a loss             dev 1  holdout 0
+  OPEN protein -> lean share of a surplus       dev 2  holdout 0
+  met  lean fraction of a surplus               dev 2  holdout 1
+  met  protein spares lean in a deficit         dev 3  holdout 3
+  met  training spares lean in a deficit        dev 2  holdout 3
+  OPEN training builds lean                     dev 1  holdout 2
+  OPEN protein x training gain                  dev 0  holdout 0
+  OPEN sleep -> muscle building                 dev 0  holdout 0
+  met  adaptive thermogenesis                   dev 5  holdout 5

@@ -1,0 +1,191 @@
+{
+ "study": {
+  "id": "nedeltcheva2009_snacks",
+  "title": "Sleep curtailment (5.5 vs 8.5 h in bed), ad libitum palatable food, 14 days each, crossover",
+  "citation": "Nedeltcheva AV et al. Am J Clin Nutr 2009;89:126-133 (PMID 19056602)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/19056602/",
+  "numbers_source": "abstract (Europe PMC record, evidence sheet): snacks 1087 +- 541 vs 866 +- 365 kcal/day, meals similar (P 0.51), sleep 122 +- 25 min shorter",
+  "design": "crossover",
+  "duration_days": 14,
+  "used_to_build_model": false,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "total intake difference = snack difference (+221 kcal/day): meals 'remained similar' (P 0.51), not printed",
+  "SE 144 kcal/day: sqrt(541^2 + 365^2 - 2 x 0.5 x 541 x 365) / sqrt(11); correlation not printed",
+  "sleep 7.5 h with 8.5 h in bed (~88 % efficiency, not printed) and 5.5 h with 5.5 h in bed; printed: 122 +- 25 min less",
+  "height 172 +- 9 cm not printed; sedentary lab stay (PAL 1.4); same palatable buffet in both arms (cancels in the difference)"
+ ],
+ "population": {
+  "n": 11,
+  "female_share": 0.45,
+  "age": [
+   39,
+   5
+  ],
+  "height_cm": [
+   172,
+   9
+  ],
+  "bmi": [
+   26.5,
+   1.5
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  "5.5 h in bed",
+  "8.5 h in bed"
+ ],
+ "virtual_people_per_arm": 11,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "5.5 h in bed": {
+   "weight_kg": {
+    "p10": 0.3278657598972746,
+    "p50": 0.4679646129413122,
+    "p90": 0.600727024032043,
+    "sd_between_people": 0.22450544957538626,
+    "rule_p50": -3.7582425693096205e-17
+   },
+   "fat_kg": {
+    "p10": 0.20761108382144788,
+    "p50": 0.28647759510279047,
+    "p90": 0.3875019543290298,
+    "sd_between_people": 0.14247980786178438,
+    "rule_p50": -2.8186819269822157e-17
+   },
+   "ffm_kg": {
+    "p10": 0.12233822165229782,
+    "p50": 0.17402324838964228,
+    "p90": 0.2226087341577965,
+    "sd_between_people": 0.08284966643338393,
+    "rule_p50": -9.395606423274051e-18
+   },
+   "intake_kcal_day": {
+    "p10": 2387.1737685077123,
+    "p50": 2505.0072354676918,
+    "p90": 2586.0595074273315,
+    "sd_between_people": 224.47904208585751,
+    "rule_p50": 2222.2428158808198
+   }
+  },
+  "8.5 h in bed": {
+   "weight_kg": {
+    "p10": -0.07851249265998683,
+    "p50": -0.005911827850905382,
+    "p90": 0.07614289663256033,
+    "sd_between_people": 0.24404844397467781,
+    "rule_p50": -3.7582425693096205e-17
+   },
+   "fat_kg": {
+    "p10": -0.03909248120221204,
+    "p50": 0.004392853702898769,
+    "p90": 0.0572071863994558,
+    "sd_between_people": 0.14522514347610235,
+    "rule_p50": -2.8186819269822157e-17
+   },
+   "ffm_kg": {
+    "p10": -0.04284607475033685,
+    "p50": -0.010612021431381825,
+    "p90": 0.023993598021098645,
+    "sd_between_people": 0.09943250263115924,
+    "rule_p50": -9.395606423274051e-18
+   },
+   "intake_kcal_day": {
+    "p10": 2123.3689332628396,
+    "p50": 2222.24281588082,
+    "p90": 2297.1714327209925,
+    "sd_between_people": 224.47904208585751,
+    "rule_p50": 2222.2428158808198
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "intake_kcal_day",
+   "what": "5.5 h in bed minus 8.5 h in bed",
+   "reported_mean": 221.0,
+   "reported_ci95": [
+    -61.24000000000001,
+    503.24
+   ],
+   "predicted_p50": 286.9852335963408,
+   "predicted_p10_p90": [
+    236.40687577067447,
+    331.2166745543822
+   ],
+   "error": 65.98523359634078,
+   "inside_band": false,
+   "crps_twin": 41.83983126906519,
+   "crps_baselines": {
+    "no change": 221.0,
+    "7700 kcal/kg rule": 221.0
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 0.0
+   },
+   "note": "snack difference 1087 - 866; meals similar, so taken as the total difference; SE from the snack SDs assuming within-person r 0.5"
+  }
+ ],
+ "summary": {
+  "kcal_outcomes": {
+   "outcomes": 1,
+   "inside_band": 0,
+   "mean_crps_twin_kcal": 41.83983126906519,
+   "mean_crps_no_change_kcal": 221.0
+  }
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "source_trace": {
+  "traced": 5,
+  "fields": 19,
+  "false_trace_rate": 0.0,
+  "outcomes_untraced": [
+   "outcomes[0].se"
+  ],
+  "spec_diff": [
+   "duration_days",
+   "population.n",
+   "population.female_share",
+   "population.height_cm[0]",
+   "population.height_cm[1]",
+   "population.pal",
+   "arms[5.5 h in bed].intake.fraction_of_maintenance",
+   "arms[5.5 h in bed].protein_g_per_kg",
+   "arms[5.5 h in bed].fibre_g",
+   "arms[8.5 h in bed].intake.fraction_of_maintenance",
+   "arms[8.5 h in bed].protein_g_per_kg",
+   "arms[8.5 h in bed].fibre_g",
+   "arms[8.5 h in bed].sleep_h",
+   "outcomes[0].se"
+  ],
+  "evidence_sha256": "76a70dd737886fcd6f24dd33660c019f0ea7f0572d7f4c1426c5276dd3f00b76"
+ },
+ "evidence": "fresh and pre-registered (2026-12-08), self-approved under the owner's waiver: evidence, weaker than owner-approved",
+ "evidence_status": "preregistered",
+ "prereg_check": {
+  "outcomes": [
+   {
+    "index": 0,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   }
+  ],
+  "beats_baselines": {
+   "expected": true,
+   "got": false,
+   "met": false
+  },
+  "expected_result_met": false
+ },
+ "log_hash": "c450ae3c22823280bbcbb8bf1b1587131629bcb08139e17eca135071af485775"
+}

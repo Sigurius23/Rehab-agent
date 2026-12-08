@@ -101,3 +101,53 @@ builds lean (1 development study), protein x training and sleep -> muscle buildi
 **Next:** holdouts for the open terms (pool `still_needed`); the protein-sparing size (protein_men_2013); training
 gains in a deficit for beginners still too small (2010 study); measurement-method differences once a study with two
 methods is in.
+
+## Round 4 (2026-12-08) — open terms: protein x training, sleep -> intake
+
+**Search** (recorded in `pool_searches.jsonl`): Europe PMC, now restricted to randomised trials and sorted by citations
+(`search --sort`), plus open-access-only queries so the numbers can be traced from full text. Europe PMC was overloaded
+for part of the day (timeouts, 503).
+
+**Process and tool fixes.**
+- Intake outcome (`intake_kcal_day`, kcal/day, used as a difference between arms); pooled kg scores leave it out and it
+  is summarised on its own.
+- The pre-registration checker read "beats baselines" from the kg summary only, so an intake-only study always
+  counted as not beating them. Found on the first such study (Nedeltcheva 2009): the run log holds two entries marked
+  NOT MET; with the fixed checker the same result is MET (outcome expected outside -> outside; twin 42 kcal/day vs
+  221 for both baselines). The log is append-only, so the correction is recorded here.
+- The intake tool stripped abstract text between "P <" and the next ">" as if it were an HTML tag (Hartman 2007 lost
+  its results); now only real tags are removed.
+- `regress` handles intake-only studies; a re-check with the round-3 code showed identical numbers (Bray 0.531 both),
+  and the full regression with 30 worlds is unchanged for every earlier study (0 %).
+
+**Holdouts** (fresh, pre-registered and committed in 9be0fc3 before running, self-approved):
+- Wycherley 2010 (2 x 2: standard vs high protein, with or without resistance training, ~1,500 kcal/day, 16 weeks):
+  **not met** (expected 6 of 8 outcomes inside, got 2-3). The twin loses too much in the arms without training
+  (CON weight -9.9 vs -8.6 kg, fat -7.5 vs -6.4) — most likely because intake was taken from food records, which
+  usually under-report — and too little in HP+RT (-10.8 vs -13.8 kg weight; -9.4 vs -11.1 fat), as expected. Beats the
+  7,700 rule clearly (0.91 vs 2.56 kg). Coverage shows the protein x training term barely engaged here (0.03 kg): in a
+  deficit the model's training gains are mostly switched off, so this study did not test that term.
+- Nedeltcheva 2009 (5.5 vs 8.5 h in bed, ad libitum, 14 days): **met** (after the checker fix). Twin +287 kcal/day
+  [+236, +331] vs +221 reported: too high, as expected. The model counts no sleep above 7 h.
+Holdout record: 7 of 10 pre-registered expectations met over four rounds (round 4: 1/2).
+
+**Development:** Zdzieblik 2015 (collagen 15 g/day vs placebo, resistance training, older men with sarcopenia,
+maintenance): twin +0.28 / +0.20 kg fat-free mass vs +4.22 / +2.90. Two causes: (1) my first spec ate at maintenance
+without the training energy (fixed: `include_training`); (2) the model's training gain (0.5-1.5 kg per 12 weeks at a
+full dose of 10 hard sets per muscle group per week, sets split evenly over the groups a session lists) gives ~0.3 kg
+here. Pooled trials in older adults find ~1 kg over ~20 weeks, so this study is far above average; no model change on
+one study. Logged as a gap with rt_weightloss_2010 (also too little lean gain).
+
+**Not available:** sleep -> muscle building (no trial with weeks of sleep change and lean mass), a fresh trial for
+sleep -> fat share, ultra-processed -> intake (every controlled trial found is already a model source).
+
+**Coverage** (`coverage4.json`): still 7 of 13 terms met; sleep -> intake now has a holdout (needs a second
+development study); protein x training and training builds lean each gain a development study (Zdzieblik) once
+coverage is recomputed.
+
+**Pooled** (regression, 30 worlds): CRPS 0.92 kg over 52 outcomes (7,700 rule 2.24); round 3: 0.81 over 42.
+
+**Next:** (1) intake from food records: an under-reporting allowance for specs whose intake is self-reported (needs a
+source, e.g. doubly labelled water comparisons); (2) training dose: count compound lifts toward more than one muscle
+group, then re-check the training studies; (3) a maintenance-intake protein x training holdout (Mobley 2017 if its
+figure values can be traced, or ten Haaf 2019 for protein alone).

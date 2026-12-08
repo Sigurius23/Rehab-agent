@@ -1,0 +1,186 @@
+{
+ "id": "zdzieblik2015_collagen",
+ "role": "development",
+ "title": "Collagen peptides (15 g/day) vs placebo with resistance training, older men with sarcopenia, 12 weeks",
+ "citation": "Zdzieblik D et al. Br J Nutr 2015;114:1237-1245 (PMID 26353786, PMC4594048)",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/26353786/",
+ "numbers_source": "full text (Europe PMC open access, evidence sheet): FFM change +4.22 (sd 2.31) vs +2.90 (sd 1.84) kg, n 26 vs 27; Table 2 before/after",
+ "used_to_build_model": false,
+ "design": "parallel",
+ "duration_days": 84,
+ "population": {
+  "n": 53,
+  "female_share": 0.0,
+  "age": [
+   72,
+   4.7
+  ],
+  "height_cm": [
+   174,
+   7
+  ],
+  "weight_kg": [
+   85.7,
+   13.5
+  ],
+  "fat_pct": [
+   30.5,
+   5.0
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  {
+   "name": "collagen + training",
+   "mode": "fixed",
+   "intake": {
+    "fraction_of_maintenance": 1.0,
+    "include_training": true
+   },
+   "protein_g_per_kg": 1.08,
+   "fibre_g": 20,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 12,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 12,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 12,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "name": "placebo + training",
+   "mode": "fixed",
+   "intake": {
+    "fraction_of_maintenance": 1.0,
+    "include_training": true
+   },
+   "protein_g_per_kg": 0.91,
+   "fibre_g": 20,
+   "training_week": [
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 12,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 12,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [],
+    [
+     {
+      "groups": [
+       "legs",
+       "hips",
+       "back",
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "sets": 12,
+      "rpe": 8,
+      "minutes": 60
+     }
+    ],
+    [],
+    []
+   ]
+  }
+ ],
+ "outcomes": [
+  {
+   "measure": "ffm_kg",
+   "arm": "collagen + training",
+   "mean": 4.22,
+   "se": 0.453,
+   "method": "DXA fat-free mass",
+   "note": "sd 2.31, n 26"
+  },
+  {
+   "measure": "ffm_kg",
+   "arm": "placebo + training",
+   "mean": 2.9,
+   "se": 0.354,
+   "method": "DXA fat-free mass",
+   "note": "sd 1.84, n 27 (results text says sem; abstract sd; sd is the plausible one)"
+  }
+ ],
+ "assumptions": [
+  "intake at maintenance including the training sessions: weight -0.9 and -0.3 kg (Table 2); reported 1854 kcal/day, possibly under-reported (authors)",
+  "protein 0.91 g/kg/day habitual (printed) + 15 g collagen (~0.17 g/kg) = 1.08 g/kg; collagen lacks tryptophan and is low in leucine: the model treats all protein alike",
+  "training 3 x/week, whole body, 15 -> 8 repetitions (printed); sets (12) and minutes (60) assumed; untrained",
+  "height 174 +- 7 cm not printed; weight 85.7 +- 13.5 and fat 30.5 % from Table 2 (both groups)"
+ ]
+}

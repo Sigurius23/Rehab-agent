@@ -1,0 +1,483 @@
+{
+ "study": {
+  "id": "wycherley2010_hp_rt",
+  "title": "Standard vs high protein, with or without resistance training, energy-restricted, type 2 diabetes, 16 weeks (2 x 2)",
+  "citation": "Wycherley TP et al. Diabetes Care 2010;33:969-976 (PMID 20150293, PMC2858200)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20150293/",
+  "numbers_source": "full text (Europe PMC open access, evidence sheet): completers per protocol, mean +- SD per group; n 16/12/17/14; intake by food records (Table 1)",
+  "design": "parallel",
+  "duration_days": 112,
+  "used_to_build_model": false,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "intake 1505 kcal/day in every arm: food-record mean 6.2-6.3 MJ/day (Table 1); prescribed 6 MJ women, 7 MJ men",
+  "protein 0.7 vs 1.2 g/kg/day as planned (printed); measured 68 vs 118 g/day",
+  "female share 0.5 and height 168 +- 9 cm: not in the evidence sheet; age 51 +- 10 = completers (printed 50.8 +- 10.4)",
+  "training: 3 x 45 min/week, 2 sets x ~7 exercises to volitional fatigue (rpe 9 assumed), 93 % of sessions done",
+  "sedentary (PAL 1.4); type 2 diabetes and medication not modelled",
+  "fat-free mass only reported overall (-2.0 +- 2.3 kg, no group effect): not scored"
+ ],
+ "population": {
+  "n": 59,
+  "female_share": 0.5,
+  "age": [
+   51,
+   10
+  ],
+  "height_cm": [
+   168,
+   9
+  ],
+  "bmi": [
+   35.4,
+   4.6
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  "CON",
+  "HP",
+  "CON+RT",
+  "HP+RT"
+ ],
+ "virtual_people_per_arm": 14,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "CON": {
+   "weight_kg": {
+    "p10": -10.92439463900805,
+    "p50": -9.90891304438286,
+    "p90": -8.948286731170212,
+    "sd_between_people": 3.21949266570872,
+    "rule_p50": -12.92863688762705
+   },
+   "fat_kg": {
+    "p10": -8.193038242497957,
+    "p50": -7.493756934655419,
+    "p90": -6.743961524282003,
+    "sd_between_people": 2.582255693819301,
+    "rule_p50": -9.696477665720288
+   },
+   "ffm_kg": {
+    "p10": -2.8503951296554986,
+    "p50": -2.412740360096919,
+    "p90": -2.0788551689693944,
+    "sd_between_people": 0.8317612569661762,
+    "rule_p50": -3.2321592219067625
+   },
+   "intake_kcal_day": {
+    "p10": 1505.0,
+    "p50": 1505.0,
+    "p90": 1505.0,
+    "sd_between_people": 0.0,
+    "rule_p50": 1505.0
+   }
+  },
+  "HP": {
+   "weight_kg": {
+    "p10": -10.864577200956047,
+    "p50": -9.693991018141748,
+    "p90": -8.698353368507581,
+    "sd_between_people": 3.3395240451037593,
+    "rule_p50": -13.195613160670973
+   },
+   "fat_kg": {
+    "p10": -8.59842668849094,
+    "p50": -7.580575741514862,
+    "p90": -6.717228107035786,
+    "sd_between_people": 2.7987224198245806,
+    "rule_p50": -9.89670987050323
+   },
+   "ffm_kg": {
+    "p10": -2.378496600737372,
+    "p50": -2.1509220711401205,
+    "p90": -1.9543863458550164,
+    "sd_between_people": 0.6896527137914682,
+    "rule_p50": -3.2989032901677433
+   },
+   "intake_kcal_day": {
+    "p10": 1505.0,
+    "p50": 1505.0,
+    "p90": 1505.0,
+    "sd_between_people": 0.0,
+    "rule_p50": 1505.0
+   }
+  },
+  "CON+RT": {
+   "weight_kg": {
+    "p10": -12.756775928916541,
+    "p50": -10.903860096639205,
+    "p90": -10.00020533963756,
+    "sd_between_people": 3.3403929973629,
+    "rule_p50": -15.262904776694947
+   },
+   "fat_kg": {
+    "p10": -10.91927968916034,
+    "p50": -9.243433189313697,
+    "p90": -8.468140286453188,
+    "sd_between_people": 2.837036540779819,
+    "rule_p50": -11.447178582521211
+   },
+   "ffm_kg": {
+    "p10": -2.0336164639766388,
+    "p50": -1.6228531490979212,
+    "p90": -1.3584234984488404,
+    "sd_between_people": 0.6499063416773294,
+    "rule_p50": -3.815726194173737
+   },
+   "intake_kcal_day": {
+    "p10": 1505.0,
+    "p50": 1505.0,
+    "p90": 1505.0,
+    "sd_between_people": 0.0,
+    "rule_p50": 1505.0
+   }
+  },
+  "HP+RT": {
+   "weight_kg": {
+    "p10": -12.157949659062316,
+    "p50": -10.843509302080289,
+    "p90": -9.637161144198542,
+    "sd_between_people": 3.412702389833388,
+    "rule_p50": -15.536329262651861
+   },
+   "fat_kg": {
+    "p10": -10.524235453335077,
+    "p50": -9.427069701413997,
+    "p90": -8.418776339071698,
+    "sd_between_people": 2.904379610370903,
+    "rule_p50": -11.652246946988896
+   },
+   "ffm_kg": {
+    "p10": -1.7266130127336816,
+    "p50": -1.4242650300300193,
+    "p90": -1.1538608874961478,
+    "sd_between_people": 0.6029027647183345,
+    "rule_p50": -3.8840823156629654
+   },
+   "intake_kcal_day": {
+    "p10": 1505.0,
+    "p50": 1505.0,
+    "p90": 1505.0,
+    "sd_between_people": 0.0,
+    "rule_p50": 1505.0
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "weight_kg",
+   "what": "CON",
+   "reported_mean": -8.6,
+   "reported_ci95": [
+    -10.854,
+    -6.346
+   ],
+   "predicted_p50": -9.90891304438286,
+   "predicted_p10_p90": [
+    -10.92439463900805,
+    -8.948286731170212
+   ],
+   "error": -1.3089130443828605,
+   "inside_band": false,
+   "crps_twin": 0.8693295885093097,
+   "crps_baselines": {
+    "no change": 8.6,
+    "7700 kcal/kg rule": 3.685196086383206
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -12.92863688762705
+   },
+   "note": "SD 4.6, n 16 (completers)"
+  },
+  {
+   "measure": "weight_kg",
+   "what": "HP",
+   "reported_mean": -9.0,
+   "reported_ci95": [
+    -11.71656,
+    -6.283440000000001
+   ],
+   "predicted_p50": -9.693991018141748,
+   "predicted_p10_p90": [
+    -10.864577200956047,
+    -8.698353368507581
+   ],
+   "error": -0.6939910181417481,
+   "inside_band": true,
+   "crps_twin": 0.4133353021454274,
+   "crps_baselines": {
+    "no change": 9.0,
+    "7700 kcal/kg rule": 3.46282031771552
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -13.195613160670973
+   },
+   "note": "SD 4.8, n 12 (completers)"
+  },
+  {
+   "measure": "weight_kg",
+   "what": "CON+RT",
+   "reported_mean": -10.5,
+   "reported_ci95": [
+    -12.924520000000001,
+    -8.075479999999999
+   ],
+   "predicted_p50": -10.903860096639205,
+   "predicted_p10_p90": [
+    -12.756775928916541,
+    -10.00020533963756
+   ],
+   "error": -0.40386009663920497,
+   "inside_band": true,
+   "crps_twin": 0.29846784150805517,
+   "crps_baselines": {
+    "no change": 10.5,
+    "7700 kcal/kg rule": 4.0775436354908265
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -15.262904776694947
+   },
+   "note": "SD 5.1, n 17 (completers)"
+  },
+  {
+   "measure": "weight_kg",
+   "what": "HP+RT",
+   "reported_mean": -13.8,
+   "reported_ci95": [
+    -16.94384,
+    -10.65616
+   ],
+   "predicted_p50": -10.843509302080289,
+   "predicted_p10_p90": [
+    -12.157949659062316,
+    -9.637161144198542
+   ],
+   "error": 2.956490697919712,
+   "inside_band": false,
+   "crps_twin": 2.41447312612178,
+   "crps_baselines": {
+    "no change": 13.8,
+    "7700 kcal/kg rule": 0.9168311424692318
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -15.536329262651861
+   },
+   "note": "SD 6.0, n 14 (completers)"
+  },
+  {
+   "measure": "fat_kg",
+   "what": "CON",
+   "reported_mean": -6.4,
+   "reported_ci95": [
+    -8.066,
+    -4.734
+   ],
+   "predicted_p50": -7.493756934655419,
+   "predicted_p10_p90": [
+    -8.193038242497957,
+    -6.743961524282003
+   ],
+   "error": -1.0937569346554188,
+   "inside_band": false,
+   "crps_twin": 0.7450019187956911,
+   "crps_baselines": {
+    "no change": 6.4,
+    "7700 kcal/kg rule": 2.813897064787404
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -9.696477665720288
+   },
+   "note": "SD 3.4, n 16 (completers)"
+  },
+  {
+   "measure": "fat_kg",
+   "what": "HP",
+   "reported_mean": -6.7,
+   "reported_ci95": [
+    -8.963799999999999,
+    -4.4362
+   ],
+   "predicted_p50": -7.580575741514862,
+   "predicted_p10_p90": [
+    -8.59842668849094,
+    -6.717228107035786
+   ],
+   "error": -0.8805757415148614,
+   "inside_band": false,
+   "crps_twin": 0.5157050354491715,
+   "crps_baselines": {
+    "no change": 6.7,
+    "7700 kcal/kg rule": 2.647115238286639
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -9.89670987050323
+   },
+   "note": "SD 4.0, n 12 (completers)"
+  },
+  {
+   "measure": "fat_kg",
+   "what": "CON+RT",
+   "reported_mean": -7.9,
+   "reported_ci95": [
+    -9.65812,
+    -6.1418800000000005
+   ],
+   "predicted_p50": -9.243433189313697,
+   "predicted_p10_p90": [
+    -10.91927968916034,
+    -8.468140286453188
+   ],
+   "error": -1.3434331893136964,
+   "inside_band": false,
+   "crps_twin": 0.9951211292851536,
+   "crps_baselines": {
+    "no change": 7.9,
+    "7700 kcal/kg rule": 3.033157726618119
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -11.447178582521211
+   },
+   "note": "SD 3.7, n 17 (completers)"
+  },
+  {
+   "measure": "fat_kg",
+   "what": "HP+RT",
+   "reported_mean": -11.1,
+   "reported_ci95": [
+    -13.03844,
+    -9.16156
+   ],
+   "predicted_p50": -9.427069701413997,
+   "predicted_p10_p90": [
+    -10.524235453335077,
+    -8.418776339071698
+   ],
+   "error": 1.672930298586003,
+   "inside_band": false,
+   "crps_twin": 1.2753743249793519,
+   "crps_baselines": {
+    "no change": 11.1,
+    "7700 kcal/kg rule": 0.3294027925007281
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": -11.652246946988896
+   },
+   "note": "SD 3.7, n 14 (completers)"
+  }
+ ],
+ "summary": {
+  "outcomes": 8,
+  "inside_band": 2,
+  "mean_crps_twin_kg": 0.9408510333492426,
+  "mean_crps_no change_kg": 9.25,
+  "skill_vs_no change": 0.8982863747730548,
+  "outcomes_twin_beats_no change": 8,
+  "mean_crps_7700 kcal/kg rule_kg": 2.6207455005314593,
+  "skill_vs_7700 kcal/kg rule": 0.6409987031711213,
+  "outcomes_twin_beats_7700 kcal/kg rule": 6
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "source_trace": {
+  "traced": 30,
+  "fields": 42,
+  "false_trace_rate": 0.3,
+  "outcomes_untraced": [
+   "outcomes[3].se",
+   "outcomes[4].se",
+   "outcomes[6].se",
+   "outcomes[7].se"
+  ],
+  "spec_diff": [
+   "population.female_share",
+   "population.height_cm[0]",
+   "population.height_cm[1]",
+   "arms[CON].intake.kcal",
+   "arms[HP].intake.kcal",
+   "arms[CON+RT].intake.kcal",
+   "arms[HP+RT].intake.kcal",
+   "arms[HP+RT].carb_pct_energy",
+   "outcomes[3].se",
+   "outcomes[4].se",
+   "outcomes[6].se",
+   "outcomes[7].se"
+  ],
+  "evidence_sha256": "7c4e445c10289519b306e431e39dab50bd47ef8080f0eb4153fb22d7a2127c48"
+ },
+ "evidence": "fresh and pre-registered (2026-12-08), self-approved under the owner's waiver: evidence, weaker than owner-approved",
+ "evidence_status": "preregistered",
+ "prereg_check": {
+  "outcomes": [
+   {
+    "index": 0,
+    "expected_inside_band": true,
+    "got": false,
+    "met": false
+   },
+   {
+    "index": 1,
+    "expected_inside_band": true,
+    "got": true,
+    "met": true
+   },
+   {
+    "index": 2,
+    "expected_inside_band": true,
+    "got": true,
+    "met": true
+   },
+   {
+    "index": 3,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   },
+   {
+    "index": 4,
+    "expected_inside_band": true,
+    "got": false,
+    "met": false
+   },
+   {
+    "index": 5,
+    "expected_inside_band": true,
+    "got": false,
+    "met": false
+   },
+   {
+    "index": 6,
+    "expected_inside_band": true,
+    "got": false,
+    "met": false
+   },
+   {
+    "index": 7,
+    "expected_inside_band": false,
+    "got": false,
+    "met": true
+   }
+  ],
+  "beats_baselines": {
+   "expected": true,
+   "got": true,
+   "met": true
+  },
+  "expected_result_met": false
+ },
+ "log_hash": "e1d99c5a9a82b109dd91428dd147137e67a3724c5d5b97da39edff3dfbdd4d1e"
+}

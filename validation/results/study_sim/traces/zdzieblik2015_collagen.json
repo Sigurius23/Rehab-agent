@@ -1,0 +1,162 @@
+{
+ "study_id": "zdzieblik2015_collagen",
+ "fields": 22,
+ "traced": 7,
+ "spec_diff": [
+  "population.n",
+  "population.female_share",
+  "population.height_cm[0]",
+  "population.height_cm[1]",
+  "population.weight_kg[0]",
+  "population.weight_kg[1]",
+  "population.fat_pct[0]",
+  "population.pal",
+  "arms[collagen + training].intake.fraction_of_maintenance",
+  "arms[collagen + training].protein_g_per_kg",
+  "arms[collagen + training].fibre_g",
+  "arms[placebo + training].intake.fraction_of_maintenance",
+  "arms[placebo + training].fibre_g",
+  "outcomes[0].se",
+  "outcomes[1].se"
+ ],
+ "rows": [
+  {
+   "field": "duration_days",
+   "value": 84.0,
+   "status": "traced",
+   "evidence": "E0030"
+  },
+  {
+   "field": "population.n",
+   "value": 53.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.female_share",
+   "value": 0.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.age[0]",
+   "value": 72.0,
+   "status": "traced",
+   "evidence": "E0029"
+  },
+  {
+   "field": "population.age[1]",
+   "value": 4.7,
+   "status": "traced",
+   "evidence": "E0029"
+  },
+  {
+   "field": "population.height_cm[0]",
+   "value": 174.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.height_cm[1]",
+   "value": 7.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.weight_kg[0]",
+   "value": 85.7,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.weight_kg[1]",
+   "value": 13.5,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.fat_pct[0]",
+   "value": 30.5,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "population.fat_pct[1]",
+   "value": 5.0,
+   "status": "traced",
+   "evidence": "E0007"
+  },
+  {
+   "field": "population.pal",
+   "value": 1.4,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[collagen + training].intake.fraction_of_maintenance",
+   "value": 1.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[collagen + training].protein_g_per_kg",
+   "value": 1.08,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[collagen + training].fibre_g",
+   "value": 20.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[placebo + training].intake.fraction_of_maintenance",
+   "value": 1.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "arms[placebo + training].protein_g_per_kg",
+   "value": 0.91,
+   "status": "traced",
+   "evidence": "E0121"
+  },
+  {
+   "field": "arms[placebo + training].fibre_g",
+   "value": 20.0,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[0].mean",
+   "value": 4.22,
+   "status": "traced",
+   "evidence": "E0021"
+  },
+  {
+   "field": "outcomes[0].se",
+   "value": 0.453,
+   "status": "not in source",
+   "evidence": null
+  },
+  {
+   "field": "outcomes[1].mean",
+   "value": 2.9,
+   "status": "traced",
+   "evidence": "E0032"
+  },
+  {
+   "field": "outcomes[1].se",
+   "value": 0.354,
+   "status": "not in source",
+   "evidence": null
+  }
+ ],
+ "evidence_sha256": "87f2faa4472446115976d33fdd57cd5b4462bac1660713e4e18d0cc1bca5ccce",
+ "false_trace_check": {
+  "planted": 105,
+  "falsely_traced": 15,
+  "rate": 0.14285714285714285
+ }
+}

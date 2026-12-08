@@ -1,0 +1,210 @@
+{
+ "study": {
+  "id": "zdzieblik2015_collagen",
+  "title": "Collagen peptides (15 g/day) vs placebo with resistance training, older men with sarcopenia, 12 weeks",
+  "citation": "Zdzieblik D et al. Br J Nutr 2015;114:1237-1245 (PMID 26353786, PMC4594048)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26353786/",
+  "numbers_source": "full text (Europe PMC open access, evidence sheet): FFM change +4.22 (sd 2.31) vs +2.90 (sd 1.84) kg, n 26 vs 27; Table 2 before/after",
+  "design": "parallel",
+  "duration_days": 84,
+  "used_to_build_model": false,
+  "seen_before_prereg": null
+ },
+ "assumptions": [
+  "intake at maintenance including the training sessions: weight -0.9 and -0.3 kg (Table 2); reported 1854 kcal/day, possibly under-reported (authors)",
+  "protein 0.91 g/kg/day habitual (printed) + 15 g collagen (~0.17 g/kg) = 1.08 g/kg; collagen lacks tryptophan and is low in leucine: the model treats all protein alike",
+  "training 3 x/week, whole body, 15 -> 8 repetitions (printed); sets (12) and minutes (60) assumed; untrained",
+  "height 174 +- 7 cm not printed; weight 85.7 +- 13.5 and fat 30.5 % from Table 2 (both groups)"
+ ],
+ "population": {
+  "n": 53,
+  "female_share": 0.0,
+  "age": [
+   72,
+   4.7
+  ],
+  "height_cm": [
+   174,
+   7
+  ],
+  "weight_kg": [
+   85.7,
+   13.5
+  ],
+  "fat_pct": [
+   30.5,
+   5.0
+  ],
+  "pal": 1.4
+ },
+ "arms": [
+  "collagen + training",
+  "placebo + training"
+ ],
+ "virtual_people_per_arm": 26,
+ "worlds": 40,
+ "seed": 0,
+ "predicted_change": {
+  "collagen + training": {
+   "weight_kg": {
+    "p10": -0.5188768214092668,
+    "p50": -0.2356810717590165,
+    "p90": 0.040024503574531405,
+    "sd_between_people": 1.0833041351031851,
+    "rule_p50": 1.1030803310401563e-16
+   },
+   "fat_kg": {
+    "p10": -0.7432291802536017,
+    "p50": -0.5254658628142979,
+    "p90": -0.3332141945155931,
+    "sd_between_people": 0.8074029487751467,
+    "rule_p50": 8.27310248280117e-17
+   },
+   "ffm_kg": {
+    "p10": 0.13870502007529634,
+    "p50": 0.2793282228216578,
+    "p90": 0.4443629705233921,
+    "sd_between_people": 0.28249789666299546,
+    "rule_p50": 2.7577008276003908e-17
+   },
+   "intake_kcal_day": {
+    "p10": 2376.08725337808,
+    "p50": 2407.3728915103575,
+    "p90": 2448.65520780122,
+    "sd_between_people": 217.72135673229377,
+    "rule_p50": 2407.3728915103575
+   }
+  },
+  "placebo + training": {
+   "weight_kg": {
+    "p10": -0.5755648117281866,
+    "p50": -0.29100259587114585,
+    "p90": -0.09184046235271726,
+    "sd_between_people": 1.055878238545208,
+    "rule_p50": 9.540154214401346e-17
+   },
+   "fat_kg": {
+    "p10": -0.700511286241429,
+    "p50": -0.5136127317655657,
+    "p90": -0.2834536421835631,
+    "sd_between_people": 0.8179994160990331,
+    "rule_p50": 7.155115660801008e-17
+   },
+   "ffm_kg": {
+    "p10": 0.10769622088432224,
+    "p50": 0.19649365876217517,
+    "p90": 0.305406165424309,
+    "sd_between_people": 0.24594909129743553,
+    "rule_p50": 2.3850385536003366e-17
+   },
+   "intake_kcal_day": {
+    "p10": 2361.6296463893664,
+    "p50": 2407.909702033682,
+    "p90": 2471.9332085584697,
+    "sd_between_people": 226.72533080372537,
+    "rule_p50": 2407.909702033682
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "measure": "ffm_kg",
+   "what": "collagen + training",
+   "reported_mean": 4.22,
+   "reported_ci95": [
+    3.3321199999999997,
+    5.10788
+   ],
+   "predicted_p50": 0.2793282228216578,
+   "predicted_p10_p90": [
+    0.13870502007529634,
+    0.4443629705233921
+   ],
+   "error": -3.940671777178342,
+   "inside_band": false,
+   "crps_twin": 3.8624225250230966,
+   "crps_baselines": {
+    "no change": 4.22,
+    "7700 kcal/kg rule": 4.22
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 2.7577008276003908e-17
+   },
+   "note": "sd 2.31, n 26"
+  },
+  {
+   "measure": "ffm_kg",
+   "what": "placebo + training",
+   "reported_mean": 2.9,
+   "reported_ci95": [
+    2.20616,
+    3.5938399999999997
+   ],
+   "predicted_p50": 0.19649365876217517,
+   "predicted_p10_p90": [
+    0.10769622088432224,
+    0.305406165424309
+   ],
+   "error": -2.7035063412378246,
+   "inside_band": false,
+   "crps_twin": 2.642041074422629,
+   "crps_baselines": {
+    "no change": 2.9,
+    "7700 kcal/kg rule": 2.9
+   },
+   "baseline_p50": {
+    "no change": 0.0,
+    "7700 kcal/kg rule": 2.3850385536003366e-17
+   },
+   "note": "sd 1.84, n 27 (results text says sem; abstract sd; sd is the plausible one)"
+  }
+ ],
+ "summary": {
+  "outcomes": 2,
+  "inside_band": 0,
+  "mean_crps_twin_kg": 3.2522317997228627,
+  "mean_crps_no change_kg": 3.5599999999999996,
+  "skill_vs_no change": 0.08645174165088121,
+  "outcomes_twin_beats_no change": 2,
+  "mean_crps_7700 kcal/kg rule_kg": 3.5599999999999996,
+  "skill_vs_7700 kcal/kg rule": 0.08645174165088121,
+  "outcomes_twin_beats_7700 kcal/kg rule": 2
+ },
+ "engine": "lifestyle_sim (Tier C prototype)",
+ "not_modelled": [
+  "glycogen and water shifts (early scale-weight changes are larger than shown)",
+  "measurement method differences (DXA, 4-compartment, BIA)",
+  "adherence different from what the study reports"
+ ],
+ "source_trace": {
+  "traced": 7,
+  "fields": 22,
+  "false_trace_rate": 0.14285714285714285,
+  "outcomes_untraced": [
+   "outcomes[0].se",
+   "outcomes[1].se"
+  ],
+  "spec_diff": [
+   "population.n",
+   "population.female_share",
+   "population.height_cm[0]",
+   "population.height_cm[1]",
+   "population.weight_kg[0]",
+   "population.weight_kg[1]",
+   "population.fat_pct[0]",
+   "population.pal",
+   "arms[collagen + training].intake.fraction_of_maintenance",
+   "arms[collagen + training].protein_g_per_kg",
+   "arms[collagen + training].fibre_g",
+   "arms[placebo + training].intake.fraction_of_maintenance",
+   "arms[placebo + training].fibre_g",
+   "outcomes[0].se",
+   "outcomes[1].se"
+  ],
+  "evidence_sha256": "87f2faa4472446115976d33fdd57cd5b4462bac1660713e4e18d0cc1bca5ccce"
+ },
+ "evidence": "seen before pre-registration (an exploratory run): not evidence",
+ "evidence_status": "seen",
+ "log_hash": "e9e76df988c01041168c87b351c21e52348d361bba461217c52d97ecb61d7aea"
+}
