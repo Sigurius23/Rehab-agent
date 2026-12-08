@@ -18,6 +18,7 @@ geometry is a generic template, not a person: the **Carleton standardised nasal 
 | `seg_pharynx.py` | pharynx from a 3D speech MRI volume (slice-wise tracing, leak guard, optional volume-preserving smoothing) -> STL with INLET/OUTLET/WALL; areas, slice overlap, joins logged |
 | `nrrd_io.py` | minimal NRRD reader (raw or gzip) for the NasalSeg CT volumes |
 | `nasalseg_surface.py` | nostril-to-throat airway from NasalSeg CT labels -> STL with INLET (nostrils), OUTLET (lowest slice), WALL; volume-preserving smoothing; deepest-voxel inside point for meshing |
+| `lbm_airway.py` | GPU lattice-Boltzmann comparison solver (PyTorch, D3Q19 regularised BGK, sparse fluid-only storage, optional Smagorinsky); pipe check and NasalSeg geometry |
 | `plot_postures.py` | figure: throat cross-section and volume by tongue position, scan and repeat |
 
 Environment: `conda create -p ~/rehab-agent-data/airway/envs/openfoam -c conda-forge openfoam=2412` (no system
@@ -122,3 +123,24 @@ was outside the lumen; the point is now the deepest airway voxel; (2) default SI
 (`decomposePar -no-fields`), as the background mesh has none of the airway patches.
 
 Not yet: smoothed variants of P004 (sigma 0.7, 1.0 voxel), a mesh-refinement check at this scale, other people.
+
+### GPU comparison (lattice Boltzmann, P004, 2026-12-08)
+
+`lbm_airway.py`, own code on the installed PyTorch/CUDA (RTX 5090 Laptop), same CT mask, flow and boundary types.
+Pipe check (10 mm, Re 71): developed pressure gradient within 0.25-1.7 % of Hagen-Poiseuille across versions.
+
+| Grid | Fluid nodes | Pressure drop | Wall time | GPU memory |
+|---|---|---|---|---|
+| 0.30 mm, Smagorinsky 0.1 | 1.5 M | 13.41 Pa | 5.6 min | 0.9 GB |
+| 0.25 mm, laminar | 2.6 M | 12.52 Pa | 9.4 min | 1.5 GB |
+| 0.25 mm, Smagorinsky 0.1 | 2.6 M | 12.78 Pa | 10.1 min | 1.5 GB |
+| 0.20 mm, Smagorinsky 0.1 | 5.2 M | 12.00 Pa | 20.6 min | 2.9 GB |
+| 0.17 mm, Smagorinsky 0.1 | ~8.4 M | ~11.8 Pa (unstable at step 93k, nearly settled) | 36 min | ~5 GB |
+| OpenFOAM level 1, 4 cores | 1.57 M cells | 9.53 Pa | 25.5 min | 5 GB RAM |
+
+Reading: the GPU result falls with grid refinement but levels off near 11.5-12 Pa, 20-25 % above OpenFOAM; at equal
+run time it is not more accurate, and finer grids become unstable (tau -> 0.5). Either the stair-step walls still
+dominate, or OpenFOAM at level 1 is itself under-resolved in the slits: an OpenFOAM mesh check on P004 decides which.
+Getting stable took five boundary fixes (equilibrium inlet -> anti-bounce-back; total pressure only for inflow;
+uniform and fixed-profile velocity outlets -> static-pressure outlet tuned by a flow controller, because the throat cut
+has two separate pieces); runs and logs in `~/rehab-agent-data/airway/lbm/`. Not used for results.
