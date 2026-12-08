@@ -53,6 +53,8 @@ def main():
     edge = np.unique(np.concatenate([ca[[0, -1]].ravel(), ca[:, [0, -1]].ravel(), ca[:, :, [0, -1]].ravel()]))
     room = np.isin(ca, edge[edge > 0])
     zlo = int(np.nonzero(mask)[2].min())
+    dist = ndi.distance_transform_edt(mask, sampling=sp)
+    deep = np.unravel_index(int(np.argmax(dist)), mask.shape)   # deepest airway voxel: a safe inside point
     # surface; the outlet end is copied outward before smoothing so the cut stays flat
     pad = np.pad(mask.astype(np.float32), PAD)
     if a.smooth_sigma > 0:
@@ -107,7 +109,8 @@ def main():
            "faces": {k: int((patch == k).sum()) for k in ("WALL", "INLET", "OUTLET")},
            "area_mm2": {k: float(area[patch == k].sum()) for k in ("INLET", "OUTLET")},
            "pharynx_faces_touching_room_air": mouth,
-           "lowest_slice_z_mm": float(org[2] + zlo * sp[2])}
+           "lowest_slice_z_mm": float(org[2] + zlo * sp[2]),
+           "inside_point_mm": (np.array(deep) * sp + org).tolist(), "inside_depth_mm": float(dist[deep])}
     json.dump(res, open(a.json, "w"), indent=1)
     print(json.dumps({k: res[k] for k in ("airway_ml", "faces", "area_mm2", "pharynx_faces_touching_room_air",
                                           "dropped_voxels_not_connected")}))

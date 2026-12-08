@@ -1,12 +1,27 @@
 #!/usr/bin/env bash
-# Mesh and solve one case built by build_case.py (serial); writes summary.json (pressure drop in Pa, resistance).
+# Mesh and solve one case built by build_case.py (serial, or MPI with NPROCS > 1); writes summary.json (pressure drop in Pa, resistance).
 #   run_case.sh CASE_DIR [NPROCS]
 set -euo pipefail
-C=$(realpath "$1"); N=${2:-8}
+C=$(realpath "$1"); N=${2:-1}
 E=~/rehab-agent-data/airway/envs/openfoam
-# serial: the conda-forge OpenFOAM 2412 build ships the dummy Pstream (no MPI)
-~/miniconda3/bin/conda run -p $E bash -c "cd $C && rm -rf processor* && blockMesh > log.blockMesh 2>&1 && \
-  snappyHexMesh -overwrite > log.snappy 2>&1 && checkMesh > log.checkMesh 2>&1 && simpleFoam > log.simpleFoam 2>&1"
+# The conda-forge build links the dummy Pstream by RPATH; the real MPI one is in lib/mpich-3.3, so parallel runs
+# preload it for the OpenFOAM tools only (preloading it for mpirun itself fails).
+if [ "$N" -le 1 ]; then
+  ~/miniconda3/bin/conda run -p $E bash -c "cd $C && rm -rf processor* && blockMesh > log.blockMesh 2>&1 && \
+    snappyHexMesh -overwrite > log.snappy 2>&1 && checkMesh > log.checkMesh 2>&1 && simpleFoam > log.simpleFoam 2>&1"
+else
+  cat > $C/system/decomposeParDict <<D
+FoamFile { version 2.0; format ascii; class dictionary; object decomposeParDict; }
+numberOfSubdomains $N;
+method scotch;
+D
+  P="mpirun -np $N env LD_PRELOAD=$E/lib/mpich-3.3/libPstream.so"
+  # mesh in parallel, then give every processor the case's initial fields (processor patches come from setConstraintTypes)
+  ~/miniconda3/bin/conda run -p $E bash -c "cd $C && rm -rf processor* && blockMesh > log.blockMesh 2>&1 && \
+    decomposePar -force -no-fields > log.decomposePar 2>&1 && $P snappyHexMesh -parallel -overwrite > log.snappy 2>&1 && \
+    for d in processor*; do rm -rf \$d/0; cp -r 0 \$d/0; done && \
+    $P checkMesh -parallel > log.checkMesh 2>&1 && $P simpleFoam -parallel > log.simpleFoam 2>&1"
+fi
 python3 - "$C" <<'P'
 import json, sys, glob, re
 c = sys.argv[1]

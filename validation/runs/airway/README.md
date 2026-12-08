@@ -9,17 +9,29 @@ geometry is a generic template, not a person: the **Carleton standardised nasal 
 | File | What it does |
 |---|---|
 | `build_case.py` | STL with wall, inlet and outlet patches -> OpenFOAM v2412 case: snappyHexMesh, steady laminar simpleFoam at a set inhaled flow; records pressure on inlet and outlet |
-| `run_case.sh` | meshes and solves one case (serial: the conda-forge build has no MPI) and writes `summary.json` (pressure drop, resistance) |
+| `run_case.sh` | meshes and solves one case, serial or MPI (`run_case.sh CASE NPROCS`), and writes `summary.json` (pressure drop, resistance, reliability) |
 | `make_pipe.py` | straight-pipe geometry for verification against the exact laminar solution |
 | `sections.py` | cross-sectional area and perimeter along the airway (what acoustic rhinometry measures); smallest sections |
 | `pressure_profile.py` | cell pressure averaged in slabs along the airway; where the pressure is lost (flow bottlenecks) |
 | `regional_swell.py` | swelling or decongestion of the lining inside one region (blend of the surface and its `surfaceInflate` version, shift capped at the target thickness) |
 | `plot_airway.py` | figure: cross-section, pressure along the airway, pressure-flow curve, swelling |
 | `seg_pharynx.py` | pharynx from a 3D speech MRI volume (slice-wise tracing, leak guard, optional volume-preserving smoothing) -> STL with INLET/OUTLET/WALL; areas, slice overlap, joins logged |
+| `nrrd_io.py` | minimal NRRD reader (raw or gzip) for the NasalSeg CT volumes |
+| `nasalseg_surface.py` | nostril-to-throat airway from NasalSeg CT labels -> STL with INLET (nostrils), OUTLET (lowest slice), WALL; volume-preserving smoothing; deepest-voxel inside point for meshing |
 | `plot_postures.py` | figure: throat cross-section and volume by tongue position, scan and repeat |
 
 Environment: `conda create -p ~/rehab-agent-data/airway/envs/openfoam -c conda-forge openfoam=2412` (no system
-install). Runs: about 5-15 minutes each at ~0.5 M cells on one core.
+install). Runs: about 5-15 minutes each at ~0.5 M cells on one core; a nose-to-throat CT case (~1.6 M cells) takes
+~80 minutes on one core or ~25 minutes on 4.
+
+**MPI:** the conda-forge build links the dummy Pstream by RPATH; the MPI one ships in `lib/mpich-3.3`. `run_case.sh`
+with NPROCS > 1 preloads it for the OpenFOAM tools only (`mpirun -np N env LD_PRELOAD=.../libPstream.so tool
+-parallel`; preloading it for mpirun itself fails), decomposes the background mesh with scotch, meshes in parallel and
+copies the initial fields to each processor (processor patches come from `setConstraintTypes`).
+
+**Resources:** one nose-to-throat case at a time, 25 GB address-space cap (`ulimit -v 25000000`); three in parallel at
+level 2 ran a 60 GB machine out of memory. Long runs go in their own `systemd-run --user` unit so that a crash of the
+calling app does not take them down.
 
 ## Checks so far
 
@@ -84,3 +96,29 @@ Figure: `docs/figures/airway_postures.png`.
 Corrections on the way: (1) a fixed 25-voxel cap in the tracing cut every section above 39 mm² to its dark core
 (volumes ~40 % low; now `--max-area-mm2`, default 400); (2) the first posture run reported 3.1 kPa at 7.5 L/min with
 peak 72 m/s and continuity error 4.3, i.e. a non-conserving solver state, which led to the reliability flag above.
+
+## Nose to throat (NasalSeg CT, P004, 2026-12-08)
+
+Public head CT with expert labels (NasalSeg, 130 people, 0.59 x 0.59 x 1.5 mm; Zenodo 12177181, CC BY 4.0; kept in
+`~/rehab-agent-data/airway/nasalseg/`). P004: nasal cavities plus pharynx down to the lower scan edge, 41.5 ml,
+nostrils 304 mm², outlet 240 mm², watertight. Unsmoothed voxel surface, level 1 (0.25 mm surface cells), steady
+laminar, 15 L/min, `--robust`, fixed 1000 iterations.
+
+| Run | Cells | Pressure drop | Continuity | Mesh | Solve | Wall | Speed-up | Peak RAM |
+|---|---|---|---|---|---|---|---|---|
+| serial | 1,574,050 | 9.51 Pa | 4.6e-4 | 5.8 min | 77 min | 83 min | 1.0 | 6.5 GB* |
+| MPI 4 | 1,573,168 | 9.53 Pa (+0.25 %) | 3.4e-4 | 2.5 min | 23 min | 25.5 min | 3.3 | 5.0 GB |
+| MPI 8 | 1,574,022 | 9.49 Pa (-0.12 %) | 4.5e-4 | 1.7 min | 17 min | 18.7 min | 4.5 | 5.8 GB |
+
+*a leftover mesher overlapped the first ~20 s of this run, so this may be slightly high.
+
+All three pass the reliability check. The three pressure drops lie within 0.4 %, inside the outlet pressure's own
+±0.6 % swing between iterations, so MPI gives the same answer. Core-hours per case: 1.4 (serial), 1.7 (4), 2.5 (8):
+4 processes is the efficient choice (82 % parallel efficiency vs 56 % at 8).
+
+Corrections on the way: (1) the first attempt meshed the box around the airway (4.5 M cells) because the inside point
+was outside the lumen; the point is now the deepest airway voxel; (2) default SIMPLE settings left continuity at
+3.1e-3 after 700 iterations (fails the check); `--robust` passes; (3) the parallel decomposition must skip fields
+(`decomposePar -no-fields`), as the background mesh has none of the airway patches.
+
+Not yet: smoothed variants of P004 (sigma 0.7, 1.0 voxel), a mesh-refinement check at this scale, other people.

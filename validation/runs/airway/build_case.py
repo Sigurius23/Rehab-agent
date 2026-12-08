@@ -78,6 +78,10 @@ def main():
     ap.add_argument("--cell-mm", type=float, default=1.0)
     ap.add_argument("--level", type=int, default=2)
     ap.add_argument("--iterations", type=int, default=3000)
+    ap.add_argument("--settle-tol", type=float, default=0.0, help="stop when the outlet pressure's running average "
+                    "changes less than this (relative) over the window; 0 = run to the residual criteria or endTime")
+    ap.add_argument("--settle-window", type=int, default=100)
+    ap.add_argument("--inside-mm", type=float, nargs=3, help="point inside the airway, STL units")
     ap.add_argument("--robust", action="store_true", help="plain SIMPLE, lower relaxation, more non-orthogonal "
                     "correction: for jets behind narrow throats where SIMPLEC drifts into a non-conserving state")
     a = ap.parse_args()
@@ -90,6 +94,8 @@ def main():
     # inside point: the outlet disc's centre moved 2 mm towards the airway's centre of mass
     centre = allv.mean(0)
     inside = oc + 0.002 * (centre - oc) / np.linalg.norm(centre - oc)
+    if a.inside_mm:            # a point known to be inside (e.g. the deepest airway voxel): a curved outlet's centre
+        inside = np.array(a.inside_mm) * a.scale       # can lie outside the lumen, and the mesher then keeps the box
     c = a.case
     os.makedirs(f"{c}/constant/triSurface", exist_ok=True)
     write_scaled_stl(a.stl, f"{c}/constant/triSurface/airway.stl", a.scale)
@@ -143,6 +149,10 @@ meshQualityControls {{ maxNonOrtho 65; maxBoundarySkewness 20; maxInternalSkewne
 mergeTolerance 1e-6;
 """)
     q = a.flow_lpm / 60000.0                                     # m^3/s
+    settle = "" if not a.settle_tol else (
+        "    settle { type runTimeControl; libs (utilityFunctionObjects); satisfiedAction end;\n"
+        "             conditions { pOutSettled { type average; functionObject pOut; fields (areaAverage(p));\n"
+        f"             tolerance {a.settle_tol}; window {a.settle_window}; windowType approximate; }} }} }}\n")
     w(f"{c}/system/controlDict", HEADER.format(cls="dictionary", obj="controlDict") + f"""
 application simpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime {a.iterations}; deltaT 1;
 writeControl timeStep; writeInterval {a.iterations}; purgeWrite 1; writeFormat ascii; writePrecision 8;
@@ -155,7 +165,7 @@ functions
            regionType patch; name {a.outlet}; operation areaAverage; fields (p); writeFields false; log false; }}
     qOut {{ type surfaceFieldValue; libs (fieldFunctionObjects); writeControl timeStep; writeInterval 50;
            regionType patch; name {a.outlet}; operation sum; fields (phi); writeFields false; log false; }}
-}}
+{settle}}}
 """)
     w(f"{c}/system/fvSchemes", HEADER.format(cls="dictionary", obj="fvSchemes") + """
 ddtSchemes { default steadyState; }
@@ -183,6 +193,7 @@ dimensions [0 1 -1 0 0 0 0];
 internalField uniform (0 0 0);
 boundaryField
 {{
+    #includeEtc "caseDicts/setConstraintTypes"
     {a.wall} {{ type noSlip; }}
     {a.inlet} {{ type pressureInletOutletVelocity; value uniform (0 0 0); }}
     {a.outlet} {{ type flowRateOutletVelocity; volumetricFlowRate {q:.9e}; value uniform (0 0 0); }}
@@ -193,6 +204,7 @@ dimensions [0 2 -2 0 0 0 0];
 internalField uniform 0;
 boundaryField
 {{
+    #includeEtc "caseDicts/setConstraintTypes"
     {a.wall} {{ type zeroGradient; }}
     {a.inlet} {{ type totalPressure; p0 uniform 0; value uniform 0; }}
     {a.outlet} {{ type zeroGradient; }}

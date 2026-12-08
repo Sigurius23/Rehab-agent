@@ -113,3 +113,13 @@ traced slice by slice (`seg_pharynx.py`); details and numbers in `validation/run
 - Two mistakes found and fixed on the way: a size cap in the tracing cut every normal section to its dark core
   (volumes were ~40 % low), and the first flow run reported 3.1 kPa from a solver state that did not conserve mass;
   every run now records its continuity error and is marked unreliable when it fails.
+
+## Nose to throat on a public CT (NasalSeg P004, 2026-12-08)
+
+The speech MRI was too coarse for flow, so the next geometry is a public head CT with expert labels (NasalSeg,
+130 people, 0.59 x 0.59 x 1.5 mm, CC BY 4.0). Person P004, nostrils to the lower scan edge (41.5 ml): pressure drop
+9.5 Pa at 15 L/min on 1.57 M cells, passing the mass-conservation and settling checks. For comparison the
+one-sided Carleton template gave 17.4 Pa; the two are not like for like (one side vs both, template vs person).
+Running the same case on 4 and 8 MPI processes gave the same pressure drop within 0.4 % in 25 and 19 minutes
+instead of 83. A batch over all 130 people would take about 1.7 core-hours per person at 4 processes,
+roughly 55 hours one case at a time. Numbers and corrections: `validation/runs/airway/README.md`.
