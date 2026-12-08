@@ -19,6 +19,7 @@ geometry is a generic template, not a person: the **Carleton standardised nasal 
 | `nrrd_io.py` | minimal NRRD reader (raw or gzip) for the NasalSeg CT volumes |
 | `nasalseg_surface.py` | nostril-to-throat airway from NasalSeg CT labels -> STL with INLET (nostrils), OUTLET (lowest slice), WALL; volume-preserving smoothing; deepest-voxel inside point for meshing |
 | `lbm_airway.py` | GPU lattice-Boltzmann comparison solver (PyTorch, D3Q19 regularised BGK, sparse fluid-only storage, optional Smagorinsky); pipe check and NasalSeg geometry |
+| `su2_case.py` | SU2 comparison case from the same STL (gmsh tetrahedra, incompressible laminar; su2 conda env) |
 | `plot_postures.py` | figure: throat cross-section and volume by tongue position, scan and repeat |
 
 Environment: `conda create -p ~/rehab-agent-data/airway/envs/openfoam -c conda-forge openfoam=2412` (no system
@@ -122,7 +123,11 @@ was outside the lumen; the point is now the deepest airway voxel; (2) default SI
 3.1e-3 after 700 iterations (fails the check); `--robust` passes; (3) the parallel decomposition must skip fields
 (`decomposePar -no-fields`), as the background mesh has none of the airway patches.
 
-Not yet: smoothed variants of P004 (sigma 0.7, 1.0 voxel), a mesh-refinement check at this scale, other people.
+**Mesh check (2026-12-08):** background 0.35 mm, surface 0.175 mm (ratio 1.43), 3,575,963 cells, 8 processes, 1500
+iterations: **9.43 Pa** (continuity 2.2e-4, drift 0.7 %, reliable), 57 min, peak 14.6 GB. Against 9.49-9.53 Pa on
+1.57 M cells this is a change of about 1 %, so level 1 at 0.5 mm is mesh-converged for the pressure drop.
+
+Not yet: smoothed variants of P004 (sigma 0.7, 1.0 voxel), other people.
 
 ### GPU comparison (lattice Boltzmann, P004, 2026-12-08)
 
@@ -139,8 +144,18 @@ Pipe check (10 mm, Re 71): developed pressure gradient within 0.25-1.7 % of Hage
 | OpenFOAM level 1, 4 cores | 1.57 M cells | 9.53 Pa | 25.5 min | 5 GB RAM |
 
 Reading: the GPU result falls with grid refinement but levels off near 11.5-12 Pa, 20-25 % above OpenFOAM; at equal
-run time it is not more accurate, and finer grids become unstable (tau -> 0.5). Either the stair-step walls still
-dominate, or OpenFOAM at level 1 is itself under-resolved in the slits: an OpenFOAM mesh check on P004 decides which.
+run time it is not more accurate, and finer grids become unstable (tau -> 0.5). OpenFOAM's mesh check (9.43 Pa on 3.6 M cells, about 1 %
+below level 1) rules out an under-resolved OpenFOAM, so the gap is the GPU solver's stair-step walls.
 Getting stable took five boundary fixes (equilibrium inlet -> anti-bounce-back; total pressure only for inflow;
 uniform and fixed-profile velocity outlets -> static-pressure outlet tuned by a flow controller, because the throat cut
 has two separate pieces); runs and logs in `~/rehab-agent-data/airway/lbm/`. Not used for results.
+
+### SU2 comparison (independent finite-volume code, P004, 2026-12-08): not working yet
+
+`su2_case.py` (SU2 8.5.0 and gmsh from conda-forge in `~/rehab-agent-data/airway/envs/su2`, 3.0 GB). Same STL,
+tetrahedral mesh. Status:
+- pressure inlet + mass-flow outlet (as OpenFOAM): diverged at ~100 iterations even with CFL 5 and outlet damping;
+- velocity inlet + pressure outlet: converged on a deliberately coarse 0.9 mm mesh (85 k nodes) to 141 Pa, with 19 %
+  less mass leaving than entering (nostril-rim nodes taken as wall), i.e. far from resolved; diverged on 0.5 mm
+  (496 k nodes) at ~250 iterations; gmsh failed to build 0.35 mm under the 25 GB address-space cap.
+No SU2 number is usable for the comparison yet.
