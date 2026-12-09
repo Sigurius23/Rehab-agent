@@ -46,7 +46,8 @@ so both codes over-predict the replica and ours sits 11-14 % above theirs. Detai
 
 Post hoc (not pre-registered): a 4.4 M-cell mesh (0.175 mm at the wall) moved P1 by +2 % (mesh converged); opening
 the domain's flat base to room air changed nothing; at 10 L/min the over-prediction grows (median +39 % over 16 ports,
-vs +31 % at 15 and +24 % at 20 L/min). The offset is therefore not resolution; see `EXPECTED_nc04.md`.
+vs +31 % at 15 and +24 % at 20 L/min). Probe depth (0.2-3 mm), unlimited schemes and 3 wall layers change it by at most 1-2 points, so the offset is not
+numerical; see `EXPECTED_nc04.md`.
 
 
 - **Solver:** straight 10 mm pipe, Re 71: simulated pressure drop 0.190 Pa vs 0.192 Pa for Poiseuille plus the

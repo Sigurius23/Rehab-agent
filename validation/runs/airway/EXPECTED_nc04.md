@@ -49,5 +49,14 @@ The finished fields were re-sampled at 0.2-3 mm inside the wall along each port 
 some ports, so n falls from 16 to 9. Probe position therefore does not explain the offset; at the wall it is
 smallest and still about +31 %.
 
-Queued next, one at a time: unlimited gradients with full non-orthogonal correction (`--accurate-schemes`), and 3 prism
-layers on the airway wall (`--layers 3`), both at 15 L/min on the base mesh.
+### Numerics and wall layers (post hoc, 15 L/min, base mesh)
+
+| Case | Cells | Reliable | P1 | P2 | Median err |
+|---|---|---|---|---|---|
+| unlimited gradients + full non-orthogonal correction (`--accurate-schemes`) | 2.00 M | yes | +34.5 % | +27.3 % | +30.6 % |
+| 3 prism layers on the airway wall (`--layers 3`, all 420 k wall faces, 0.19 mm total) | 3.22 M | yes | +32.1 % | +24.8 % | +30.5 % |
+
+Neither changes the picture (median within 1 point of the base +31.4 %). With mesh, domain base, probe depth, schemes
+and wall layers ruled out, the remaining offset most likely lies outside the numerics: the printed replica against the
+CFD surface (print tolerance, surface roughness, port tubes) or the measurement and its pressure reference. The
+authors' own CFD shows the same sign (+22 % / +13 % at P1/P2).

@@ -153,7 +153,7 @@ snapControls {{ nSmoothPatch 3; tolerance 2.0; nSolveIter 50; nRelaxIter 5; nFea
     implicitFeatureSnap true; explicitFeatureSnap false; multiRegionFeatureSnap false; }};
 addLayersControls {{ relativeSizes true; layers {{ {f"{a.wall} {{ nSurfaceLayers {a.layers}; }}" if a.layers else ""} }}; expansionRatio 1.2; finalLayerThickness 0.3; minThickness 0.1;
     nGrow 0; featureAngle 60; nRelaxIter 3; nSmoothSurfaceNormals 1; nSmoothNormals 3; nSmoothThickness 10;
-    maxFaceThicknessRatio 0.5; maxThicknessToMedialRatio 0.3; minMedianAxisAngle 90; nBufferCellsNoExtrude 0;
+    maxFaceThicknessRatio 0.5; maxThicknessToMedialRatio 0.3; minMedialAxisAngle 90; nBufferCellsNoExtrude 0;
     nLayerIter 50; }};
 meshQualityControls {{ maxNonOrtho 65; maxBoundarySkewness 20; maxInternalSkewness 4; maxConcave 80; minVol 1e-30;
     minTetQuality 1e-30; minArea -1; minTwist 0.02; minDeterminant 0.001; minFaceWeight 0.05; minVolRatio 0.01;
