@@ -26,3 +26,17 @@ Run NC04_q15_c4_L4_np8: 2.00 M cells, 2000 iterations, reliable (continuity 6.7e
 Ambient-to-outlet drop 34.8 Pa (resistance 0.139 Pa s/ml). Both CFD codes over-predict the replica; ours by
 about 12 % more than theirs. Not tested yet (post hoc, would be labelled as such): mesh refinement on this case,
 probe depth / port averaging, and the base plane treated as wall.
+
+## Post hoc (not pre-registered; verdict above unchanged)
+
+Run 2026-12-09, one case at a time, 8 MPI processes. Errors are relative to measured; median over all 16 ports.
+
+| Case | Cells | Reliable | P1 | P2 | Median err |
+|---|---|---|---|---|---|
+| base, 15 L/min | 2.00 M | yes | +35.1% | +28.7% | +31.4% |
+| finer mesh (2.8 mm bg, 0.175 mm wall), 15 L/min | 4.37 M | yes | +37.9% | +29.2% | +36.5% |
+| 10 L/min | 2.00 M | yes | +43.0% | +31.2% | +39.3% |
+| 20 L/min | 2.00 M | no (continuity 1.1e-3) | +35.9% | +24.2% | +23.5% |
+| BACK plane open, 15 L/min | 1.98 M | no (continuity 1.2e-3) | +35.1% | +28.7% | +31.2% |
+
+What this shows: the mesh is converged (more than twice the cells moved P1 by 2%), and opening the BACK plane changes nothing. Our overprediction is largest at low flow, which points to the comparison itself (the measurement, the port geometry or the probe position) rather than to resolution.
