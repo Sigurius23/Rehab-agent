@@ -60,3 +60,20 @@ Neither changes the picture (median within 1 point of the base +31.4 %). With me
 and wall layers ruled out, the remaining offset most likely lies outside the numerics: the printed replica against the
 CFD surface (print tolerance, surface roughness, port tubes) or the measurement and its pressure reference. The
 authors' own CFD shows the same sign (+22 % / +13 % at P1/P2).
+
+### Lumen geometry (post hoc)
+
+**Print file vs CFD surface** (`nc04_wall_offset.py`): over 1.77 M airway-wall triangles (99 % matched within 1 mm), the
+registered print model's lumen wall sits on the CFD surface: area-weighted mean offset −0.04 mm. In the narrow
+passages (local half-width < 1.5 mm, 54 % of the wall area) the mean is 0.000 mm; the ±0.1-0.25 mm spread is
+faceting of the coarse print file. The two supplement files describe the same lumen.
+
+**Sensitivity to a wider lumen** (`nc04_dilate.py`, airway wall moved 0.1 mm out of the fluid, 2.05 M cells, reliable):
+P1 11.43 Pa (+12.4 %), P2 25.75 Pa (+11.6 %), median over 16 ports +11.1 % (base +31.4 %). The ambient-to-outlet drop
+fell only 5 % (34.8 → 33.0 Pa).
+
+What this shows: the port pressures are very sensitive to lumen width. A 0.1 mm widening, which is within typical
+SLA print and post-processing tolerance, removes about two thirds of the offset; about 0.15 mm would remove it all. That makes a
+print-vs-file difference the most plausible explanation, and it would also explain why the authors' own CFD reads
+high. It is not proof: the physical replica was not scanned. Tuning the offset to fit the data would be calibration,
+not validation, so no offset is adopted. The pre-registered verdict stays NOT met.
