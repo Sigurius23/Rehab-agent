@@ -92,6 +92,8 @@ def main():
     ap.add_argument("--layers", type=int, default=0, help="prism layers on --wall (snappy addLayers; 0 = none)")
     ap.add_argument("--accurate-schemes", action="store_true", help="unlimited gradients and full non-orthogonal "
                     "correction (Gauss linear / corrected) instead of the limited defaults")
+    ap.add_argument("--sst", action="store_true", help="steady k-omega SST RANS instead of laminar (low inflow "
+                    "turbulence, wall-resolved: nutLowReWallFunction)")
     a = ap.parse_args()
     walls = [a.wall] + a.extra_wall
     levels = {r: a.level for r in walls + [a.inlet, a.outlet]}
@@ -190,8 +192,11 @@ divSchemes { default none; div(phi,U) bounded Gauss linearUpwind grad(U); div((n
 laplacianSchemes { default Gauss linear SNGRAD; }
 interpolationSchemes { default linear; }
 snGradSchemes { default SNGRAD; }
-""".replace("GRAD;", ("Gauss linear;" if a.accurate_schemes else "cellLimited Gauss linear 1;"), 1)
-       .replace("SNGRAD", "corrected" if a.accurate_schemes else "limited 0.5"))
+SSTSCHEMES""".replace("GRAD;", ("Gauss linear;" if a.accurate_schemes else "cellLimited Gauss linear 1;"), 1)
+       .replace("SNGRAD", "corrected" if a.accurate_schemes else "limited 0.5")
+       .replace("SSTSCHEMES", "wallDist { method meshWave; }\n" if a.sst else "")
+       .replace("div((nuEff", "div(phi,k) bounded Gauss limitedLinear 1; div(phi,omega) bounded Gauss limitedLinear 1; "
+                "div((nuEff" if a.sst else "div((nuEff"))
     w(f"{c}/system/fvSolution", HEADER.format(cls="dictionary", obj="fvSolution") + """
 solvers
 {
@@ -199,12 +204,35 @@ solvers
     U { solver smoothSolver; smoother symGaussSeidel; tolerance 1e-8; relTol 0.1; }
 }
 """ + (ROBUST if a.robust else DEFAULT))
+    if a.sst:
+        fs = open(f"{c}/system/fvSolution").read()
+        fs = fs.replace("    U { solver", '    "(k|omega)" { solver smoothSolver; smoother symGaussSeidel; tolerance 1e-8; '
+                        'relTol 0.1; }\n    U { solver', 1).replace("equations { U ", 'equations { "(k|omega)" 0.5; U ', 1)
+        open(f"{c}/system/fvSolution", "w").write(fs)
     w(f"{c}/constant/transportProperties", HEADER.format(cls="dictionary", obj="transportProperties") +
       "transportModel Newtonian;\nnu 1.5e-05;\n")
+    TURB = ("simulationType RAS;\nRAS { model kOmegaSST; turbulence on; printCoeffs off; }\n" if a.sst
+            else "simulationType laminar;\n")
     w(f"{c}/constant/momentumTransport", HEADER.format(cls="dictionary", obj="momentumTransport") +
-      "simulationType laminar;\n")
-    w(f"{c}/constant/turbulenceProperties", HEADER.format(cls="dictionary", obj="turbulenceProperties") +
-      "simulationType laminar;\n")
+      TURB)
+    w(f"{c}/constant/turbulenceProperties", HEADER.format(cls="dictionary", obj="turbulenceProperties") + TURB)
+    if a.sst:  # room air: k 1e-6 m2/s2, nut/nu ~ 1 -> omega = k / nu
+        for fld, dim, val, wbc in (("k", "[0 2 -2 0 0 0 0]", 1e-6, "kqRWallFunction; value uniform 1e-12"),
+                                   ("omega", "[0 0 -1 0 0 0 0]", 1e-6 / 1.5e-5, "omegaWallFunction; value uniform 1"),
+                                   ("nut", "[0 2 -1 0 0 0 0]", 0, "nutLowReWallFunction; value uniform 0")):
+            inl = ("calculated; value uniform 0" if fld == "nut" else f"inletOutlet; inletValue uniform {val}; value uniform {val}")
+            outl = "calculated; value uniform 0" if fld == "nut" else f"inletOutlet; inletValue uniform {val}; value uniform {val}"
+            w(f"{c}/0/{fld}", HEADER.format(cls="volScalarField", obj=fld) + f"""
+dimensions {dim};
+internalField uniform {val};
+boundaryField
+{{
+    #includeEtc "caseDicts/setConstraintTypes"
+    {" ".join(f"{r} {{ type {wbc}; }}" for r in walls)}
+    {a.inlet} {{ type {inl}; }}
+    {a.outlet} {{ type {outl}; }}
+}}
+""")
     w(f"{c}/0/U", HEADER.format(cls="volVectorField", obj="U") + f"""
 dimensions [0 1 -1 0 0 0 0];
 internalField uniform (0 0 0);
@@ -230,7 +258,7 @@ boundaryField
     w(f"{c}/case.json", __import__("json").dumps(dict(stl=os.path.abspath(a.stl), flow_lpm=a.flow_lpm, scale=a.scale,
                                                        cell_mm=a.cell_mm, level=a.level, inside_point=inside.tolist(),
                                                        inlet=a.inlet, outlet=a.outlet, wall=a.wall,
-                                                       walls=walls, levels=levels, probes_mm=a.probe_mm, layers=a.layers, accurate_schemes=a.accurate_schemes), indent=1))
+                                                       walls=walls, levels=levels, probes_mm=a.probe_mm, layers=a.layers, accurate_schemes=a.accurate_schemes, sst=a.sst), indent=1))
     print(f"case {c}: background {n.tolist()} cells of {a.cell_mm} mm, surface level {lv} "
           f"({a.cell_mm / 2 ** lv:.3f} mm), inside point {np.round(inside * 1000, 1).tolist()} mm, Q {a.flow_lpm} L/min")
 

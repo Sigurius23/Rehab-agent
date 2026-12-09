@@ -49,7 +49,8 @@ the domain's flat base to room air changed nothing; at 10 L/min the over-predict
 vs +31 % at 15 and +24 % at 20 L/min). Probe depth (0.2-3 mm), unlimited schemes and 3 wall layers change it by at most 1-2 points, so the offset is not
 numerical. The print file matches the CFD lumen (mean offset 0.00 mm in the narrow passages), but widening the
 lumen by 0.1 mm drops the port error to +11 %: print tolerance is the most plausible cause (unproven, replica not
-scanned). See `EXPECTED_nc04.md`.
+scanned). The same widening lowers the error by 19-23 points at 10/15/20 L/min (+16 / +11 / +5 %), but a flow trend
+remains that k-ω SST does not change (it stays laminar here). See `EXPECTED_nc04.md`.
 
 
 - **Solver:** straight 10 mm pipe, Re 71: simulated pressure drop 0.190 Pa vs 0.192 Pa for Poiseuille plus the

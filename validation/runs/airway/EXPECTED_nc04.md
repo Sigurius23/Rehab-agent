@@ -95,3 +95,12 @@ steeply with flow than any laminar run, i.e. it has a larger inertial share than
 contributors are print surface roughness or disturbances the steady laminar model leaves out. A uniform widening
 cannot produce that. So print tolerance is the best single explanation for most of the offset, but not the whole
 story. The pre-registered verdict stays NOT met.
+
+### k-ω SST on the widened lumen (post hoc)
+
+Steady k-ω SST (`build_case.py --sst`: room-air inflow k = 1e-6 m²/s², ν_t/ν ≈ 1, wall-resolved), 0.1 mm-wider lumen,
+2.05 M cells, all three reliable. Median error over 16 ports: 10 L/min +15.9 %, 15 L/min +11.1 %, 20 L/min +4.7 %,
+the same as laminar to within 0.1 points (P1 5.86 / 11.43 / 18.42 Pa). The model leaves the flow laminar at these
+flows, so the measured steeper pressure-flow curve (exponent 1.71 at P1 against 1.65) is not explained by RANS turbulence.
+What remains (print surface roughness, unsteady jets, or the measurement) cannot be tested with the open data.
+That closes the numerical and model checks on NC04. The pre-registered verdict stays NOT met.
