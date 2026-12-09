@@ -89,6 +89,9 @@ def main():
                     help="surface refinement level for one region, overriding --level (repeatable)")
     ap.add_argument("--probe-mm", action="append", default=[], nargs=3, type=float, metavar=("X", "Y", "Z"),
                     help="point (STL units) where p is recorded every 50 iterations (repeatable)")
+    ap.add_argument("--layers", type=int, default=0, help="prism layers on --wall (snappy addLayers; 0 = none)")
+    ap.add_argument("--accurate-schemes", action="store_true", help="unlimited gradients and full non-orthogonal "
+                    "correction (Gauss linear / corrected) instead of the limited defaults")
     a = ap.parse_args()
     walls = [a.wall] + a.extra_wall
     levels = {r: a.level for r in walls + [a.inlet, a.outlet]}
@@ -124,7 +127,7 @@ boundary ( background {{ type wall; faces ((0 4 7 3) (1 2 6 5) (0 1 5 4) (3 7 6 
 """)
     lv = a.level
     w(f"{c}/system/snappyHexMeshDict", HEADER.format(cls="dictionary", obj="snappyHexMeshDict") + f"""
-castellatedMesh true; snap true; addLayers false;
+castellatedMesh true; snap true; addLayers {"true" if a.layers else "false"};
 geometry
 {{
     airway.stl {{ type triSurfaceMesh; name airway;
@@ -148,7 +151,7 @@ castellatedMeshControls
 }};
 snapControls {{ nSmoothPatch 3; tolerance 2.0; nSolveIter 50; nRelaxIter 5; nFeatureSnapIter 10;
     implicitFeatureSnap true; explicitFeatureSnap false; multiRegionFeatureSnap false; }};
-addLayersControls {{ relativeSizes true; layers {{}}; expansionRatio 1.2; finalLayerThickness 0.3; minThickness 0.1;
+addLayersControls {{ relativeSizes true; layers {{ {f"{a.wall} {{ nSurfaceLayers {a.layers}; }}" if a.layers else ""} }}; expansionRatio 1.2; finalLayerThickness 0.3; minThickness 0.1;
     nGrow 0; featureAngle 60; nRelaxIter 3; nSmoothSurfaceNormals 1; nSmoothNormals 3; nSmoothThickness 10;
     maxFaceThicknessRatio 0.5; maxThicknessToMedialRatio 0.3; minMedianAxisAngle 90; nBufferCellsNoExtrude 0;
     nLayerIter 50; }};
@@ -182,12 +185,13 @@ functions
 """)
     w(f"{c}/system/fvSchemes", HEADER.format(cls="dictionary", obj="fvSchemes") + """
 ddtSchemes { default steadyState; }
-gradSchemes { default cellLimited Gauss linear 1; }
+gradSchemes { default GRAD; }
 divSchemes { default none; div(phi,U) bounded Gauss linearUpwind grad(U); div((nuEff*dev2(T(grad(U))))) Gauss linear; }
-laplacianSchemes { default Gauss linear limited 0.5; }
+laplacianSchemes { default Gauss linear SNGRAD; }
 interpolationSchemes { default linear; }
-snGradSchemes { default limited 0.5; }
-""")
+snGradSchemes { default SNGRAD; }
+""".replace("GRAD;", ("Gauss linear;" if a.accurate_schemes else "cellLimited Gauss linear 1;"), 1)
+       .replace("SNGRAD", "corrected" if a.accurate_schemes else "limited 0.5"))
     w(f"{c}/system/fvSolution", HEADER.format(cls="dictionary", obj="fvSolution") + """
 solvers
 {
@@ -226,7 +230,7 @@ boundaryField
     w(f"{c}/case.json", __import__("json").dumps(dict(stl=os.path.abspath(a.stl), flow_lpm=a.flow_lpm, scale=a.scale,
                                                        cell_mm=a.cell_mm, level=a.level, inside_point=inside.tolist(),
                                                        inlet=a.inlet, outlet=a.outlet, wall=a.wall,
-                                                       walls=walls, levels=levels, probes_mm=a.probe_mm), indent=1))
+                                                       walls=walls, levels=levels, probes_mm=a.probe_mm, layers=a.layers, accurate_schemes=a.accurate_schemes), indent=1))
     print(f"case {c}: background {n.tolist()} cells of {a.cell_mm} mm, surface level {lv} "
           f"({a.cell_mm / 2 ** lv:.3f} mm), inside point {np.round(inside * 1000, 1).tolist()} mm, Q {a.flow_lpm} L/min")
 

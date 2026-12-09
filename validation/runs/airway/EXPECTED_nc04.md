@@ -40,3 +40,14 @@ Run 2026-12-09, one case at a time, 8 MPI processes. Errors are relative to meas
 | BACK plane open, 15 L/min | 1.98 M | no (continuity 1.2e-3) | +35.1% | +28.7% | +31.2% |
 
 What this shows: the mesh is converged (more than twice the cells moved P1 by 2%), and opening the BACK plane changes nothing. Our overprediction is largest at low flow, which points to the comparison itself (the measurement, the port geometry or the probe position) rather than to resolution.
+
+### Probe depth (post hoc, no new solve)
+
+The finished fields were re-sampled at 0.2-3 mm inside the wall along each port axis (`nc04_probe_depth.py`,
+`nc04_depth_compare.py`). Median error over ports at 15 L/min: 0.2 mm +30.9 %, 0.5 mm +31.4 %, 1 mm +32.9 %,
+2 mm +36.6 %, 3 mm +40.2 %. At 10 L/min the values run from +39.2 % to +42.8 %. Deeper probes leave the lumen at
+some ports, so n falls from 16 to 9. Probe position therefore does not explain the offset; at the wall it is
+smallest and still about +31 %.
+
+Queued next, one at a time: unlimited gradients with full non-orthogonal correction (`--accurate-schemes`), and 3 prism
+layers on the airway wall (`--layers 3`), both at 15 L/min on the base mesh.

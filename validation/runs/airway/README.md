@@ -19,7 +19,7 @@ geometry is a generic template, not a person: the **Carleton standardised nasal 
 | `nrrd_io.py` | minimal NRRD reader (raw or gzip) for the NasalSeg CT volumes |
 | `nasalseg_surface.py` | nostril-to-throat airway from NasalSeg CT labels -> STL with INLET (nostrils), OUTLET (lowest slice), WALL; volume-preserving smoothing; deepest-voxel inside point for meshing |
 | `lbm_airway.py` | GPU lattice-Boltzmann comparison solver (PyTorch, D3Q19 regularised BGK, sparse fluid-only storage, optional Smagorinsky); pipe check and NasalSeg geometry |
-| `nc04_register.py`, `nc04_ports.py`, `nc04_patches.py` | van Strien 2021 NC04 benchmark: register the print model onto the CFD surface, find the 16 port tubes, write the labelled STL and probe points |
+| `nc04_register.py`, `nc04_ports.py`, `nc04_patches.py`, `nc04_compare.py`, `nc04_probe_depth.py` | van Strien 2021 NC04 benchmark: register the print model onto the CFD surface, find the 16 port tubes, write the labelled STL and probe points |
 | `su2_case.py` | SU2 comparison case from the same STL (gmsh tetrahedra, incompressible laminar; su2 conda env) |
 | `plot_postures.py` | figure: throat cross-section and volume by tongue position, scan and repeat |
 
@@ -43,6 +43,10 @@ Pre-registered (owner-approved) target: ambient-to-port pressure drop within ±2
 posterior ports, 15 L/min laminar. OpenFOAM (2.0 M cells, 0.25 mm at the wall, reliable): P1 13.74 Pa vs 10.17
 measured (+35 %), P2 29.70 vs 23.07 (+29 %). The authors' own Fluent laminar CFD gave 12.42 / 26.09 (+22 % / +13 %),
 so both codes over-predict the replica and ours sits 11-14 % above theirs. Details: `EXPECTED_nc04.md`.
+
+Post hoc (not pre-registered): a 4.4 M-cell mesh (0.175 mm at the wall) moved P1 by +2 % (mesh converged); opening
+the domain's flat base to room air changed nothing; at 10 L/min the over-prediction grows (median +39 % over 16 ports,
+vs +31 % at 15 and +24 % at 20 L/min). The offset is therefore not resolution; see `EXPECTED_nc04.md`.
 
 
 - **Solver:** straight 10 mm pipe, Re 71: simulated pressure drop 0.190 Pa vs 0.192 Pa for Poiseuille plus the
