@@ -77,3 +77,21 @@ SLA print and post-processing tolerance, removes about two thirds of the offset;
 print-vs-file difference the most plausible explanation, and it would also explain why the authors' own CFD reads
 high. It is not proof: the physical replica was not scanned. Tuning the offset to fit the data would be calibration,
 not validation, so no offset is adopted. The pre-registered verdict stays NOT met.
+
+### One widening across all flows (post hoc)
+
+Same 0.1 mm-wider lumen at the other measured flows (2.05 M cells, both reliable). Median error over 16 ports:
+
+| Flow | Base | Lumen +0.1 mm | Change |
+|---|---|---|---|
+| 10 L/min | +39.3 % | +15.9 % | −23 points |
+| 15 L/min | +31.4 % | +11.1 % | −20 points |
+| 20 L/min | +23.5 % (base run marginally unreliable) | +4.8 % | −19 points |
+
+The widening lowers the error by a similar amount at every flow, as a geometry cause should, but it does not remove the
+flow trend: the simulation stays ~11 points worse at 10 than at 20 L/min. Pressure-flow exponents (P ∝ Q^n, 10-20
+L/min): measured P1 1.71, P2 1.84; simulated base 1.64 / 1.76, widened 1.65 / 1.77. The measurement rises more
+steeply with flow than any laminar run, i.e. it has a larger inertial share than the model. Plausible extra
+contributors are print surface roughness or disturbances the steady laminar model leaves out. A uniform widening
+cannot produce that. So print tolerance is the best single explanation for most of the offset, but not the whole
+story. The pre-registered verdict stays NOT met.
