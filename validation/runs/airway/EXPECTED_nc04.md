@@ -12,3 +12,17 @@ Approved by the owner on 2026-12-09, before any NC04 result was read.
   (P1 7.63-12.71 Pa, P2 17.30-28.84 Pa). Both must hold to pass.
 - Only a run flagged reliable (continuity < 1e-3, settled) is scored.
 - For context, not scored: the authors' Fluent laminar CFD gave 12.42 and 26.09 Pa.
+
+## Result (2026-12-09): expected result NOT met
+
+Run NC04_q15_c4_L4_np8: 2.00 M cells, 2000 iterations, reliable (continuity 6.7e-4, outlet drift 0.1 %),
+32 min on 8 processes. Probe values converged to 4 digits over the last 100 iterations.
+
+| Port | OpenFOAM | Measured | Difference | Range | Verdict | Authors' Fluent CFD |
+|---|---|---|---|---|---|---|
+| P1 | 13.74 Pa | 10.17 Pa | +35.1 % | 7.63-12.71 | fail | 12.42 Pa (ours +10.6 %) |
+| P2 | 29.70 Pa | 23.07 Pa | +28.7 % | 17.30-28.84 | fail | 26.09 Pa (ours +13.8 %) |
+
+Ambient-to-outlet drop 34.8 Pa (resistance 0.139 Pa s/ml). Both CFD codes over-predict the replica; ours by
+about 12 % more than theirs. Not tested yet (post hoc, would be labelled as such): mesh refinement on this case,
+probe depth / port averaging, and the base plane treated as wall.

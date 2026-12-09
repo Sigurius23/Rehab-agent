@@ -37,6 +37,13 @@ level 2 ran a 60 GB machine out of memory. Long runs go in their own `systemd-ru
 calling app does not take them down.
 
 ## Checks so far
+### Measured benchmark: van Strien 2021 NC04 replica (2026-12-09): expected result not met
+
+Pre-registered (owner-approved) target: ambient-to-port pressure drop within ±25 % of the replica measurement at both
+posterior ports, 15 L/min laminar. OpenFOAM (2.0 M cells, 0.25 mm at the wall, reliable): P1 13.74 Pa vs 10.17
+measured (+35 %), P2 29.70 vs 23.07 (+29 %). The authors' own Fluent laminar CFD gave 12.42 / 26.09 (+22 % / +13 %),
+so both codes over-predict the replica and ours sits 11-14 % above theirs. Details: `EXPECTED_nc04.md`.
+
 
 - **Solver:** straight 10 mm pipe, Re 71: simulated pressure drop 0.190 Pa vs 0.192 Pa for Poiseuille plus the
   laminar entrance loss (1 %).
