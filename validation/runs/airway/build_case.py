@@ -84,7 +84,17 @@ def main():
     ap.add_argument("--inside-mm", type=float, nargs=3, help="point inside the airway, STL units")
     ap.add_argument("--robust", action="store_true", help="plain SIMPLE, lower relaxation, more non-orthogonal "
                     "correction: for jets behind narrow throats where SIMPLEC drifts into a non-conserving state")
+    ap.add_argument("--extra-wall", action="append", default=[], help="further no-slip STL region (repeatable)")
+    ap.add_argument("--region-level", action="append", default=[], metavar="NAME=L",
+                    help="surface refinement level for one region, overriding --level (repeatable)")
+    ap.add_argument("--probe-mm", action="append", default=[], nargs=3, type=float, metavar=("X", "Y", "Z"),
+                    help="point (STL units) where p is recorded every 50 iterations (repeatable)")
     a = ap.parse_args()
+    walls = [a.wall] + a.extra_wall
+    levels = {r: a.level for r in walls + [a.inlet, a.outlet]}
+    for kv in a.region_level:
+        k, v = kv.split("=")
+        levels[k] = int(v)
 
     solids = read_ascii_stl(a.stl)
     allv = np.concatenate(list(solids.values())) * a.scale
@@ -118,7 +128,7 @@ castellatedMesh true; snap true; addLayers false;
 geometry
 {{
     airway.stl {{ type triSurfaceMesh; name airway;
-        regions {{ {a.wall} {{ name {a.wall}; }} {a.inlet} {{ name {a.inlet}; }} {a.outlet} {{ name {a.outlet}; }} }} }}
+        regions {{ {" ".join(f"{r} {{ name {r}; }}" for r in levels)} }} }}
 }};
 castellatedMeshControls
 {{
@@ -127,10 +137,9 @@ castellatedMeshControls
     features ();
     refinementSurfaces
     {{
-        airway {{ level ({lv} {lv});
-            regions {{ {a.wall} {{ level ({lv} {lv}); patchInfo {{ type wall; }} }}
-                       {a.inlet} {{ level ({lv} {lv}); patchInfo {{ type patch; }} }}
-                       {a.outlet} {{ level ({lv} {lv}); patchInfo {{ type patch; }} }} }} }}
+        airway {{ level ({min(levels.values())} {min(levels.values())});
+            regions {{ {chr(10).join(f"{r} {{ level ({l} {l}); patchInfo {{ type {'wall' if r in walls else 'patch'}; }} }}"
+                                     for r, l in levels.items())} }} }}
     }};
     resolveFeatureAngle 30;
     refinementRegions {{}};
@@ -153,6 +162,10 @@ mergeTolerance 1e-6;
         "    settle { type runTimeControl; libs (utilityFunctionObjects); satisfiedAction end;\n"
         "             conditions { pOutSettled { type average; functionObject pOut; fields (areaAverage(p));\n"
         f"             tolerance {a.settle_tol}; window {a.settle_window}; windowType approximate; }} }} }}\n")
+    probes = "" if not a.probe_mm else (
+        "    ports { type probes; libs (sampling); fields (p); writeControl timeStep; writeInterval 50;\n"
+        "            probeLocations (" + " ".join(f"({x * a.scale} {y * a.scale} {z * a.scale})" for x, y, z in a.probe_mm)
+        + "); }\n")
     w(f"{c}/system/controlDict", HEADER.format(cls="dictionary", obj="controlDict") + f"""
 application simpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime {a.iterations}; deltaT 1;
 writeControl timeStep; writeInterval {a.iterations}; purgeWrite 1; writeFormat ascii; writePrecision 8;
@@ -165,7 +178,7 @@ functions
            regionType patch; name {a.outlet}; operation areaAverage; fields (p); writeFields false; log false; }}
     qOut {{ type surfaceFieldValue; libs (fieldFunctionObjects); writeControl timeStep; writeInterval 50;
            regionType patch; name {a.outlet}; operation sum; fields (phi); writeFields false; log false; }}
-{settle}}}
+{settle}{probes}}}
 """)
     w(f"{c}/system/fvSchemes", HEADER.format(cls="dictionary", obj="fvSchemes") + """
 ddtSchemes { default steadyState; }
@@ -194,7 +207,7 @@ internalField uniform (0 0 0);
 boundaryField
 {{
     #includeEtc "caseDicts/setConstraintTypes"
-    {a.wall} {{ type noSlip; }}
+    {" ".join(f"{r} {{ type noSlip; }}" for r in walls)}
     {a.inlet} {{ type pressureInletOutletVelocity; value uniform (0 0 0); }}
     {a.outlet} {{ type flowRateOutletVelocity; volumetricFlowRate {q:.9e}; value uniform (0 0 0); }}
 }}
@@ -205,14 +218,15 @@ internalField uniform 0;
 boundaryField
 {{
     #includeEtc "caseDicts/setConstraintTypes"
-    {a.wall} {{ type zeroGradient; }}
+    {" ".join(f"{r} {{ type zeroGradient; }}" for r in walls)}
     {a.inlet} {{ type totalPressure; p0 uniform 0; value uniform 0; }}
     {a.outlet} {{ type zeroGradient; }}
 }}
 """)
     w(f"{c}/case.json", __import__("json").dumps(dict(stl=os.path.abspath(a.stl), flow_lpm=a.flow_lpm, scale=a.scale,
                                                        cell_mm=a.cell_mm, level=a.level, inside_point=inside.tolist(),
-                                                       inlet=a.inlet, outlet=a.outlet, wall=a.wall), indent=1))
+                                                       inlet=a.inlet, outlet=a.outlet, wall=a.wall,
+                                                       walls=walls, levels=levels, probes_mm=a.probe_mm), indent=1))
     print(f"case {c}: background {n.tolist()} cells of {a.cell_mm} mm, surface level {lv} "
           f"({a.cell_mm / 2 ** lv:.3f} mm), inside point {np.round(inside * 1000, 1).tolist()} mm, Q {a.flow_lpm} L/min")
 

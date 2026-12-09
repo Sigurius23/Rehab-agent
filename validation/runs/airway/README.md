@@ -19,6 +19,7 @@ geometry is a generic template, not a person: the **Carleton standardised nasal 
 | `nrrd_io.py` | minimal NRRD reader (raw or gzip) for the NasalSeg CT volumes |
 | `nasalseg_surface.py` | nostril-to-throat airway from NasalSeg CT labels -> STL with INLET (nostrils), OUTLET (lowest slice), WALL; volume-preserving smoothing; deepest-voxel inside point for meshing |
 | `lbm_airway.py` | GPU lattice-Boltzmann comparison solver (PyTorch, D3Q19 regularised BGK, sparse fluid-only storage, optional Smagorinsky); pipe check and NasalSeg geometry |
+| `nc04_register.py`, `nc04_ports.py`, `nc04_patches.py` | van Strien 2021 NC04 benchmark: register the print model onto the CFD surface, find the 16 port tubes, write the labelled STL and probe points |
 | `su2_case.py` | SU2 comparison case from the same STL (gmsh tetrahedra, incompressible laminar; su2 conda env) |
 | `plot_postures.py` | figure: throat cross-section and volume by tongue position, scan and repeat |
 
@@ -158,4 +159,8 @@ tetrahedral mesh. Status:
 - velocity inlet + pressure outlet: converged on a deliberately coarse 0.9 mm mesh (85 k nodes) to 141 Pa, with 19 %
   less mass leaving than entering (nostril-rim nodes taken as wall), i.e. far from resolved; diverged on 0.5 mm
   (496 k nodes) at ~250 iterations; gmsh failed to build 0.35 mm under the 25 GB address-space cap.
-No SU2 number is usable for the comparison yet.
+Tuning round 2 (0.5 mm, 3.09 M tetrahedra, velocity scaled ×1.125 for the rim nodes): first order 1000 iterations
+178 Pa; second order from that restart with the Venkatakrishnan limiter (CFL ≤ 20) diverged; with weighted
+least-squares gradients and CFL ≤ 5, 3000 iterations, it settled at 118.8 Pa (drift 1.3 %) but with 28 % more mass
+leaving than entering. OpenFOAM gives 9.4 Pa on the same surface. Finer tetrahedral meshes are out of reach here (gmsh
+HXT crashes at 0.35 mm within 25 GB), so SU2 is parked: no SU2 number is usable for the comparison.
