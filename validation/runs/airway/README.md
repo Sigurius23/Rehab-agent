@@ -42,14 +42,15 @@ calling app does not take them down.
 Pre-registered (owner-approved) target: ambient-to-port pressure drop within ±25 % of the replica measurement at both
 posterior ports, 15 L/min laminar. OpenFOAM (2.0 M cells, 0.25 mm at the wall, reliable): P1 13.74 Pa vs 10.17
 measured (+35 %), P2 29.70 vs 23.07 (+29 %). The authors' own Fluent laminar CFD gave 12.42 / 26.09 (+22 % / +13 %),
-so both codes over-predict the replica and ours sits 11-14 % above theirs. Details: `EXPECTED_nc04.md`.
+so both codes over-predict the replica and ours sits 11-14 % above theirs at P1/P2 (7 % median over all 16 ports). Details: `EXPECTED_nc04.md`.
 
-Post hoc (not pre-registered): a 4.4 M-cell mesh (0.175 mm at the wall) moved P1 by +2 % (mesh converged); opening
-the domain's flat base to room air changed nothing; at 10 L/min the over-prediction grows (median +39 % over 16 ports,
-vs +31 % at 15 and +24 % at 20 L/min). Probe depth (0.2-3 mm), unlimited schemes and 3 wall layers change it by at most 1-2 points, so the offset is not
-numerical. The print file matches the CFD lumen (mean offset 0.00 mm in the narrow passages), but widening the
-lumen by 0.1 mm drops the port error to +11 %: print tolerance is the most plausible cause (unproven, replica not
-scanned). The same widening lowers the error by 19-23 points at 10/15/20 L/min (+16 / +11 / +5 %), but a flow trend
+Post hoc (not pre-registered): a 4.4 M-cell mesh (0.175 mm at the wall) moved P1 by +2 % and the 16-port median by +5 points
+(towards a larger error, so refinement does not explain the offset); opening the domain's flat base changed nothing
+(that run just missed the reliability rule); at 10 L/min the over-prediction grows (median +39 % over 16 ports,
+vs +31 % at 15 and +24 % at 20 L/min, the last from a run that just missed the reliability rule). Unlimited schemes and 3 wall layers change it by about 1 point and probe depth by −0.5 to +9 points (0.2-3 mm, deeper
+is worse), so the offset is not numerical. The print file matches the CFD lumen (mean offset 0.00 mm in the narrow passages), but widening the
+lumen by 0.1 mm drops the port error to +11 %: a print wider than its file is a plausible cause (one sensitivity run,
+direction assumed, replica not scanned; measurement error remains an alternative). The same widening lowers the error by 19-23 points at 10/15/20 L/min (+16 / +11 / +5 %), but a flow trend
 remains that k-ω SST does not change (it stays laminar here). See `EXPECTED_nc04.md`.
 
 
